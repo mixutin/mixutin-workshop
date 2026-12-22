@@ -1,4 +1,4 @@
-/** Work shown on the front page next to the mods, which come from the database. Add new projects here. */
+/** Everything on the Projects page. The first one is also on the front page. Mods come from the database. */
 export interface Project { name: string; kind: string; text: string; made: string; link: string; linkText: string; code?: string; image?: { src: string; alt: string; width: number; height: number } }
 export const REPO = "https://github.com/mixutin/mixutin-workshop";
 export const PROJECTS: Project[] = [

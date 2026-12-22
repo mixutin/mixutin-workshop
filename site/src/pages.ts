@@ -1,14 +1,18 @@
+import { cover } from "./data";
 import type { Mod, Release } from "./data";
 import { Html, html } from "./html";
 import { dauntlessBody } from "./dauntless";
 import { LOGO } from "./logo";
-import { PROJECTS, REPO } from "./projects";
+import { POSTS, blogBody, postBody, postCards, type Post } from "./blog";
+import { PROJECTS, REPO, type Project } from "./projects";
+import { skillsBody, skillsRow } from "./skills";
 
 const size = (n: number) => (n < 1e6 ? `${Math.max(1, Math.round(n / 1e3))} KB` : `${(n / 1e6).toFixed(1)} MB`);
 const date = (iso: string) => new Date(iso).toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" });
 const times = (n: number) => (n === 1 ? "1 download" : `${n.toLocaleString("en-US")} downloads`);
 
-function layout(title: string, description: string, body: Html, image = "/shots/black-hole.webp", name = ""): Html {
+const NAV = ["Mods", "Projects", "Skills", "Blog", "App"];
+function layout(title: string, description: string, body: Html, image = "/shots/hole.webp", name = ""): Html {
   return html`<!doctype html>
 <html lang="en">
 <head>
@@ -23,6 +27,7 @@ function layout(title: string, description: string, body: Html, image = "/shots/
 <meta name="color-scheme" content="dark">
 <link rel="icon" href="/icon.svg" type="image/svg+xml">
 <link rel="preload" href="/fonts/rubik.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="alternate" type="application/rss+xml" title="Mixutin Workshop" href="/blog/feed.xml">
 <link rel="stylesheet" href="/style.css">
 <script src="/space.js" type="module"></script>
 </head>
@@ -31,7 +36,7 @@ function layout(title: string, description: string, body: Html, image = "/shots/
 <a class="skip" href="#main">Skip to content</a>
 <header class="top">
 <a class="brand" href="/">${LOGO}Mixutin Workshop</a>
-<nav aria-label="Main"><a href="/#mods">Mods</a><a href="/#work">Everything else</a><a href="/app">App</a><a href="${REPO}">GitHub</a></nav>
+<nav aria-label="Main">${NAV.map((n) => html`<a href="/${n.toLowerCase()}"${n.toLowerCase() === name && new Html(' aria-current="page"')}>${n}</a>`)}<a href="${REPO}">GitHub</a></nav>
 </header>
 <main id="main">${body}</main>
 <footer class="foot"><p>Made by <a href="https://github.com/mixutin">Mixutin</a>. The code of this site, the app and my mods is <a href="${REPO}">on GitHub</a>.</p>
@@ -41,7 +46,17 @@ function layout(title: string, description: string, body: Html, image = "/shots/
 </html>`;
 }
 
-export const dauntlessPage = (): Html => layout("Dauntless Revived: Mixutin Workshop", "How Dauntless 1.4.4 came back after its servers shut down, with videos and numbers.", dauntlessBody(), "/shots/dauntless-revived.webp");
+export const dauntlessPage = (): Html => layout("Dauntless Revived: Mixutin Workshop", "How Dauntless 1.4.4 came back after its servers shut down, with videos and numbers.", dauntlessBody(), "/shots/dauntless-revived.webp", "projects");
+
+const modCards = (mods: Mod[]): Html => html`${mods.length ? mods.map((m) => html`<article class="mod" data-tilt>
+<a class="mod-shot" href="/mods/${m.manifest.id}" tabindex="-1" aria-hidden="true"><img src="${cover(m)}" alt="" width="616" height="353" loading="lazy"></a>
+<div><p class="game">${m.manifest.game.name}</p>
+<h3><a href="/mods/${m.manifest.id}">${m.manifest.name}</a></h3>
+<p>${m.manifest.summary}</p>
+<p class="facts">Version ${m.release.version}, ${times(m.downloads)}</p>
+<p class="actions"><a class="button" href="/mods/${m.manifest.id}">View mod</a></p></div>
+</article>`) : html`<p>No mods are published yet.</p>`}`;
+const projectCards = (projects: Project[]): Html => html`<div class="work">${projects.map((p) => html`<article data-tilt${p.image && new Html(' class="wide"')}>${p.image && html`<img src="${p.image.src}" alt="${p.image.alt}" width="${p.image.width}" height="${p.image.height}" loading="lazy">`}<p class="game">${p.kind}</p><h3>${p.name}</h3><p>${p.text}</p><p class="made">${p.made}</p><p class="links"><a href="${p.link}">${p.linkText}</a>${p.code && html`<a href="${p.code}">Source code</a>`}</p></article>`)}</div>`;
 
 export function homePage(mods: Mod[]): Html {
   return layout("Mixutin Workshop: game mods, games and apps", "Game mods, revived games, apps and websites by Mixutin.", html`
@@ -49,24 +64,22 @@ export function homePage(mods: Mod[]): Html {
 <div class="hero-text">
 <h1>${"I build all kinds of stuff.".split(" ").map((w, i) => html`<span class="word w${i}">${w}</span> `)}</h1>
 <p>I'm Mixutin, a game dev. I make games, mod them, bring dead ones back, and build apps and websites.</p>
-<p class="actions"><a class="button" href="#mods">See the mods</a><a class="button quiet" href="#work">See everything else</a></p></div>
+<p class="actions"><a class="button" href="/mods">See the mods</a><a class="button quiet" href="/projects">See my projects</a></p></div>
 </section>
-<section id="mods" class="wrap">
-<h2>Mods</h2>
-${mods.length ? mods.map((m) => html`<article class="mod" data-tilt>
-<a class="mod-shot" href="/mods/${m.manifest.id}" tabindex="-1" aria-hidden="true"><img src="${(m.page.shots.at(-1))?.src}" alt="" width="1024" height="768" loading="lazy"></a>
-<div><p class="game">${m.manifest.game.name}</p>
-<h3><a href="/mods/${m.manifest.id}">${m.manifest.name}</a></h3>
-<p>${m.manifest.summary}</p>
-<p class="facts">Version ${m.release.version}, ${times(m.downloads)}</p>
-<p class="actions"><a class="button" href="/mods/${m.manifest.id}">View mod</a></p></div>
-</article>`) : html`<p>No mods are published yet.</p>`}
-</section>
-<section id="work" class="wrap">
-<h2>Everything else</h2>
-<div class="work">${PROJECTS.map((p) => html`<article data-tilt${p.image && new Html(' class="wide"')}>${p.image && html`<img src="${p.image.src}" alt="${p.image.alt}" width="${p.image.width}" height="${p.image.height}" loading="lazy">`}<p class="game">${p.kind}</p><h3>${p.name}</h3><p>${p.text}</p><p class="made">${p.made}</p><p class="links"><a href="${p.link}">${p.linkText}</a>${p.code && html`<a href="${p.code}">Source code</a>`}</p></article>`)}</div>
-</section>`, undefined, "home");
+<section id="skills" class="wrap"><div class="row"><h2>What I work with</h2><a href="/skills">See all skills</a></div>${skillsRow()}</section>
+<section id="mods" class="wrap"><div class="row"><h2>Newest mod</h2><a href="/mods">See all mods</a></div>${modCards(mods.slice(0, 1))}</section>
+<section id="work" class="wrap"><div class="row"><h2>Biggest project</h2><a href="/projects">See all projects</a></div>${projectCards(PROJECTS.slice(0, 1))}</section>
+<section class="wrap"><div class="row"><h2>From the blog</h2><a href="/blog">See all posts</a></div>${postCards(POSTS.slice(0, 2))}</section>`, undefined, "home");
 }
+export const modsPage = (mods: Mod[]): Html => layout("Mods: Mixutin Workshop", "Every game mod by Mixutin, free and open source.", html`
+<section class="wrap page-head"><h1>Mods</h1><p class="lead">Free, open source, and easy to remove again. The <a href="/app">Workshop app</a> installs them for you.</p></section>
+<section class="wrap" aria-label="All mods">${modCards(mods)}</section>`, undefined, "mods");
+export const projectsPage = (): Html => layout("Projects: Mixutin Workshop", "Revived games, websites and apps by Mixutin.", html`
+<section class="wrap page-head"><h1>Projects</h1><p class="lead">Everything that isn't a mod: a game brought back to life, websites and apps.</p></section>
+<section class="wrap" aria-label="All projects">${projectCards(PROJECTS)}</section>`, undefined, "projects");
+export const skillsPage = (): Html => layout("Skills: Mixutin Workshop", "What Mixutin builds with: Unity, Roblox Studio, full stack web, Cloudflare, desktop apps, cyber security and more.", skillsBody(), undefined, "skills");
+export const blogPage = (): Html => layout("Blog: Mixutin Workshop", "How the things I make work, and what went wrong on the way.", blogBody(), undefined, "blog");
+export const postPage = (p: Post): Html => layout(`${p.title}: Mixutin Workshop`, p.summary, postBody(p), p.image, "blog");
 
 export function modPage(m: Mod, versions: Release[]): Html {
   const { manifest: a, page: p, release: r } = m;
@@ -81,7 +94,7 @@ export function modPage(m: Mod, versions: Release[]): Html {
 <section class="wrap shots">${p.shots.slice(1).map((s) => html`<figure><img src="${s.src}" alt="${s.alt}" width="1024" height="768" loading="lazy"><figcaption>${s.alt}</figcaption></figure>`)}</section>
 <section class="wrap split"><div><h2>Good to know</h2><ul>${p.limits.map((l) => html`<li>${l}</li>`)}</ul></div>
 <div><h2>Versions</h2>${versions.map((v) => html`<h3>${v.version}</h3><p class="facts">${date(v.released)}</p><p>${v.notes}</p>`)}
-<p><a href="${p.source}">Read the source code</a></p></div></section>`, p.shots[0]?.src);
+<p><a href="${p.source}">Read the source code</a></p></div></section>`, p.shots[0]?.src, "mods");
 }
 
 export function appPage(app: Release | null): Html {
@@ -102,7 +115,7 @@ ${app && html`<p class="facts">Version ${app.version}, ${size(app.size)}, for Wi
 </dl></section>
 <section class="wrap split"><div><h2>First start</h2><p>Windows may say it doesn't know the app, because it isn't signed with a paid certificate. Choose “More info”, then “Run anyway”. If you'd rather check first, the source is on <a href="${REPO}">GitHub</a>.</p><p>Give the app a folder of its own instead of leaving it in Downloads. To get rid of it, remove your mods in the app first, then delete the file.</p></div>
 <div><h2>Privacy</h2><p>No account and no tracking. The app only contacts 0x11a.org, to get the mod list and downloads. The site counts downloads per file, not who made them. Cloudflare hosts the site, so it handles your IP address to deliver the files.</p>
-${app && html`<h3>File check (SHA-256)</h3><p class="hash">${app.sha256}</p>`}</div></section>`, "/shots/app.webp");
+${app && html`<h3>File check (SHA-256)</h3><p class="hash">${app.sha256}</p>`}</div></section>`, "/shots/app.webp", "app");
 }
 
-export const notFoundPage = (): Html => layout("Page not found", "That page doesn't exist.", html`<section class="wrap"><h1>That page doesn't exist</h1><p>The link may be old. <a href="/#mods">See all mods</a>.</p></section>`);
+export const notFoundPage = (): Html => layout("Page not found", "That page doesn't exist.", html`<section class="wrap"><h1>That page doesn't exist</h1><p>The link may be old. Try the <a href="/">front page</a> or <a href="/mods">all mods</a>.</p></section>`);

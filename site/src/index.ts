@@ -1,6 +1,7 @@
-import { allMods, countDownload, history, latest, oneMod, release } from "./data";
+import { allMods, countDownload, cover, history, latest, oneMod, release } from "./data";
 import { Html } from "./html";
-import { appPage, dauntlessPage, homePage, modPage, notFoundPage } from "./pages";
+import { POSTS, feed } from "./blog";
+import { appPage, blogPage, dauntlessPage, homePage, modPage, modsPage, notFoundPage, postPage, projectsPage, skillsPage } from "./pages";
 
 const HEADERS: Record<string, string> = {
   "content-security-policy": "default-src 'none'; style-src 'self'; img-src 'self'; frame-src https://www.youtube-nocookie.com https://www.tiktok.com; font-src 'self'; script-src 'self'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'",
@@ -31,12 +32,22 @@ async function download(req: Request, env: Env, ctx: ExecutionContext, id: strin
   });
 }
 
+const ART = /^\/shots\/steam-(\d{1,8})-(tall|wide|hero)\.jpg$/;
+const ART_FILES: Record<string, string> = { tall: "library_600x900_2x.jpg", wide: "capsule_616x353.jpg", hero: "library_hero.jpg" };
+/** A game's own art, passed on from Steam, so visitors and the app only talk to this site. Only for games that have a mod here. */
+async function art(env: Env, id: string, kind: string): Promise<Response> {
+  if (!(await allMods(env.DB)).some((m) => String(m.manifest.game.steamAppId) === id)) return page(notFoundPage(), 404);
+  const r = await fetch(`https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/${id}/${ART_FILES[kind]}`, { cf: { cacheEverything: true, cacheTtlByStatus: { "200-299": 604800, "400-599": 60 } } });
+  if (!r.ok || r.headers.get("content-type") !== "image/jpeg") { await r.body?.cancel(); return page(notFoundPage(), 404); }
+  return new Response(r.body, { headers: { ...HEADERS, "content-type": "image/jpeg", "cache-control": "public, max-age=604800" } });
+}
+
 /** Everything the app needs to know: its own newest version and every mod with its settings. */
 async function catalog(env: Env): Promise<Response> {
   const [app, mods] = await Promise.all([latest(env.DB, "app"), allMods(env.DB)]);
   const pick = (r: { version: string; sha256: string; size: number; notes: string; released: string }) =>
     ({ version: r.version, sha256: r.sha256, size: r.size, notes: r.notes, released: r.released });
-  return json({ format: 1, app: app && pick(app), mods: mods.map((m) => ({ ...pick(m.release), downloads: m.downloads, cover: m.page.cover, manifest: m.manifest })) });
+  return json({ format: 1, app: app && pick(app), mods: mods.map((m) => ({ ...pick(m.release), downloads: m.downloads, cover: cover(m), manifest: m.manifest })) });
 }
 
 export default {
@@ -49,10 +60,19 @@ export default {
       if (pathname === "/") {
         return page(homePage(await allMods(env.DB)));
       }
+      if (pathname === "/mods") return page(modsPage(await allMods(env.DB)));
+      if (pathname === "/projects") return page(projectsPage());
+      if (pathname === "/skills") return page(skillsPage());
+      if (pathname === "/blog") return page(blogPage());
+      if (pathname === "/blog/feed.xml") return new Response(feed(), { headers: { ...HEADERS, "content-type": "application/rss+xml; charset=utf-8", "cache-control": "public, max-age=600" } });
+      if (pathname.startsWith("/blog/")) { const post = POSTS.find((p) => pathname === `/blog/${p.id}`); return post ? page(postPage(post)) : page(notFoundPage(), 404); }
+      if (pathname.length > 1 && pathname.endsWith("/")) return Response.redirect(new URL(pathname.replace(/\/+$/, "") || "/", url.origin).href, 301);
       if (pathname === "/projects/dauntless-revived") return page(dauntlessPage());
       if (pathname === "/app") return page(appPage(await latest(env.DB, "app")));
       if (pathname === "/api/catalog") return await catalog(env);
-      let m = MOD.exec(pathname);
+      let m = ART.exec(pathname);
+      if (m) return await art(env, m[1], m[2]);
+      m = MOD.exec(pathname);
       if (m) {
         const [mod, versions] = await Promise.all([oneMod(env.DB, m[1]), history(env.DB, m[1])]);
         return mod ? page(modPage(mod, versions)) : page(notFoundPage(), 404);

@@ -43,10 +43,12 @@ With the site running on port 8787, `npm test` checks it. Set `MIXUTIN_SERVER=ht
 
 ## Add a mod
 
-Make a folder in `mods/` with a `mod.json` (what the app needs), a `page.json` (what the site shows, with a `cover` picture from `site/public/shots` for the app) and the files. Then run `node tools\publish.mjs <id>`. A published version can't be changed, so raise the version number for every release.
+Make a folder in `mods/` with a `mod.json` (what the app needs), a `page.json` (what the site shows) and the files. The card gets the game's own art from Steam, unless `page.json` names a `cover` in `site/public/shots`. Then run `node tools\publish.mjs <id>`. A published version can't be changed, so raise the version number for every release.
+
+Blog posts are Markdown files in `site/posts`, listed in `site/src/blog.ts`. Projects are in `site/src/projects.ts` and skills in `site/src/skills.ts`. After a change there, run `npx wrangler deploy` in `site`.
 
 ## Licence
 
 [MIT](LICENSE) for the code here. The Rubik font is under the [Open Font License](app/ui/fonts/LICENSE.txt).
 
-These are unofficial fan projects, not made or endorsed by the games' owners. No game files are included, and you need your own copy of each game. Game names, logos and what you see in screenshots belong to their owners. The video pictures in `site/public/shots/youtube` belong to the people who made the videos.
+These are unofficial fan projects, not made or endorsed by the games' owners. No game files are included, and you need your own copy of each game. Game names, logos and what you see in screenshots belong to their owners. The logos in `site/src/icons.ts` come from [Simple Icons](https://simpleicons.org) (CC0) and belong to their owners. The video pictures in `site/public/shots/youtube` belong to the people who made the videos.

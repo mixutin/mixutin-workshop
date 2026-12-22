@@ -1,7 +1,6 @@
 {
   "headline": "What's different",
   "intro": "The Complete Saga stops at two players. This mod makes room for four on one screen, in story, free play and the cantina.",
-  "cover": "/shots/cover-lsw-4-players.jpg",
   "source": "https://github.com/mixutin/mixutin-workshop/tree/main/mods/lsw-4-players",
   "shots": [
     { "src": "/shots/level2.webp", "alt": "Four players in level 2, each with their own name tag, hearts and stud count." },

@@ -27,6 +27,8 @@ export async function oneMod(db: D1Database, id: string): Promise<Mod | null> {
   const r = await db.prepare(`${LATEST} AND m.id = ?`).bind(id).first<Row>();
   return r && toMod(r);
 }
+/** The picture on a mod's card: its own cover, or the game's art from Steam. */
+export const cover = (m: Mod) => m.page.cover ?? `/shots/steam-${m.manifest.game.steamAppId}-wide.jpg`;
 export const history = async (db: D1Database, id: string) =>
   (await db.prepare("SELECT version, notes, released FROM releases WHERE mod_id = ? ORDER BY seq DESC LIMIT 20").bind(id).all<Release>()).results;
 export const latest = (db: D1Database, id: string) =>

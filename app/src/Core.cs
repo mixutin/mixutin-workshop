@@ -154,10 +154,16 @@ namespace MixutinWorkshop {
     /// <summary>The picture of a mod when it's already on this PC, or null.</summary>
     public string Cover(ModEntry e) { string f = e == null ? null : CoverFile(e); return f != null && File.Exists(f) ? f : null; }
     string CoverFile(ModEntry e) { var x = cover.Match(e.cover ?? ""); return x.Success ? Path.Combine(Data, "covers", e.version + "-" + x.Groups[1].Value) : null; }
+    static readonly Dictionary<string, string> ArtNames = new Dictionary<string, string> { { "tall", "library_600x900.jpg" }, { "hero", "library_hero.jpg" } };
+    static string ArtName(Game g, string kind) { return "steam-" + g.steamAppId + "-" + kind + ".jpg"; }
+    string ArtFile(Game g, string kind) { return Path.Combine(Data, "covers", ArtName(g, kind)); }
+    /// <summary>The game's own art, tall or hero: from Steam on this PC, or the site's copy for people who don't have the game there.</summary>
+    public string Art(Game g, string kind) { string f = Steam.Art(g, ArtNames[kind]); if (f != null) return f; f = ArtFile(g, kind); return File.Exists(f) ? f : null; }
     /// <summary>Gets pictures that aren't here yet, once per version. A missing picture is no reason to complain.</summary>
     public async Task<bool> GetCovers() {
       bool any = false; if (Catalog == null || Offline) return false;
-      foreach (var e in Catalog.mods.ToList()) { string f = CoverFile(e); if (f == null || File.Exists(f)) continue; try { using (var stop = new System.Threading.CancellationTokenSource(10000)) using (var r = await http.GetAsync(Server + e.cover, stop.Token)) { if (!r.IsSuccessStatusCode || r.Content.Headers.ContentLength > 2000000) continue; var b = await r.Content.ReadAsByteArrayAsync(); if (b.Length > 2000000 || !(b.Length > 100 && (b[0] == 0xFF && b[1] == 0xD8 || b[0] == 0x89 && b[1] == (byte)'P'))) continue; Write(f, b); any = true; } } catch (Exception x) when (x is HttpRequestException || x is OperationCanceledException || x is IOException || x is UnauthorizedAccessException) { } }
+      var want = Catalog.mods.Select(e => new { url = e.cover, file = CoverFile(e) }).Concat(Catalog.mods.Where(e => e.manifest.game.steamAppId > 0).SelectMany(e => new[] { "tall", "hero" }.Where(k => Steam.Art(e.manifest.game, ArtNames[k]) == null).Select(k => new { url = "/shots/" + ArtName(e.manifest.game, k), file = ArtFile(e.manifest.game, k) }))).Where(x => x.file != null).GroupBy(x => x.file).Select(x => x.First()).ToList();
+      foreach (var e in want) { string f = e.file; if (File.Exists(f)) continue; try { using (var stop = new System.Threading.CancellationTokenSource(10000)) using (var r = await http.GetAsync(Server + e.url, stop.Token)) { if (!r.IsSuccessStatusCode || r.Content.Headers.ContentLength > 2000000) continue; var b = await r.Content.ReadAsByteArrayAsync(); if (b.Length > 2000000 || !(b.Length > 100 && (b[0] == 0xFF && b[1] == 0xD8 || b[0] == 0x89 && b[1] == (byte)'P'))) continue; Write(f, b); any = true; } } catch (Exception x) when (x is HttpRequestException || x is OperationCanceledException || x is IOException || x is UnauthorizedAccessException) { } }
       return any;
     }
     public void SaveOptions() { Save(); }
