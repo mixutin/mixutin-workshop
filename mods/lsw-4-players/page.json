@@ -1,0 +1,28 @@
+{
+  "headline": "What's different",
+  "intro": "The Complete Saga stops at two players. This mod makes room for four on one screen, in story, free play and the cantina.",
+  "cover": "/shots/cover-lsw-4-players.jpg",
+  "source": "https://github.com/mixutin/mixutin-workshop/tree/main/mods/lsw-4-players",
+  "shots": [
+    { "src": "/shots/level2.webp", "alt": "Four players in level 2, each with their own name tag, hearts and stud count." },
+    { "src": "/shots/ruins.webp", "alt": "All four together in the ruins, with Jar Jar along as the computer's character." },
+    { "src": "/shots/negotiations.webp", "alt": "The first level with four Jedi and one shared camera." }
+  ],
+  "features": [
+    { "title": "One shared camera", "text": "Everyone stays on the same screen. Anyone left behind is moved back to the group after a few seconds." },
+    { "title": "Any mix of controls", "text": "Controllers and keyboards work together, and each plugged-in keyboard is its own player." },
+    { "title": "A name and colour each", "text": "Names float over every character, and each player has a portrait, hearts and studs of their own." },
+    { "title": "Play with friends online", "text": "Made to work with Steam Remote Play Together. Only the host needs the game and the mod, and one online friend can use a keyboard." },
+    { "title": "Pick 1 to 4 players", "text": "Change it on the title screen, in the pause menu or in the app." },
+    { "title": "No game files changed", "text": "The mod is two extra files next to the game. Remove them and it's the original again." }
+  ],
+  "limits": [
+    "Made for the Steam version on Windows.",
+    "Tested with simulated controllers and keyboards so far. If something acts up with yours, please open an issue on GitHub.",
+    "Doors, buttons and story moments mostly react to players 1 and 2.",
+    "Levels with too few characters give players 3 and 4 copies of the heroes.",
+    "Shops, character select and arcade mode are still for two players.",
+    "If you raise the player count in the middle of an area, new characters appear in the next one."
+  ],
+  "notes": "First public version. Four players with a shared camera, names, own hearts and studs, and keyboards as players."
+}

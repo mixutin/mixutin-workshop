@@ -1,0 +1,14 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "mixutin-workshop",
+  "main": "src/index.ts",
+  "compatibility_date": "2026-12-22",
+  "workers_dev": false,
+  "preview_urls": false,
+  "routes": [{ "pattern": "0x11a.org", "custom_domain": true }],
+  "assets": { "directory": "public", "binding": "ASSETS" },
+  "d1_databases": [{ "binding": "DB", "database_name": "mixutin-workshop", "database_id": "43c18291-702a-4483-a232-fcc50a340f75", "migrations_dir": "migrations" }],
+  "r2_buckets": [{ "binding": "FILES", "bucket_name": "mixutin-workshop" }],
+  // Errors are logged, visits are not: the site promises not to track anyone.
+  "observability": { "enabled": true, "logs": { "enabled": true, "invocation_logs": false }, "traces": { "enabled": false } }
+}

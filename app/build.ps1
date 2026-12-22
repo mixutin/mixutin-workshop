@@ -1,0 +1,16 @@
+# Builds build\MixutinWorkshop.exe, and the tests with -Test. Needs Visual Studio or its Build Tools; the app itself needs nothing extra on Windows 10 and 11.
+param([switch]$Test)
+$ErrorActionPreference = 'Stop'; $here = $PSScriptRoot; $out = "$here\build"; New-Item -ItemType Directory -Force $out | Out-Null
+$vs = & "${env:ProgramFiles(x86)}\Microsoft Visual Studio\Installer\vswhere.exe" -latest -products * -find 'MSBuild\**\Bin\Roslyn\csc.exe' | Select-Object -First 1
+if (-not $vs) { throw 'Visual Studio with the C# compiler was not found.' }
+$v = (Get-Content "$here\release.json" -Raw | ConvertFrom-Json).version; if ($v -notmatch '^\d+\.\d+\.\d+$') { throw 'release.json needs a version like 1.2.3' }
+"[assembly: System.Reflection.AssemblyTitle(`"Mixutin Workshop`")][assembly: System.Reflection.AssemblyProduct(`"Mixutin Workshop`")][assembly: System.Reflection.AssemblyCompany(`"Mixutin`")][assembly: System.Reflection.AssemblyVersion(`"$v.0`")]`n[assembly: System.Runtime.Versioning.TargetFramework(`".NETFramework,Version=v4.8`", FrameworkDisplayName = `".NET Framework 4.8`")] // without this .NET falls back to TLS 1.0 and old screen reader support`nnamespace MixutinWorkshop { public static class AppInfo { public const string Version = `"$v`"; } }" | Set-Content "$out\AppInfo.cs" -Encoding utf8
+$fw = "$env:windir\Microsoft.NET\Framework64\v4.0.30319"; $refs = 'mscorlib','System','System.Core','System.Net.Http','System.IO.Compression','System.IO.Compression.FileSystem','System.Web.Extensions','System.Xaml','System.Xml','System.Runtime' | ForEach-Object { "/r:$fw\$_.dll" }
+$wpf = 'PresentationFramework','PresentationCore','WindowsBase' | ForEach-Object { "/r:$fw\WPF\$_.dll" }
+$fonts = 'Regular','SemiBold','ExtraBold' | ForEach-Object { "/res:$here\ui\fonts\Rubik-$_.ttf,$_.ttf" }
+# hole.ps is kept in the project, so the Windows SDK is only needed after a change to hole.fx.
+if ((Get-Item "$here\ui\hole.fx").LastWriteTime -gt (Get-Item "$here\ui\hole.ps").LastWriteTime) { $fxc = Get-ChildItem "${env:ProgramFiles(x86)}\Windows Kits\10\bin\*\x64\fxc.exe" -ErrorAction SilentlyContinue | Select-Object -Last 1; if ($fxc) { & $fxc /nologo /T ps_3_0 /E main /O3 /Fo "$here\ui\hole.ps" "$here\ui\hole.fx"; if ($LASTEXITCODE) { throw 'The black hole did not compile.' } } else { Write-Warning 'hole.fx is newer than hole.ps, but fxc from the Windows SDK was not found.' } }
+$common = '/nologo','/noconfig','/nostdlib+','/langversion:7.3','/optimize+','/deterministic+','/debug-',"/pathmap:$here=app",'/warn:4','/warnaserror+' + ''
+& $vs @common @refs @wpf /target:winexe /platform:anycpu "/out:$out\MixutinWorkshop.exe" "/win32icon:$here\ui\app.ico" "/win32manifest:$here\app.manifest" "/res:$here\ui\Main.xaml,Main.xaml" "/res:$here\ui\app.ico,app.ico" "/res:$here\ui\hole.ps,hole.ps" @fonts "$here\src\Core.cs" "$here\src\Space.cs" "$here\src\App.cs" "$out\AppInfo.cs"; if ($LASTEXITCODE) { throw 'The app did not build.' }
+if ($Test) { & $vs @common @refs /target:exe "/out:$out\Tests.exe" "$here\src\Core.cs" "$here\test\Tests.cs" "$out\AppInfo.cs"; if ($LASTEXITCODE) { throw 'The tests did not build.' }; & "$out\Tests.exe"; if ($LASTEXITCODE) { throw 'Tests failed.' } }
+"Built $out\MixutinWorkshop.exe $v ($((Get-Item "$out\MixutinWorkshop.exe").Length) bytes)"

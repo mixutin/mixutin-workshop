@@ -1,0 +1,31 @@
+/** Work shown on the front page next to the mods, which come from the database. Add new projects here. */
+export interface Project { name: string; kind: string; text: string; made: string; link: string; linkText: string; code?: string; image?: { src: string; alt: string; width: number; height: number } }
+export const REPO = "https://github.com/mixutin/mixutin-workshop";
+export const PROJECTS: Project[] = [
+  {
+    name: "Dauntless Revived", kind: "Server revival",
+    text: "Dauntless disappeared when its servers shut down in 2025. This brought version 1.4.4 back, and its launcher was downloaded more than 12,000 times.",
+    made: "A fork of Undaunted by gwog and contributors, built with a team. Now archived and continued as Ramsgate Reborn.",
+    link: "/projects/dauntless-revived", linkText: "Watch the videos and see the numbers", code: "https://github.com/mixutin/dauntless-revived",
+    image: { src: "/shots/dauntless-revived.webp", alt: "Dauntless Revived, a private server revival of Dauntless 1.4.4.", width: 1600, height: 400 },
+  },
+  {
+    name: "Constellation", kind: "Website",
+    text: "Your links, music and Discord status on one page that looks like you. Pick a theme or change every detail.",
+    made: "Free to use, with paid extras like video backgrounds and your own domain.",
+    link: "https://constellation.rip/", linkText: "Visit constellation.rip",
+    image: { src: "/shots/constellation.webp", alt: "The front page of constellation.rip: Your world, in one link.", width: 1600, height: 640 },
+  },
+  {
+    name: "Mixutin Workshop app", kind: "Windows app",
+    text: "Installs my mods, keeps them up to date and puts the game back how it was when you remove them.",
+    made: "One small file made with C# and WPF. The site and downloads run on Cloudflare Workers.",
+    link: "/app", linkText: "See the app", code: REPO,
+  },
+  {
+    name: "Zipline Workers", kind: "File sharing",
+    text: "An upload server for ShareX and Flameshot that runs on Cloudflare for free.",
+    made: "A fork of Zipline by diced, moved to Cloudflare Workers.",
+    link: "https://github.com/mixutin/zipline-workers", linkText: "See Zipline Workers",
+  },
+];

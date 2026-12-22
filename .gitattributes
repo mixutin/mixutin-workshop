@@ -1,0 +1,5 @@
+* text=auto eol=lf
+*.cmd text eol=crlf
+*.ps binary
+*.ttf binary
+*.woff2 binary

@@ -1,0 +1,41 @@
+{
+  "format": 1,
+  "id": "lsw-4-players",
+  "name": "4 Players",
+  "version": "1.0.0",
+  "author": "Mixutin",
+  "summary": "Up to four friends on one screen, with controllers, keyboards or both.",
+  "game": { "name": "LEGO Star Wars: The Complete Saga", "steamAppId": 32440, "exe": "LEGOStarWarsSaga.exe" },
+  "files": [
+    { "path": "dinput8.dll", "marker": "lsw4p loaded" },
+    { "path": "lsw4p.ini", "keep": true, "marker": "[players]" }
+  ],
+  "leftovers": ["lsw4p.log"],
+  "settings": {
+    "file": "lsw4p.ini",
+    "groups": [
+      { "title": "Players", "help": "You can also change this in the game with LB and RB, on the title screen or when paused.", "fields": [
+        { "type": "choice", "section": "players", "key": "count", "label": "How many", "default": "4", "options": ["1", "2", "3", "4"] }
+      ] },
+      { "title": "Names over heads", "fields": [
+        { "type": "text", "section": "names", "key": "p1", "label": "Player 1", "default": "P1", "max": 16, "color": "#4C8DFF" },
+        { "type": "text", "section": "names", "key": "p2", "label": "Player 2", "default": "P2", "max": 16, "color": "#3CC65A" },
+        { "type": "text", "section": "names", "key": "p3", "label": "Player 3", "default": "P3", "max": 16, "color": "#FF5A45" },
+        { "type": "text", "section": "names", "key": "p4", "label": "Player 4", "default": "P4", "max": 16, "color": "#FFCF3A" }
+      ] },
+      { "title": "Keyboard", "help": "Enter joins and pauses, Esc pauses. Each keyboard plugged into the PC is its own player.", "fields": [
+        { "type": "toggle", "section": "keyboards", "key": "enabled", "label": "Let each keyboard be a player", "default": "1" },
+        { "type": "key", "section": "keys", "key": "up", "label": "Up", "default": "W,Up" },
+        { "type": "key", "section": "keys", "key": "down", "label": "Down", "default": "S,Down" },
+        { "type": "key", "section": "keys", "key": "left", "label": "Left", "default": "A,Left" },
+        { "type": "key", "section": "keys", "key": "right", "label": "Right", "default": "D,Right" },
+        { "type": "key", "section": "keys", "key": "jump", "label": "Jump", "default": "Space" },
+        { "type": "key", "section": "keys", "key": "attack", "label": "Attack", "default": "J" },
+        { "type": "key", "section": "keys", "key": "special", "label": "Force and build", "default": "K,Backspace" },
+        { "type": "key", "section": "keys", "key": "swap", "label": "Swap character", "default": "L" },
+        { "type": "key", "section": "keys", "key": "previous", "label": "Previous character", "default": "Q" },
+        { "type": "key", "section": "keys", "key": "next", "label": "Next character", "default": "E" }
+      ] }
+    ]
+  }
+}

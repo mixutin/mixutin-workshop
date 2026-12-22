@@ -1,0 +1,29 @@
+name: Checks
+on:
+  push: { branches: [main] }
+  pull_request:
+permissions: { contents: read }
+jobs:
+  checks:
+    runs-on: windows-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with: { persist-credentials: false }
+      - uses: actions/setup-node@v4
+        with: { node-version: 24 }
+      - name: Build the 4-player mod
+        run: '& .\mods\lsw-4-players\build.cmd; if ($LASTEXITCODE) { exit 1 }'
+      - name: Build and test the app
+        run: powershell -ExecutionPolicy Bypass -File app\build.ps1 -Test
+      - name: Check and test the site
+        working-directory: site
+        shell: bash
+        run: |
+          npm ci
+          npm run check
+          npx wrangler d1 migrations apply DB --local
+          node ../tools/publish.mjs lsw-4-players --local
+          npx wrangler dev --port 8787 --ip 127.0.0.1 &
+          for i in $(seq 60); do curl -sf -o /dev/null http://127.0.0.1:8787/ && break; sleep 1; done
+          npm test

@@ -1,0 +1,108 @@
+import type { Mod, Release } from "./data";
+import { Html, html } from "./html";
+import { dauntlessBody } from "./dauntless";
+import { LOGO } from "./logo";
+import { PROJECTS, REPO } from "./projects";
+
+const size = (n: number) => (n < 1e6 ? `${Math.max(1, Math.round(n / 1e3))} KB` : `${(n / 1e6).toFixed(1)} MB`);
+const date = (iso: string) => new Date(iso).toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" });
+const times = (n: number) => (n === 1 ? "1 download" : `${n.toLocaleString("en-US")} downloads`);
+
+function layout(title: string, description: string, body: Html, image = "/shots/black-hole.webp", name = ""): Html {
+  return html`<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>${title}</title>
+<meta name="description" content="${description}">
+<meta property="og:title" content="${title}">
+<meta property="og:description" content="${description}">
+<meta property="og:image" content="https://0x11a.org${image}">
+<meta name="theme-color" content="#05060f">
+<meta name="color-scheme" content="dark">
+<link rel="icon" href="/icon.svg" type="image/svg+xml">
+<link rel="preload" href="/fonts/rubik.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/style.css">
+<script src="/space.js" type="module"></script>
+</head>
+<body data-page="${name}">
+<canvas id="space" aria-hidden="true"></canvas>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+<a class="brand" href="/">${LOGO}Mixutin Workshop</a>
+<nav aria-label="Main"><a href="/#mods">Mods</a><a href="/#work">Everything else</a><a href="/app">App</a><a href="${REPO}">GitHub</a></nav>
+</header>
+<main id="main">${body}</main>
+<footer class="foot"><p>Made by <a href="https://github.com/mixutin">Mixutin</a>. The code of this site, the app and my mods is <a href="${REPO}">on GitHub</a>.</p>
+<p>These are unofficial fan projects. They aren't made or endorsed by the games' owners, and you need your own copy of each game.</p>
+<button id="motion" type="button" hidden>Pause motion</button></footer>
+</body>
+</html>`;
+}
+
+export const dauntlessPage = (): Html => layout("Dauntless Revived: Mixutin Workshop", "How Dauntless 1.4.4 came back after its servers shut down, with videos and numbers.", dauntlessBody(), "/shots/dauntless-revived.webp");
+
+export function homePage(mods: Mod[]): Html {
+  return layout("Mixutin Workshop: game mods, games and apps", "Game mods, revived games, apps and websites by Mixutin.", html`
+<section class="hero">
+<div class="hero-text">
+<h1>${"I build all kinds of stuff.".split(" ").map((w, i) => html`<span class="word w${i}">${w}</span> `)}</h1>
+<p>I'm Mixutin, a game dev. I make games, mod them, bring dead ones back, and build apps and websites.</p>
+<p class="actions"><a class="button" href="#mods">See the mods</a><a class="button quiet" href="#work">See everything else</a></p></div>
+</section>
+<section id="mods" class="wrap">
+<h2>Mods</h2>
+${mods.length ? mods.map((m) => html`<article class="mod" data-tilt>
+<a class="mod-shot" href="/mods/${m.manifest.id}" tabindex="-1" aria-hidden="true"><img src="${(m.page.shots.at(-1))?.src}" alt="" width="1024" height="768" loading="lazy"></a>
+<div><p class="game">${m.manifest.game.name}</p>
+<h3><a href="/mods/${m.manifest.id}">${m.manifest.name}</a></h3>
+<p>${m.manifest.summary}</p>
+<p class="facts">Version ${m.release.version}, ${times(m.downloads)}</p>
+<p class="actions"><a class="button" href="/mods/${m.manifest.id}">View mod</a></p></div>
+</article>`) : html`<p>No mods are published yet.</p>`}
+</section>
+<section id="work" class="wrap">
+<h2>Everything else</h2>
+<div class="work">${PROJECTS.map((p) => html`<article data-tilt${p.image && new Html(' class="wide"')}>${p.image && html`<img src="${p.image.src}" alt="${p.image.alt}" width="${p.image.width}" height="${p.image.height}" loading="lazy">`}<p class="game">${p.kind}</p><h3>${p.name}</h3><p>${p.text}</p><p class="made">${p.made}</p><p class="links"><a href="${p.link}">${p.linkText}</a>${p.code && html`<a href="${p.code}">Source code</a>`}</p></article>`)}</div>
+</section>`, undefined, "home");
+}
+
+export function modPage(m: Mod, versions: Release[]): Html {
+  const { manifest: a, page: p, release: r } = m;
+  return layout(`${a.name} for ${a.game.name}`, a.summary, html`
+<section class="wrap mod-head">
+<div><p class="game">${a.game.name}</p><h1>${a.name}</h1><p class="lead">${p.intro}</p>
+<p class="actions"><a class="button" href="mixutinworkshop://install/${a.id}">Install with the app</a><a class="button quiet" href="/download/${a.id}/${r.version}">Download zip</a></p>
+<p class="facts">Version ${r.version}, ${size(r.size)}, ${times(m.downloads)}. The install button needs the <a href="/app">Mixutin Workshop app</a>.</p></div>
+<img src="${p.shots[0]?.src}" alt="${p.shots[0]?.alt}" width="1024" height="768">
+</section>
+<section class="wrap"><h2>${p.headline}</h2><dl class="features">${p.features.map((f) => html`<div><dt>${f.title}</dt><dd>${f.text}</dd></div>`)}</dl></section>
+<section class="wrap shots">${p.shots.slice(1).map((s) => html`<figure><img src="${s.src}" alt="${s.alt}" width="1024" height="768" loading="lazy"><figcaption>${s.alt}</figcaption></figure>`)}</section>
+<section class="wrap split"><div><h2>Good to know</h2><ul>${p.limits.map((l) => html`<li>${l}</li>`)}</ul></div>
+<div><h2>Versions</h2>${versions.map((v) => html`<h3>${v.version}</h3><p class="facts">${date(v.released)}</p><p>${v.notes}</p>`)}
+<p><a href="${p.source}">Read the source code</a></p></div></section>`, p.shots[0]?.src);
+}
+
+export function appPage(app: Release | null): Html {
+  return layout("The Mixutin Workshop app", "A small Windows app that installs, updates and removes Mixutin's game mods.", html`
+<section class="wrap mod-head">
+<div><h1>One app for all my mods</h1><p class="lead">Pick a mod, press Install, press Play. The app finds your game, sets the mod up and tells you when there's a new version.</p>
+<p class="actions">${app ? html`<a class="button" href="/download/app/${app.version}">Download for Windows</a>` : html`The app isn't out yet.`}</p>
+${app && html`<p class="facts">Version ${app.version}, ${size(app.size)}, for Windows 10 and 11. No installer.</p>`}</div>
+<img src="/shots/app.webp" alt="The app's home page, with a black hole behind it, a Play button and the 4-player mod for LEGO Star Wars switched on." width="1240" height="800">
+</section>
+<section class="wrap"><h2>What it does</h2><dl class="features">
+<div><dt>A library of mods</dt><dd>Browse and search everything I've made, and see what you have, what's on and what has an update.</dd></div>
+<div><dt>Finds your games</dt><dd>It looks through your Steam libraries. If a game is somewhere else, you point it to the folder.</dd></div>
+<div><dt>Keeps your game safe</dt><dd>If a mod replaces a file, the original is kept and put back when you turn the mod off.</dd></div>
+<div><dt>Settings without text files</dt><dd>Change player names, player count and keys in the app.</dd></div>
+<div><dt>A live black hole</dt><dd>Your graphics card draws it, and it rests while you play. You can turn it and the animations off in the settings.</dd></div>
+<div><dt>Checks every download</dt><dd>A file that doesn't match what I published is thrown away.</dd></div>
+</dl></section>
+<section class="wrap split"><div><h2>First start</h2><p>Windows may say it doesn't know the app, because it isn't signed with a paid certificate. Choose “More info”, then “Run anyway”. If you'd rather check first, the source is on <a href="${REPO}">GitHub</a>.</p><p>Give the app a folder of its own instead of leaving it in Downloads. To get rid of it, remove your mods in the app first, then delete the file.</p></div>
+<div><h2>Privacy</h2><p>No account and no tracking. The app only contacts 0x11a.org, to get the mod list and downloads. The site counts downloads per file, not who made them. Cloudflare hosts the site, so it handles your IP address to deliver the files.</p>
+${app && html`<h3>File check (SHA-256)</h3><p class="hash">${app.sha256}</p>`}</div></section>`, "/shots/app.webp");
+}
+
+export const notFoundPage = (): Html => layout("Page not found", "That page doesn't exist.", html`<section class="wrap"><h1>That page doesn't exist</h1><p>The link may be old. <a href="/#mods">See all mods</a>.</p></section>`);
