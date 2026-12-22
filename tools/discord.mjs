@@ -26,7 +26,7 @@ async function main() {
   await discord("PATCH", "/users/@me", { avatar: picture }).catch((e) => console.log(`The bot's picture wasn't changed: ${e.message}`));
   await discord("PUT", `/applications/${app.id}/commands`, COMMANDS); console.log("Its picture, text and commands are set.");
   // One command line without anything from outside in it; the secrets go in through stdin.
-  const r = spawnSync("npx wrangler secret bulk", { cwd: site, shell: true, input: JSON.stringify({ DISCORD_TOKEN: token, DISCORD_KEY: app.verify_key, DISCORD_APP: app.id }), stdio: ["pipe", "inherit", "inherit"] }); if (r.status) throw new Error("Cloudflare didn't take the secrets. See the message above.");
+  const r = spawnSync("npx wrangler secret bulk", { cwd: site, shell: true, input: JSON.stringify({ DISCORD_TOKEN: token, DISCORD_KEY: app.verify_key, DISCORD_APP: app.id }), stdio: ["pipe", "inherit", "inherit"] }); if (r.status !== 0) throw new Error("Cloudflare didn't take the secrets. See the message above.");
   for (let i = 0; ; i++) { process.stdout.write(i ? "." : "Waiting until the site knows the bot"); await new Promise((f) => setTimeout(f, 8000)); try { await discord("PATCH", "/applications/@me", { interactions_endpoint_url: ENDPOINT }); break; } catch (e) { if (i >= 9) throw e; } }
   console.log(`\nDone. Add the bot to a server with the button on ${ENDPOINT}`);
 }
