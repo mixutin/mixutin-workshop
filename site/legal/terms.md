@@ -11,6 +11,7 @@ The code is open source under the [MIT licence](https://github.com/mixutin/mixut
 - You need your own legal copy of each game.
 - These are unofficial fan projects. They aren't made or endorsed by the games' owners, and the games and their names belong to those owners.
 - Mods change how a game works, so things can go wrong. Back up your saves first.
+- The programs under "Mirrors" are made by other people and have their own licences. I only pass on unchanged copies.
 - Follow the rules of the game and of any online service you use it with. Don't use the mods to cheat against other people.
 
 ## The Horizon Discord bot

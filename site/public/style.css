@@ -93,6 +93,6 @@ p { margin: .8rem 0; max-width: 62ch; }
 ::view-transition-old(root) { animation: fall-in .4s cubic-bezier(.6, 0, .9, .4) both; transform-origin: 80% 40%; } ::view-transition-new(root) { animation: come-out .55s cubic-bezier(.1, .7, .2, 1) both; }
 
 @media (max-width: 52rem) { .mod, .mod-head, .skill { grid-template-columns: minmax(0, 1fr); } .mod-shot { border-radius: 1.1rem 1.1rem 0 0; } .hero { align-items: flex-end; } }
-@media (max-width: 40rem) { .top nav { gap: .3rem 1.15rem; } .top nav a:last-child { display: none; } .logos, .skill ul { grid-template-columns: repeat(auto-fill, minmax(6rem, 1fr)); gap: 1.6rem .6rem; font-size: .95rem; } }
+@media (max-width: 40rem) { .top { background: linear-gradient(#05060ff5 88%, #05060f00); } .top nav { gap: .3rem 1.15rem; } .top nav a:last-child { display: none; } .logos, .skill ul { grid-template-columns: repeat(auto-fill, minmax(6rem, 1fr)); gap: 1.6rem .6rem; font-size: .95rem; } }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } @view-transition { navigation: none; } }
 .still, .still * { transition: none !important; scroll-behavior: auto !important; }

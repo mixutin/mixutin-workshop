@@ -24,6 +24,7 @@ jobs:
           npm run check
           npx wrangler d1 migrations apply DB --local
           node ../tools/publish.mjs lsw-4-players --local
+          node ../tools/mirror.mjs --local
           npx wrangler d1 execute DB --local --file test/news.sql
           npx wrangler dev --local --port 8787 --ip 127.0.0.1 &
           for i in $(seq 60); do curl -sf -o /dev/null http://127.0.0.1:8787/ && break; sleep 1; done

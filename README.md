@@ -11,7 +11,7 @@ My game mods, the Windows app that installs them, and the site at [0x11a.org](ht
 | [`mods/`](mods) | The mods. Right now: [4 Players](mods/lsw-4-players) for LEGO Star Wars: The Complete Saga |
 | [`app/`](app) | The mod manager. C# and WPF, one exe, nothing else to install on Windows 10 and 11 |
 | [`site/`](site) | The website and download server. A Cloudflare Worker with D1 and R2 |
-| [`tools/`](tools) | `publish.mjs`, which puts a mod or the app on the site |
+| [`tools/`](tools) | `publish.mjs`, which puts a mod or the app on the site, and `mirror.mjs`, which copies the programs in `site/src/mirror-files.ts` from their official pages |
 
 ## How the app treats your game
 
@@ -36,6 +36,7 @@ cd site
 npm ci
 npx wrangler d1 migrations apply DB --local
 node ..\tools\publish.mjs lsw-4-players --local
+node ..\tools\mirror.mjs --local
 npm run dev
 ```
 

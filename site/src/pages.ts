@@ -6,6 +6,7 @@ import { discordBody } from "./discord";
 import { LEGAL, legalBody } from "./legal";
 import { LOGO } from "./logo";
 import { POSTS, blogBody, day, postBody, postCards, type Post } from "./blog";
+import { ds4Body } from "./mirror";
 import { dayBody, newsBody, newsRow, type Edition } from "./news";
 import { PROJECTS, REPO, type Project } from "./projects";
 import { skillsBody, skillsRow } from "./skills";
@@ -82,7 +83,9 @@ export const modsPage = (mods: Mod[]): Html => layout("Mods: Mixutin Workshop", 
 <section class="wrap" aria-label="All mods">${modCards(mods)}</section>`, undefined, "mods");
 export const projectsPage = (): Html => layout("Projects: Mixutin Workshop", "Revived games, websites and apps by Mixutin.", html`
 <section class="wrap page-head"><h1>Projects</h1><p class="lead">Everything that isn't a mod: a game brought back to life, websites and apps.</p></section>
-<section class="wrap" aria-label="All projects">${projectCards(PROJECTS)}</section>`, undefined, "projects");
+<section class="wrap" aria-label="All projects">${projectCards(PROJECTS)}</section>
+<section class="wrap"><h2>Mirrors</h2><p>Useful programs by other people that I keep a copy of: <a href="/ds4windows">DS4Windows</a>, for playing with a PlayStation or Switch controller on a PC.</p></section>`, undefined, "projects");
+export const ds4Page = (): Html => layout("DS4Windows 3.9.9 download mirror", "An unchanged copy of DS4Windows 3.9.9, for using PlayStation and Switch controllers on a PC, with its source code.", ds4Body(), undefined, "projects");
 export const skillsPage = (): Html => layout("Skills: Mixutin Workshop", "What Mixutin builds with: Unity, Roblox Studio, full stack web, Cloudflare, desktop apps, cyber security and more.", skillsBody(), undefined, "skills");
 export const blogPage = (): Html => layout("Blog: Mixutin Workshop", "How the things I make work, and what went wrong on the way.", blogBody(), undefined, "blog");
 export const legalPage = (path: string): Html => layout(`${LEGAL[path].title}: Mixutin Workshop`, LEGAL[path].summary, legalBody(LEGAL[path]));

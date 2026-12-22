@@ -5,7 +5,7 @@ import { test } from "node:test";
 const site = process.env.SITE ?? "http://127.0.0.1:8787", get = (p, o) => fetch(site + p, { redirect: "manual", ...o });
 
 test("pages load, are escaped and have the security headers", async () => {
-  for (const p of ["/", "/mods", "/projects", "/skills", "/blog", "/blog/four-players", "/blog/black-hole", "/app", "/mods/lsw-4-players", "/projects/dauntless-revived", "/news", "/news/2001-01-01", "/discord", "/privacy", "/terms"]) {
+  for (const p of ["/", "/mods", "/projects", "/skills", "/blog", "/blog/four-players", "/blog/black-hole", "/app", "/mods/lsw-4-players", "/projects/dauntless-revived", "/news", "/news/2001-01-01", "/discord", "/privacy", "/terms", "/ds4windows"]) {
     const r = await get(p), t = await r.text();
     assert.equal(r.status, 200, p); assert.match(r.headers.get("content-security-policy"), /default-src 'none'/); assert.ok(!/undefined|\[object/.test(t), p);
   }
@@ -19,6 +19,11 @@ test("the catalog matches the file it points to, and downloads are counted", asy
   await new Promise((f) => setTimeout(f, 500));
   assert.equal((await (await get(`/api/catalog?${Date.now()}`)).json()).mods[0].downloads, m.downloads + 1);
   const h = await get(`/download/${m.manifest.id}`, { method: "HEAD" }); assert.equal(h.status, 200); assert.equal(Number(h.headers.get("content-length")), m.size);
+});
+test("mirrored programs are exactly the official files", async () => {
+  const { MIRROR } = await import("../src/mirror-files.ts"), t = await (await get("/ds4windows")).text();
+  for (const f of MIRROR) { const r = await get(`/ds4windows/${f.name}`), b = Buffer.from(await r.arrayBuffer()); assert.equal(r.status, 200, f.name); assert.equal(b.length, f.size); assert.equal(createHash("sha256").update(b).digest("hex"), f.sha256); assert.ok(t.includes(`/ds4windows/${f.name}`)); }
+  for (const p of ["/ds4windows/nope.zip", "/ds4windows/..%2fmods", "/ds4windows/copying.txt"]) assert.equal((await get(p)).status, 404, p);
 });
 test("game art comes from Steam, only for games with a mod", async () => {
   const c = await (await get("/api/catalog")).json(); assert.match(c.mods[0].cover, /^\/shots\/[a-z0-9-]+\.(jpg|png)$/);

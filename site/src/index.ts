@@ -4,7 +4,8 @@ import { makeNews } from "./gather";
 import { Html } from "./html";
 import { edition, editions, newsFeed } from "./news";
 import { POSTS, feed } from "./blog";
-import { appPage, blogPage, dauntlessPage, discordPage, homePage, legalPage, modPage, modsPage, newsDayPage, newsPage, notFoundPage, postPage, projectsPage, skillsPage } from "./pages";
+import { MIRROR } from "./mirror-files";
+import { appPage, blogPage, dauntlessPage, discordPage, ds4Page, homePage, legalPage, modPage, modsPage, newsDayPage, newsPage, notFoundPage, postPage, projectsPage, skillsPage } from "./pages";
 
 const HEADERS: Record<string, string> = {
   "content-security-policy": "default-src 'none'; style-src 'self'; img-src 'self'; frame-src https://www.youtube-nocookie.com https://www.tiktok.com; font-src 'self'; script-src 'self'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'",
@@ -33,6 +34,14 @@ async function download(req: Request, env: Env, ctx: ExecutionContext, id: strin
       "content-disposition": `attachment; filename="${id === "app" ? "MixutinWorkshop.exe" : `${id}-${r.version}.zip`}"`, "x-sha256": r.sha256,
     },
   });
+}
+
+/** Sends a mirrored program, exactly as its makers published it. */
+async function mirrored(req: Request, env: Env, name: string): Promise<Response> {
+  const f = MIRROR.find((x) => x.name === name), file = f && (await env.FILES.get(`mirror/${f.name}`));
+  if (!f || !file) return page(notFoundPage(), 404);
+  const text = f.type.startsWith("text/");
+  return new Response(req.method === "HEAD" ? null : file.body, { headers: { ...HEADERS, "content-type": f.type, "content-length": String(file.size), "cache-control": "public, max-age=3600", "content-disposition": `${text ? "inline" : "attachment"}; filename="${f.name}"`, "x-sha256": f.sha256 } });
 }
 
 const ART = /^\/shots\/steam-(\d{1,8})-(tall|wide|hero)\.jpg$/;
@@ -77,6 +86,8 @@ export default {
       if (pathname.startsWith("/blog/")) { const post = POSTS.find((p) => pathname === `/blog/${p.id}`); return post ? page(postPage(post)) : page(notFoundPage(), 404); }
       if (pathname.length > 1 && pathname.endsWith("/")) { url.pathname = pathname.replace(/^\/+/, "/").replace(/\/+$/, "") || "/"; return Response.redirect(url.href, 301); }
       if (pathname === "/projects/dauntless-revived") return page(dauntlessPage());
+      if (pathname === "/ds4windows") return page(ds4Page());
+      if (pathname.startsWith("/ds4windows/")) return await mirrored(req, env, pathname.slice(12));
       if (pathname === "/app") return page(appPage(await latest(env.DB, "app")));
       if (pathname === "/api/catalog") return await catalog(env);
       let m = ART.exec(pathname);
