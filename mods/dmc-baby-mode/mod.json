@@ -1,0 +1,104 @@
+{
+  "format": 1,
+  "id": "dmc-baby-mode",
+  "name": "Baby Mode",
+  "version": "1.0.0",
+  "author": "Mixutin",
+  "summary": "Press one button and get full combos, on any difficulty, in all three games.",
+  "game": {
+    "name": "Devil May Cry HD Collection",
+    "steamAppId": 631510,
+    "exe": "dmcLauncher.exe"
+  },
+  "files": [
+    {
+      "path": "dinput8.dll",
+      "marker": "babymode loaded"
+    },
+    {
+      "path": "babymode.ini",
+      "keep": true,
+      "marker": "[baby]"
+    }
+  ],
+  "leftovers": [
+    "babymode.log"
+  ],
+  "settings": {
+    "file": "babymode.ini",
+    "groups": [
+      {
+        "title": "Baby mode",
+        "help": "You can also switch it in the game with F8, or by pressing both sticks in.",
+        "fields": [
+          {
+            "type": "toggle",
+            "section": "baby",
+            "key": "enabled",
+            "label": "On when the game starts",
+            "default": "1"
+          },
+          {
+            "type": "toggle",
+            "section": "baby",
+            "key": "hold",
+            "label": "Hold attack to keep the combo going",
+            "default": "1"
+          },
+          {
+            "type": "toggle",
+            "section": "baby",
+            "key": "sound",
+            "label": "Sound when switching",
+            "default": "1"
+          }
+        ]
+      },
+      {
+        "title": "On and off",
+        "fields": [
+          {
+            "type": "key",
+            "section": "baby",
+            "key": "key",
+            "label": "Keyboard key",
+            "default": "F8"
+          },
+          {
+            "type": "toggle",
+            "section": "baby",
+            "key": "pad_toggle",
+            "label": "Both sticks in on a controller",
+            "default": "1"
+          }
+        ]
+      },
+      {
+        "title": "Games",
+        "fields": [
+          {
+            "type": "toggle",
+            "section": "games",
+            "key": "dmc1",
+            "label": "Devil May Cry",
+            "default": "1"
+          },
+          {
+            "type": "toggle",
+            "section": "games",
+            "key": "dmc2",
+            "label": "Devil May Cry 2",
+            "default": "1"
+          },
+          {
+            "type": "toggle",
+            "section": "games",
+            "key": "dmc3",
+            "label": "Devil May Cry 3",
+            "default": "1"
+          }
+        ]
+      }
+    ]
+  }
+}

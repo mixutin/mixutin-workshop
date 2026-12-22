@@ -5,7 +5,7 @@ export interface Manifest {
 }
 export interface Page {
   headline: string; intro: string; cover?: string; shots: { src: string; alt: string }[];
-  features: { title: string; text: string }[]; limits: string[]; source: string;
+  manual?: boolean; features: { title: string; text: string }[]; limits: string[]; source: string;
 }
 export interface Release { version: string; sha256: string; size: number; notes: string; released: string; file: string }
 export interface Mod { manifest: Manifest; page: Page; release: Release; downloads: number }
@@ -21,7 +21,7 @@ const toMod = (r: Row): Mod => ({
   release: { version: r.version, sha256: r.sha256, size: r.size, notes: r.notes, released: r.released, file: r.file },
 });
 export async function allMods(db: D1Database): Promise<Mod[]> {
-  return (await db.prepare(`${LATEST} ORDER BY m.sort, m.id`).all<Row>()).results.map(toMod);
+  return (await db.prepare(`${LATEST} ORDER BY m.sort, (SELECT MIN(released) FROM releases WHERE mod_id = m.id) DESC, m.id`).all<Row>()).results.map(toMod);
 }
 export async function oneMod(db: D1Database, id: string): Promise<Mod | null> {
   const r = await db.prepare(`${LATEST} AND m.id = ?`).bind(id).first<Row>();

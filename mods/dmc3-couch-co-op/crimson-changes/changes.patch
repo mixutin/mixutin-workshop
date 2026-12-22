@@ -1,0 +1,313 @@
+diff --git a/src/Actor.cpp b/src/Actor.cpp
+index 27d16d6..caa3ed0 100644
+--- a/src/Actor.cpp
++++ b/src/Actor.cpp
+@@ -37,6 +37,7 @@
+ #include "CrimsonPatches.hpp"
+ #include "CrimsonDetours.hpp"
+ #include "CrimsonEfk.hpp"
++#include "Coop.hpp" // dmc3coop
+ // @Remove
+ #define g_enableLockOnFixes true
+ 
+@@ -1660,7 +1661,9 @@ template <typename T> void UpdateModel(T& actorData) {
+     auto& costumeFileId = characterModelData.costumeFileId;
+     auto& coat          = characterModelData.coat;
+ 
+-    auto& file = File_staticFiles[costumeFileId];
++    // dmc3coop: a player with a community skin gets their own model file
++    struct { FileManager::Metadata& own; uint8 player; bool dante; byte8* operator[](uint32 i) { auto f = dante ? Coop::SkinFile(player, i) : 0; return f ? f : own[i]; } }
++    file = { File_staticFiles[costumeFileId], actorData.newPlayerIndex, character == CHARACTER::DANTE };
+ 
+     byte8* modelFile   = 0;
+     byte8* textureFile = 0;
+@@ -2615,6 +2618,7 @@ template <typename T> byte8* CreatePlayerActor(uint8 playerIndex, uint8 characte
+     } else {
+         actorData.costume = selectedCostume;
+     }
++    if (selectedCharacter == CHARACTER::DANTE) actorData.costume = Coop::Costume(playerIndex, actorData.costume); // dmc3coop
+ 
+     // Necessary when for example character is Vergil and session character is Dante.
+     // Since Dante has more costumes, the index could go out of range.
+@@ -9095,7 +9099,7 @@ float ApplyDamage(byte8* dest, float value) {
+             value *= activeCrimsonGameplay.Cheats.Damage.playerReceivedDmgMult;
+             if (activeCrimsonGameplay.Cheats.Damage.playerReceiveDmgDisable)
+                 value = 0.0f;
+-            
++            value = Coop::PlayerDamage(actorData, 0, value); // dmc3coop
+         }
+     }();
+ 
+@@ -9117,6 +9121,7 @@ float ApplyDamage(byte8* dest, float value) {
+             value *= activeCrimsonGameplay.Cheats.Damage.playerReceivedDmgMult;
+             if (activeCrimsonGameplay.Cheats.Damage.playerReceiveDmgDisable)
+                 value = 0.0f;
++            if (actorData.newEntityIndex == ENTITY::MAIN) value = Coop::PlayerDamage(actorData, actorData.newPlayerIndex, value); // dmc3coop
+             break;
+         }
+     }
+@@ -9124,6 +9129,7 @@ float ApplyDamage(byte8* dest, float value) {
+     // Enemy
+     if (!match) {
+         value *= activeCrimsonGameplay.Cheats.Damage.enemyReceivedDmgMult;
++        value = Coop::EnemyDamage(dest, value); // dmc3coop
+         if (activeCrimsonGameplay.Cheats.Damage.enemyRecieveDmgDisable)
+             value = 0.0f;
+         auto pool_13274 = *reinterpret_cast<byte8***>(appBaseAddr + 0xC90E28);
+diff --git a/src/CMakeLists.txt b/src/CMakeLists.txt
+index 0d6d055..55f2bc1 100644
+--- a/src/CMakeLists.txt
++++ b/src/CMakeLists.txt
+@@ -209,6 +209,8 @@ file(GLOB MAIN_SRC
+     CrimsonLDK.cpp
+     CrimsonLDK.hpp
+     CrimsonUtil.cpp
++    Coop.cpp
++    Coop.hpp
+     CrimsonUtil.hpp
+     CrimsonVisualStyle.cpp
+     CrimsonVisualStyle.hpp
+@@ -345,6 +347,11 @@ target_compile_options(${PROJECT_NAME} PRIVATE
+ set_target_properties(${PROJECT_NAME} PROPERTIES 
+ OUTPUT_NAME Crimson)
+ 
++# dmc3coop: keep the builder's folder names out of the DLL
++file(TO_NATIVE_PATH "${CMAKE_CURRENT_SOURCE_DIR}/" COOP_TRIM)
++set_source_files_properties(${UI_SRC} PROPERTIES COMPILE_OPTIONS "/d1trimfile:${COOP_TRIM}")
++target_link_options(${PROJECT_NAME} PRIVATE /PDBALTPATH:%_PDB%)
++
+ project(dinput8_injector)
+ 
+ set(DI_SOURCE
+diff --git a/src/Crimson.cpp b/src/Crimson.cpp
+index 5c6df2f..37d9a54 100644
+--- a/src/Crimson.cpp
++++ b/src/Crimson.cpp
+@@ -40,6 +40,7 @@
+ #include "Core/DebugSwitch.hpp"
+ #include "CrimsonFileHandling.hpp"
+ #include "CrimsonGameModes.hpp"
++#include "Coop.hpp" // dmc3coop
+ #include "UI/WeaponWheel.hpp"
+ #include "CrimsonHighFPSFixes.hpp"
+ 
+@@ -90,6 +91,7 @@ uint32 DllMain(HINSTANCE instance, uint32 reason, LPVOID reserved) {
+         InitConfig();
+         LoadConfig();
+         LoadConfigGameplay();
++        Coop::Init(); // dmc3coop
+ 
+ 
+         ExpConfig::InitExp();
+@@ -206,7 +208,7 @@ uint32 DllMain(HINSTANCE instance, uint32 reason, LPVOID reserved) {
+         CrimsonDetours::ToggleDanteTrickAlterations(true);
+         ToggleChronoSwords(activeCrimsonGameplay.Cheats.Vergil.chronoSwords);
+         UI::g_UIContext.SelectedGameMode = (UI::UIContext::GameModes)activeCrimsonGameplay.GameMode.preset;
+-        CrimsonGameModes::SetGameModeMasked(activeCrimsonGameplay.GameMode.preset);
++        CrimsonGameModes::SetGameModeMasked(activeCrimsonGameplay.GameMode.preset); if (Coop::Enabled()) queuedConfig.Actor.enable = true; // dmc3coop
+         CrimsonGameplay::AdjustDMC4MobilitySettings();
+ 
+         Arcade::Toggle(false);
+diff --git a/src/CrimsonEfk.cpp b/src/CrimsonEfk.cpp
+index cb0e4c3..093219e 100644
+--- a/src/CrimsonEfk.cpp
++++ b/src/CrimsonEfk.cpp
+@@ -758,7 +758,7 @@ public:
+         //I LITERALLY JUST ADDED A NULLPTR CHECK THAT WAS IT NORMAL CODE RESUMES
+ 
+ #if 0
+-        Devil3::sRender* render = (Devil3::sRender*)0x140C0B410;
++        Devil3::sRender* render = (Devil3::sRender*)((uintptr_t)appBaseAddr + 0xC0B410); // dmc3coop: works wherever Windows puts the game
+         ID3D11RenderTargetView* pRTV = nullptr;
+         ID3D11DepthStencilView* pDSV = nullptr;
+         pDSV = render->renderTargets[g_rt_index].depthStencilView;
+@@ -1091,7 +1091,7 @@ public:
+ #if 0
+         static constexpr ptrdiff_t RENDER_OFFSET = 0x425B0;
+         s_renderProcHook = std::make_unique<Utility::Detour_t>(
+-            (uintptr_t)0x14032D8C0,
++            (uintptr_t)appBaseAddr + 0x32D8C0, // dmc3coop
+             sub_14032D8C0, NULL,
+             "srender_draw_stuff_maybe");
+         bool res = s_renderProcHook->Toggle();
+diff --git a/src/CrimsonEnemyAITarget.cpp b/src/CrimsonEnemyAITarget.cpp
+index e6d1dd4..159f021 100644
+--- a/src/CrimsonEnemyAITarget.cpp
++++ b/src/CrimsonEnemyAITarget.cpp
+@@ -15,6 +15,7 @@
+ #include "CrimsonPatches.hpp"
+ #include "CrimsonLDK.hpp"
+ #include "Actor.hpp"
++#include "Coop.hpp" // dmc3coop
+ 
+ namespace CrimsonEnemyAITarget {
+ 
+@@ -183,7 +184,7 @@ uintptr_t EnemyTargetPlayerSelection(const glm::vec3& enemyPosition, bool hasVal
+ 		if (!hasValidEnemyPosition)
+ 			continue; // Skip distance check if we don't know the enemy position
+ 
+-		if (actorData.dead) {
++		if (actorData.dead || Coop::IsDown(playerIndex)) { // dmc3coop
+ 			continue; // Skip dead players
+ 		}
+ 
+diff --git a/src/CrimsonGUI.cpp b/src/CrimsonGUI.cpp
+index e89d54d..27c0cf0 100644
+--- a/src/CrimsonGUI.cpp
++++ b/src/CrimsonGUI.cpp
+@@ -85,6 +85,7 @@
+ #include "CrimsonHUD.hpp"
+ #include "CrimsonFX.hpp"
+ #include "CrimsonReversedCalls.hpp"
++#include "Coop.hpp" // dmc3coop
+ 
+ #define SDL_FUNCTION_DECLRATION(X) decltype(X)* fn_##X
+ #define LOAD_SDL_FUNCTION(X) fn_##X = GetSDLFunction<decltype(X)*>(#X)
+@@ -2394,8 +2395,8 @@ void WeaponWheelsMultiplayerController(IDXGISwapChain* pSwapChain) {
+ 		const float baseY = g_renderSize.y * 0.8462f; // Bottom of the screen
+ 
+ 
+-		ImVec2 multiplayerPosMelee = ImVec2(baseXMelee + barSpacing * (playerIndex), baseY);
+-		ImVec2 multiplayerPosRanged = ImVec2(baseXRanged + barSpacing * (playerIndex), baseY);
++		ImVec2 multiplayerPosMelee = ImVec2(baseXMelee + barSpacing * (playerIndex - (Coop::Enabled() && playerIndex > 1 ? playerIndex - 1 : 0)), baseY - g_renderSize.y * 0.1f * (Coop::Enabled() && playerIndex > 1 ? playerIndex - 1 : 0)) /* dmc3coop: stacked on the left, clear of the boss bar */;
++		ImVec2 multiplayerPosRanged = ImVec2(baseXRanged + barSpacing * (playerIndex - (Coop::Enabled() && playerIndex > 1 ? playerIndex - 1 : 0)), baseY - g_renderSize.y * 0.1f * (Coop::Enabled() && playerIndex > 1 ? playerIndex - 1 : 0));
+ 
+ 		std::string meleeWheelName = "MeleeWheel " + std::to_string(playerIndex + 1);
+ 		std::string rangedWheelName = "RangedWheel " + std::to_string(playerIndex + 1);
+@@ -4071,7 +4072,8 @@ void RenderMissionResultGameModeStats() {
+ 			ImGui::PushFont(g_ImGuiFont_Messenger[25.0f]);
+ 			ImGui::Text("Multiplayer");
+ 
+-			if (activeCrimsonGameplay.Gameplay.General.multiplayerDamageScaling && 
++			if (Coop::Enabled()) { ImGui::SameLine(); ImGui::Text(" (enemy health x%.1f, bosses x%.1f)", Coop::EnemyHealth(), Coop::BossHealth()); } // dmc3coop
++			else if (activeCrimsonGameplay.Gameplay.General.multiplayerDamageScaling && 
+ 				!activeCrimsonGameplay.Cheats.General.customDamage) {
+ 				ImGui::SameLine();
+ 				ImGui::Text(" (Dmg Scaling %.1f)", activeCrimsonGameplay.Cheats.Damage.enemyReceivedDmgMult);
+@@ -4608,9 +4610,9 @@ void RenderMultiplayerBar(
+ 	
+ 
+ 	ImVec2 pos = ImVec2(
+-		baseX + barSpacing * (playerIndex),
++		baseX + barSpacing * (playerIndex - (Coop::Enabled() && playerIndex > 1 ? playerIndex - 1 : 0)), // dmc3coop: stacked on the left, clear of the boss bar
+ 		//baseY - barSpacing * (activeConfig.Actor.playerCount - playerIndex) // Inverted
+-		baseY
++		baseY - g_renderSize.y * 0.1f * (Coop::Enabled() && playerIndex > 1 ? playerIndex - 1 : 0)
+ 	);
+ 
+ 	ImGui::SetNextWindowPos(pos);
+@@ -4668,6 +4670,7 @@ void RenderMultiplayerBar(
+ 		ImGui::PopFont();
+ 
+ 		ImGui::PushStyleColor(ImGuiCol_Text, ImVec4(0, 0, 0, alpha));
++		if (Coop::Enabled()) { auto c = ConvertColorFromUint8ToVec4(activeCrimsonConfig.PlayerProperties.playerColor[playerIndex]); hitColor = ImVec4(c.x, c.y, c.z, hitColor.w); } // dmc3coop: the bar matches the tag
+ 		ImGui::PushStyleColor(ImGuiCol_PlotHistogram, *reinterpret_cast<ImVec4*>(&hitColor));
+ 		ImGui::ProgressBar(hitPoints, ImVec2(200 * scaleFactorY, 10 * scaleFactorY), "");
+ 		ImGui::PopStyleColor(2);
+@@ -14221,8 +14224,9 @@ void Main(IDXGISwapChain* pSwapChain) {
+ 
+ 		versionCheckerThread = std::thread{
+ 			[&] {
+-				WebAPICalls::GetInstance().QueueLatestRelease(60000);
+-                WebAPICalls::GetInstance().QueuePatrons(60000);
++				// dmc3coop: no update check, this is a changed version. The supporter list comes from the built-in copy.
++				UI::LoadDefaultPatrons();
++				UI::patronsQueueResult = WebAPIResult::Success;
+ 			}
+ 		};
+     }
+@@ -16656,7 +16660,7 @@ void ExperimentalInputUpdate() {
+ 	}
+ 	if (hasEnteredMainScene) {
+ 		for (uint8 playerIndex = 0; playerIndex < 4; playerIndex++) {
+-			CrimsonReversedCalls::InputsUpdate_sub_14032CFE0(0x140D54A10, playerIndex, 0);
++			CrimsonReversedCalls::InputsUpdate_sub_14032CFE0((uintptr_t)appBaseAddr + 0xD54A10, playerIndex, 0);
+ 		}
+ 	}
+ }
+@@ -16715,6 +16719,7 @@ void GUI_Render(IDXGISwapChain* pSwapChain) {
+     CrimsonTimers::CallAllTimers();
+ 
+     MultiplayerBars(pSwapChain);
++    Coop::Draw(); // dmc3coop
+ 	DummyWeaponWheelController(pSwapChain);
+ 	WeaponWheels1PController(pSwapChain);
+ 	WeaponWheelsMultiplayerController(pSwapChain);
+diff --git a/src/CrimsonGameModes.cpp b/src/CrimsonGameModes.cpp
+index 4c9da52..3694269 100644
+--- a/src/CrimsonGameModes.cpp
++++ b/src/CrimsonGameModes.cpp
+@@ -638,7 +638,7 @@ void UpdateCheatsPostPreset() {
+ 	//CrimsonPatches::SetEnemyDTMode(activeCrimsonGameplay.Gameplay.ExtraDifficulty.enemyDTMode);
+ }
+ 
+-void CrimsonGameModes::SetGameModePreset(uint8 mode) {
++void CrimsonGameModes::SetGameModePreset(uint8 mode, bool apply) {
+ 	// This function sets the game mode using full assignment,
+ 	// meaning it updates all fields in the Gameplay and Cheats structures,
+ 	// regardless of whether they are obligatory for the mode or not.
+@@ -667,7 +667,7 @@ void CrimsonGameModes::SetGameModePreset(uint8 mode) {
+ 	// Set the preset field explicitly
+ 	activeCrimsonGameplay.GameMode.preset = mode;
+ 	queuedCrimsonGameplay.GameMode.preset = mode;
+-	UpdateCheatsPostPreset();
++	if (apply) UpdateCheatsPostPreset();
+ }
+ 
+ void CrimsonGameModes::SetGameModeMasked(uint8 mode) {
+diff --git a/src/CrimsonGameModes.hpp b/src/CrimsonGameModes.hpp
+index b599cba..9251999 100644
+--- a/src/CrimsonGameModes.hpp
++++ b/src/CrimsonGameModes.hpp
+@@ -6,7 +6,7 @@
+ extern CrimsonConfigGameplayMask activeCrimsonGameplayMask;
+ 
+ namespace CrimsonGameModes {
+-void SetGameModePreset(uint8 mode);
++void SetGameModePreset(uint8 mode, bool apply = true); // dmc3coop: apply
+ void SetGameModeMasked(uint8 mode);
+ void TrackGameMode();
+ void TrackCheats();
+diff --git a/src/CrimsonOnTick.cpp b/src/CrimsonOnTick.cpp
+index 8dc36e8..89bdcaf 100644
+--- a/src/CrimsonOnTick.cpp
++++ b/src/CrimsonOnTick.cpp
+@@ -32,6 +32,7 @@
+ #include "CrimsonHighFPSFixes.hpp"
+ #include "HUD.hpp"
+ #include "CrimsonGameplay.hpp"
++#include "Coop.hpp" // dmc3coop
+ 
+ 
+ namespace CrimsonOnTick {
+@@ -2137,6 +2138,7 @@ void TriggerOnTickFuncs() {
+ 	// These functions run OnTick globally (in game and in menus) through Game Thread
+ 
+ 	CallGameplayFuncs();
++	Coop::Tick(); // dmc3coop
+ 	ForceDifficultyController();
+ 	MultiplayerDamageScaling();
+ 	ControlMenuFadeouts();
+diff --git a/src/DMC3Input.cpp b/src/DMC3Input.cpp
+index 4e95e47..d6ca915 100644
+--- a/src/DMC3Input.cpp
++++ b/src/DMC3Input.cpp
+@@ -16,6 +16,7 @@
+ #include "ImGuiExtra.hpp"
+ #include "CrimsonGUI.hpp"
+ #include "CrimsonConfig.hpp"
++#include "Coop.hpp" // dmc3coop
+ 
+ #define NUM_BINDS_WITHOUT_START 15
+ 
+@@ -857,7 +858,9 @@ static DWORD WINAPI Hooked_XInputGetState(DWORD dwUserIndex, XINPUT_STATE* pStat
+     const DWORD physSlot = (dwUserIndex < (DWORD)PLAYER_COUNT)
+         ? (DWORD)activeCrimsonConfig.System.xinputSlots[dwUserIndex]
+         : dwUserIndex;
+-    return s_XInputGetStateHook->GetTrampoline<decltype(&XInputGetState)>()(physSlot, pState);
++    auto result = s_XInputGetStateHook->GetTrampoline<decltype(&XInputGetState)>()(physSlot, pState); // dmc3coop
++    if (result == ERROR_SUCCESS) Coop::FilterPad(dwUserIndex, pState); // dmc3coop
++    return result;
+ }
+ 
+ static DWORD __fastcall Hooked_dmc3_XInputWrapper(DWORD dwUserIndex, XINPUT_STATE* pState) {

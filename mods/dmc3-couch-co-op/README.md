@@ -1,0 +1,67 @@
+# Couch Co-op for Devil May Cry 3 (HD Collection, Steam)
+
+Two to four players on one screen in the normal missions. Built on [DMC3 Crimson](https://github.com/berthrage/DMC3-Crimson) V0.5a.
+
+**Needs an older version of the game.** Crimson was made for the 2018 version, and the September 2026 update moved the game's code around. The steps below put the older version in its own folder, so your normal game stays as it is.
+
+## Set it up
+
+1. Get the older version through your own Steam account. Press Win+R, enter `steam://open/console`, and in the console that opens in Steam enter `download_depot 631510 631511 7469687047717691926`. It's about 13 GB, and Steam says where it put it when it's done (`steamapps\content\app_631510\depot_631511`).
+2. Download `Crimson-0.5a-pack.rar` from [Crimson's own release page](https://github.com/berthrage/DMC3-Crimson/releases/tag/V0.5a). From it, copy these into the older game's folder: the `Crimson` folder, `SDL2.dll`, `SDL2_mixer.dll`, `libmpg123-0.dll`, and the `.pac` files in `data\dmc3\GData.afs` whose names start with `new` or `demo_`. Leave the rest, including its patcher.
+3. Copy this mod's `xinput9_1_0.dll`, `Crimson.dll`, `dmc3coop.ini` and `play.cmd` into the same folder.
+4. Back up your saves, have Steam running, and start the game with `play.cmd`. Pick Devil May Cry 3.
+
+## Play
+
+- **Everyone gets a controller.** Player 1 is the first one Windows sees.
+- **Pick a look or the number of players:** hold BACK (View), choose with the d-pad, A to use, B to close. A new look shows up from the next room.
+- **Someone's down:** stand next to them and hold B until the ring is full. The mission only ends when everyone is down.
+- **Off screen for a few seconds:** you're brought back to the others.
+- **Names, colours, camera, reviving and health:** `dmc3coop.ini` in the game folder.
+
+With more players, enemies and bosses get more health. Normal difficulty:
+
+| Players | Enemies | Bosses |
+|---|---|---|
+| 2 | 1.5x | 1.6x |
+| 3 | 2x | 2.2x |
+| 4 | 2.5x | 2.8x |
+
+Easy is lower and the harder modes are higher. All of it can be changed in the ini.
+
+Crimson asks its own website (`crimson-api-redirect.vercel.app`) for updates and its list of supporters when the game starts. This mod adds nothing to that.
+
+## Community looks
+
+Make a folder in `skins` next to `dmc3.exe` for each one and put its `pl0xx.pac` in it, for example `skins\Raiden\pl000.pac`. It then shows up in the picker. The game's own files aren't changed.
+
+These are downloaded from Nexus Mods with your own account. Their authors don't allow re-uploading, so they aren't included here. **None of them has been tested with this mod yet.**
+
+- [Dante from DMC2, "3 Face"](https://www.nexusmods.com/devilmaycryhdcollection/mods/180) by vainiuss1, based on a mod by Che (`pl018`)
+- [Dante's DMC4 outfit, without the Devil Bringer](https://www.nexusmods.com/devilmaycryhdcollection/mods/236) by spiderlink12 (`pl015`)
+- [Raiden from MGS4](https://www.nexusmods.com/devilmaycryhdcollection/mods/66) by rhen7 (`pl000`)
+- [Shirted Dante](https://www.nexusmods.com/devilmaycryhdcollection/mods/9) by ThinRedPaste, uploaded by Garlow (`pl000`, `pl011`, `pl013`)
+
+## Tested so far
+
+With simulated controllers in the real game: 2, 3 and 4 players, room changes, reviving, everyone down, a mission's end and the next one's start, and the fights with Cerberus, Agni & Rudra, Vergil (mission 7), Beowulf and Lady. Doppelganger's fight starts properly, but hits on him weren't tested.
+
+Not tested yet: real controllers, the community looks above, the other bosses, walking through every kind of door, and playing the whole game from start to finish.
+
+## Uninstall
+
+Delete the older game's folder, or just the files you copied in steps 2 and 3. No original game file is changed. Saves are kept by Steam and shared with your normal game.
+
+## Credits
+
+This is a changed version of DMC3 Crimson, not the original. Please don't report its problems to Crimson's authors.
+
+- **DMC3 Crimson:** Berthrage, Siyan, deepdarkkapustka, Darkness, Charlie, The Hitchhiker, RaccMoon and Lenam (C-Team), with Dany Sterkhov, Che, Cynuma, Omar Nabelse, Vainiuss1, Adil, Airdragon, Tihan and Garuda
+- **DDMK**, which Crimson builds on: serpentiem
+- **DMCHDFix**, also part of Crimson: Lyall
+
+Extra players, their controls and the shared camera are Crimson's work. This mod adds the tags and bars, reviving, bringing players back, the look picker and `skins` folder, and the enemy and boss health.
+
+## Build
+
+`build.cmd` makes the loader (Visual Studio 2022). For `Crimson.dll`, get Crimson's source at tag V0.5a, apply `crimson-changes/changes.patch` with `git apply --ignore-whitespace`, put `Coop.cpp` and `Coop.hpp` in its `src` folder, and build it the way its readme says.

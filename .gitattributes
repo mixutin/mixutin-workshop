@@ -4,3 +4,4 @@
 *.ps binary
 *.ttf binary
 *.woff2 binary
+*.patch -text

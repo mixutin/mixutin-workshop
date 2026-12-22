@@ -59,7 +59,7 @@ async function catalog(env: Env): Promise<Response> {
   const [app, mods] = await Promise.all([latest(env.DB, "app"), allMods(env.DB)]);
   const pick = (r: { version: string; sha256: string; size: number; notes: string; released: string }) =>
     ({ version: r.version, sha256: r.sha256, size: r.size, notes: r.notes, released: r.released });
-  return json({ format: 1, app: app && pick(app), mods: mods.map((m) => ({ ...pick(m.release), downloads: m.downloads, cover: cover(m), manifest: m.manifest })) });
+  return json({ format: 1, app: app && pick(app), mods: mods.filter((m) => !m.page.manual).map((m) => ({ ...pick(m.release), downloads: m.downloads, cover: cover(m), manifest: m.manifest })) });
 }
 
 export default {

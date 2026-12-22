@@ -79,7 +79,7 @@ export function homePage(mods: Mod[], news?: Edition): Html {
 ${news && html`<section class="wrap"><div class="row"><h2>AI news, <time datetime="${news.day}">${day(news.day)}</time></h2><a href="/news">See all AI news</a></div>${newsRow(news)}</section>`}`, undefined, "home");
 }
 export const modsPage = (mods: Mod[]): Html => layout("Mods: Mixutin Workshop", "Every game mod by Mixutin, free and open source.", html`
-<section class="wrap page-head"><h1>Mods</h1><p class="lead">Free, open source, and easy to remove again. The <a href="/app">Workshop app</a> installs them for you.</p></section>
+<section class="wrap page-head"><h1>Mods</h1><p class="lead">Free, open source, and easy to remove again. The <a href="/app">Workshop app</a> installs most of them for you.</p></section>
 <section class="wrap" aria-label="All mods">${modCards(mods)}</section>`, undefined, "mods");
 export const projectsPage = (): Html => layout("Projects: Mixutin Workshop", "Revived games, websites and apps by Mixutin.", html`
 <section class="wrap page-head"><h1>Projects</h1><p class="lead">Everything that isn't a mod: a game brought back to life, websites and apps.</p></section>
@@ -99,15 +99,15 @@ export function modPage(m: Mod, versions: Release[]): Html {
   return layout(`${a.name} for ${a.game.name}`, a.summary, html`
 <section class="wrap mod-head">
 <div><p class="game">${a.game.name}</p><h1>${a.name}</h1><p class="lead">${p.intro}</p>
-<p class="actions"><a class="button" href="mixutinworkshop://install/${a.id}">Install with the app</a><a class="button quiet" href="/download/${a.id}/${r.version}">Download zip</a></p>
-<p class="facts">Version ${r.version}, ${size(r.size)}, ${times(m.downloads)}. The install button needs the <a href="/app">Mixutin Workshop app</a>.</p></div>
-<img src="${p.shots[0]?.src}" alt="${p.shots[0]?.alt}" width="1024" height="768">
+<p class="actions">${p.manual ? html`<a class="button" href="/download/${a.id}/${r.version}">Download zip</a><a class="button quiet" href="${p.source}#readme">How to install</a>` : html`<a class="button" href="mixutinworkshop://install/${a.id}">Install with the app</a><a class="button quiet" href="/download/${a.id}/${r.version}">Download zip</a>`}</p>
+<p class="facts">Version ${r.version}, ${size(r.size)}, ${times(m.downloads)}. ${p.manual ? "You install this one by hand." : html`The install button needs the <a href="/app">Mixutin Workshop app</a>.`}</p></div>
+${p.shots[0] ? html`<img src="${p.shots[0].src}" alt="${p.shots[0].alt}" width="1024" height="768">` : html`<img src="${cover(m)}" alt="" width="616" height="353">`}
 </section>
 <section class="wrap"><h2>${p.headline}</h2><dl class="features">${p.features.map((f) => html`<div><dt>${f.title}</dt><dd>${f.text}</dd></div>`)}</dl></section>
-<section class="wrap shots">${p.shots.slice(1).map((s) => html`<figure><img src="${s.src}" alt="${s.alt}" width="1024" height="768" loading="lazy"><figcaption>${s.alt}</figcaption></figure>`)}</section>
+${p.shots.length > 1 && html`<section class="wrap shots">${p.shots.slice(1).map((s) => html`<figure><img src="${s.src}" alt="${s.alt}" width="1024" height="768" loading="lazy"><figcaption>${s.alt}</figcaption></figure>`)}</section>`}
 <section class="wrap split"><div><h2>Good to know</h2><ul>${p.limits.map((l) => html`<li>${l}</li>`)}</ul></div>
 <div><h2>Versions</h2>${versions.map((v) => html`<h3>${v.version}</h3><p class="facts">${date(v.released)}</p><p>${v.notes}</p>`)}
-<p><a href="${p.source}">Read the source code</a></p></div></section>`, p.shots[0]?.src, "mods");
+<p><a href="${p.source}">Read the source code</a></p></div></section>`, p.shots[0]?.src ?? cover(m), "mods");
 }
 
 export function appPage(app: Release | null): Html {

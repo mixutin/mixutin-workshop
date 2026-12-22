@@ -1,0 +1,39 @@
+{
+  "format": 1,
+  "id": "dmc3-couch-co-op",
+  "name": "Couch Co-op",
+  "version": "1.0.0",
+  "author": "Mixutin",
+  "summary": "Two to four players in Devil May Cry 3, on one screen, each with their own look.",
+  "game": { "name": "Devil May Cry HD Collection", "steamAppId": 631510, "exe": "dmc3.exe" },
+  "files": [
+    { "path": "xinput9_1_0.dll", "marker": "dmc3coop" },
+    { "path": "Crimson.dll", "marker": "dmc3coop" },
+    { "path": "play.cmd", "marker": "dmc3.exe" },
+    { "path": "dmc3coop.ini", "keep": true, "marker": "[coop]" }
+  ],
+  "leftovers": ["dmc3coop.log"],
+  "settings": {
+    "file": "dmc3coop.ini",
+    "groups": [
+      { "title": "Players", "help": "Player 1 can also change this in the game: hold BACK (View).", "fields": [
+        { "type": "choice", "section": "coop", "key": "players", "label": "How many", "default": "2", "options": ["2", "3", "4"] }
+      ] },
+      { "title": "Names over heads", "fields": [
+        { "type": "text", "section": "names", "key": "p1", "label": "Player 1", "default": "P1", "max": 16, "color": "#4C8DFF" },
+        { "type": "text", "section": "names", "key": "p2", "label": "Player 2", "default": "P2", "max": 16, "color": "#3CC65A" },
+        { "type": "text", "section": "names", "key": "p3", "label": "Player 3", "default": "P3", "max": 16, "color": "#FF5A45" },
+        { "type": "text", "section": "names", "key": "p4", "label": "Player 4", "default": "P4", "max": 16, "color": "#FFCF3A" }
+      ] },
+      { "title": "Camera and reviving", "fields": [
+        { "type": "choice", "section": "camera", "key": "bring_back", "label": "Seconds off screen before you're brought back (0 = never)", "default": "4", "options": ["0", "2", "4", "6", "10"] },
+        { "type": "choice", "section": "revive", "key": "seconds", "label": "Seconds to hold B to revive", "default": "3", "options": ["1", "2", "3", "5"] },
+        { "type": "choice", "section": "revive", "key": "health", "label": "Health after a revive (%)", "default": "40", "options": ["20", "40", "60", "100"] }
+      ] },
+      { "title": "Enemy and boss health", "help": "Extra health for every player after the first. The game's difficulty counts too, and those numbers are in dmc3coop.ini.", "fields": [
+        { "type": "choice", "section": "health", "key": "enemy_per_player", "label": "Enemies (%)", "default": "50", "options": ["0", "25", "50", "75", "100"] },
+        { "type": "choice", "section": "health", "key": "boss_per_player", "label": "Bosses (%)", "default": "60", "options": ["0", "30", "60", "90", "120"] }
+      ] }
+    ]
+  }
+}

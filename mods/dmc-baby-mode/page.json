@@ -1,0 +1,39 @@
+{
+  "headline": "What's different",
+  "intro": "Press, mash or hold one attack button and your character does the combo. It works on any difficulty in Devil May Cry 1, 2 and 3.",
+  "source": "https://github.com/mixutin/mixutin-workshop/tree/main/mods/dmc-baby-mode",
+  "shots": [],
+  "features": [
+    {
+      "title": "One button",
+      "text": "Tap it, mash it or hold it. The combo keeps going."
+    },
+    {
+      "title": "Any difficulty",
+      "text": "Enemies and damage stay as they are on the difficulty you picked."
+    },
+    {
+      "title": "All three games",
+      "text": "DMC1 and DMC3 use their own automatic combos. DMC2 never had any, so the mod plays them."
+    },
+    {
+      "title": "On and off while playing",
+      "text": "Press F8, or both sticks in on a controller. Off means the normal game."
+    },
+    {
+      "title": "You stay in control",
+      "text": "Move, jump, lock on and shoot yourself whenever you want."
+    },
+    {
+      "title": "No game files changed",
+      "text": "The mod is two extra files next to the game. Remove them and it's the original again."
+    }
+  ],
+  "limits": [
+    "Works with the September 2026 update and the original 2018 version on Steam for Windows. On other versions it does nothing.",
+    "Tested with a simulated controller so far, and not with every weapon.",
+    "It attacks for you but doesn't dodge or block.",
+    "Can't be used with another mod that brings its own dinput8.dll."
+  ],
+  "notes": "First version. One-button combos in all three games, on both the 2018 and the 2026 version."
+}

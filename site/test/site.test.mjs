@@ -9,7 +9,7 @@ test("pages load, are escaped and have the security headers", async () => {
     const r = await get(p), t = await r.text();
     assert.equal(r.status, 200, p); assert.match(r.headers.get("content-security-policy"), /default-src 'none'/); assert.ok(!/undefined|\[object/.test(t), p);
   }
-  const home = await (await get("/")).text(); assert.match(home, /Dauntless Revived/); assert.match(home, /4 Players/);
+  const home = await (await get("/")).text(); assert.match(home, /Dauntless Revived/); assert.match(home, /class="mod"/); assert.match(await (await get("/mods")).text(), /4 Players/);
 });
 test("the catalog matches the file it points to, and downloads are counted", async () => {
   const c = await (await get("/api/catalog")).json(), m = c.mods.find((x) => x.manifest.id === "lsw-4-players");
@@ -17,7 +17,7 @@ test("the catalog matches the file it points to, and downloads are counted", asy
   const r = await get(`/download/${m.manifest.id}/${m.version}`), b = Buffer.from(await r.arrayBuffer());
   assert.equal(b.length, m.size); assert.equal(createHash("sha256").update(b).digest("hex"), m.sha256); assert.match(r.headers.get("content-disposition"), /lsw-4-players-1/);
   await new Promise((f) => setTimeout(f, 500));
-  assert.equal((await (await get(`/api/catalog?${Date.now()}`)).json()).mods[0].downloads, m.downloads + 1);
+  assert.equal((await (await get(`/api/catalog?${Date.now()}`)).json()).mods.find((x) => x.manifest.id === "lsw-4-players").downloads, m.downloads + 1);
   const h = await get(`/download/${m.manifest.id}`, { method: "HEAD" }); assert.equal(h.status, 200); assert.equal(Number(h.headers.get("content-length")), m.size);
 });
 test("mirrored programs are exactly the official files", async () => {
@@ -26,8 +26,8 @@ test("mirrored programs are exactly the official files", async () => {
   for (const p of ["/ds4windows/nope.zip", "/ds4windows/..%2fmods", "/ds4windows/copying.txt"]) assert.equal((await get(p)).status, 404, p);
 });
 test("game art comes from Steam, only for games with a mod", async () => {
-  const c = await (await get("/api/catalog")).json(); assert.match(c.mods[0].cover, /^\/shots\/[a-z0-9-]+\.(jpg|png)$/);
-  for (const p of [c.mods[0].cover, "/shots/steam-32440-tall.jpg", "/shots/steam-32440-hero.jpg"]) { const r = await get(p), b = Buffer.from(await r.arrayBuffer()); assert.equal(r.status, 200, p); assert.equal(r.headers.get("content-type"), "image/jpeg"); assert.ok(b[0] === 0xff && b[1] === 0xd8 && b.length > 10000); }
+  const c = await (await get("/api/catalog")).json(), lsw = c.mods.find((x) => x.manifest.id === "lsw-4-players"); assert.match(lsw.cover, /^\/shots\/[a-z0-9-]+\.(jpg|png)$/);
+  for (const p of [lsw.cover, "/shots/steam-32440-tall.jpg", "/shots/steam-32440-hero.jpg"]) { const r = await get(p), b = Buffer.from(await r.arrayBuffer()); assert.equal(r.status, 200, p); assert.equal(r.headers.get("content-type"), "image/jpeg"); assert.ok(b[0] === 0xff && b[1] === 0xd8 && b.length > 10000); }
   for (const p of ["/shots/steam-440-tall.jpg", "/shots/steam-32440-other.jpg"]) assert.equal((await get(p)).status, 404, p);
 });
 test("every link and picture on the site leads somewhere", async () => {

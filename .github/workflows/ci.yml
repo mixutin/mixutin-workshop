@@ -14,6 +14,8 @@ jobs:
         with: { node-version: 24 }
       - name: Build the 4-player mod
         run: '& .\mods\lsw-4-players\build.cmd; if ($LASTEXITCODE) { exit 1 }'
+      - name: Build the Devil May Cry mods
+        run: '& .\mods\dmc-baby-mode\build.cmd; if ($LASTEXITCODE) { exit 1 }; & .\mods\dmc3-couch-co-op\build.cmd; if ($LASTEXITCODE) { exit 1 }'
       - name: Build and test the app
         run: powershell -ExecutionPolicy Bypass -File app\build.ps1 -Test
       - name: Check and test the site
@@ -24,6 +26,7 @@ jobs:
           npm run check
           npx wrangler d1 migrations apply DB --local
           node ../tools/publish.mjs lsw-4-players --local
+          node ../tools/publish.mjs dmc-baby-mode --local
           node ../tools/mirror.mjs --local
           npx wrangler d1 execute DB --local --file test/news.sql
           npx wrangler dev --local --port 8787 --ip 127.0.0.1 &

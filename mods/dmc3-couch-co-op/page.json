@@ -1,0 +1,60 @@
+{
+  "manual": true,
+  "headline": "What's different",
+  "intro": "Devil May Cry 3 is a one-player game. This mod puts two to four of you in the normal missions together, on one screen, built on the DMC3 Crimson mod.",
+  "source": "https://github.com/mixutin/mixutin-workshop/tree/main/mods/dmc3-couch-co-op",
+  "shots": [
+    {
+      "src": "/shots/dmc3-cerberus.webp",
+      "alt": "Two players fighting Cerberus, each with a name and health bar over their head."
+    },
+    {
+      "src": "/shots/dmc3-four.webp",
+      "alt": "Four players in the street in mission 3, each with their own name, colour and health bar."
+    },
+    {
+      "src": "/shots/dmc3-revive.webp",
+      "alt": "Player 2 is down and player 1 is reviving them, with a ring filling up."
+    },
+    {
+      "src": "/shots/dmc3-looks.webp",
+      "alt": "Player 2 choosing an outfit in the game with a controller."
+    }
+  ],
+  "features": [
+    {
+      "title": "One shared camera",
+      "text": "It moves back as you spread out. Anyone off screen for a few seconds is brought back to the group."
+    },
+    {
+      "title": "Pick your look",
+      "text": "Hold BACK to choose from the game's own outfits or looks you've put in the skins folder. Your choice is remembered."
+    },
+    {
+      "title": "A name and health bar each",
+      "text": "They float over every player in that player's colour. Names and colours can be changed."
+    },
+    {
+      "title": "Get each other back up",
+      "text": "Stand next to a fallen friend and hold B. The mission goes on until everyone is down."
+    },
+    {
+      "title": "Tougher with more players",
+      "text": "Enemies and bosses get more health for each player and on harder modes. Change either one in the settings."
+    },
+    {
+      "title": "Your normal game stays as it is",
+      "text": "The mod runs in a separate, older copy of the game, and doesn't change that copy's files either."
+    }
+  ],
+  "limits": [
+    "The Workshop app can't install this one yet. You copy the files yourself.",
+    "Needs the 2018 version of the game, which you download through your own Steam account (about 13 GB), and files from DMC3 Crimson's own download. The readme has the steps.",
+    "Devil May Cry 3 only, not 1 or 2.",
+    "Tested with simulated controllers so far, and with five of the bosses. If something acts up with yours, please open an issue on GitHub.",
+    "Community looks haven't been tested yet, only the game's own outfits and one file loaded from the skins folder.",
+    "Crimson, which this is built on, asks its own website for updates and its list of supporters when the game starts.",
+    "A fallen player stands still with a ring over them instead of lying down."
+  ],
+  "notes": "First version. Two to four players, a shared camera, names and bars, reviving, a look picker, and enemy and boss health that grows with the group. Built on DMC3 Crimson V0.5a by Berthrage and the C-Team."
+}
