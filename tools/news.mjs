@@ -2,7 +2,7 @@
 //   node tools/news.mjs articles   prints the new articles and the headlines of the last days
 //   node tools/news.mjs check      says what's wrong with news.json
 //   node tools/news.mjs publish    checks it, then puts it on the branch claude/news, where the site picks it up
-import { execFileSync } from "node:child_process";
+import { execFileSync, spawnSync } from "node:child_process";
 import { readFileSync, writeFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import { FROM_CLAUDE, gather, plain, readClaude } from "../site/src/gather.ts";
@@ -27,4 +27,6 @@ function publish() {
   const blob = git(["hash-object", "-w", DRAFT]), tree = git(["mktree"], `100644 blob ${blob}\t${name}\n`), commit = git(["commit-tree", tree, ...(parent ? ["-p", parent] : []), "-m", `AI news for ${today()}`]);
   git(["push", "-q", "origin", `${commit}:refs/heads/${branch}`]); console.log("Published. The site picks it up at its next run.");
 }
+// Claude's cloud reaches the web through a proxy, which Node only uses when it's told to before it starts.
+if (process.env.HTTPS_PROXY && !process.env.NODE_USE_ENV_PROXY) process.exit(spawnSync(process.execPath, process.argv.slice(1), { stdio: "inherit", env: { ...process.env, NODE_USE_ENV_PROXY: "1" } }).status ?? 1);
 const step = { articles, check, publish }[process.argv[2]]; if (!step) { console.error("Use articles, check or publish."); process.exitCode = 1; } else await Promise.resolve().then(step).catch((e) => { console.error(e.message); process.exitCode = 1; });

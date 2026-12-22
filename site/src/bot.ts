@@ -56,7 +56,7 @@ async function inServer(token: string, channel: string, guild: string): Promise<
 const find = (db: D1Database, guild: string) => db.prepare("SELECT * FROM discord WHERE guild = ?").bind(guild).first<Server>();
 /** What /setup shows. The other choices open up once there is a channel. */
 function panel(s: Server | null, note = ""): Record<string, unknown> {
-  const now = s ? `The daily AI news goes to <#${s.channel}>, with ${s.stories} stories${s.role ? ` and a ping for <@&${s.role}>` : ""}. It arrives every morning around 4:15 UTC.` : "Pick the channel that should get the daily AI news. It arrives every morning around 4:15 UTC.";
+  const now = s ? `The daily AI news goes to <#${s.channel}>, with ${s.stories} stories${s.role ? ` and a ping for <@&${s.role}>` : ""}. It arrives every morning, usually between 4 and 6 UTC.` : "Pick the channel that should get the daily AI news. It arrives every morning, usually between 4 and 6 UTC.";
   const row = (c: object) => ({ type: 1, components: [c] });
   return { flags: ONLY_YOU, allowed_mentions: { parse: [] }, content: note ? `${note}\n\n${now}` : now, components: [
     row({ type: 8, custom_id: "channel", placeholder: "Pick a channel", channel_types: [0, 5], ...(s && { default_values: [{ id: s.channel, type: "channel" }] }) }),
