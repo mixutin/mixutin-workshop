@@ -1,4 +1,5 @@
-// Makes one day of AI news: reads the feeds, lets a model on Workers AI pick and summarise, and checks what it wrote.
+// Makes one day of AI news. Claude writes it (tools/news.md) and this checks it against the feeds. When Claude's news isn't
+// there, a model on Workers AI picks and summarises instead.
 // Feeds and model output are both untrusted. Links always come from a feed and must lead to that source's own site. A
 // summary is only used when its names and numbers are in the articles it was made from and a second look by the AI finds nothing wrong.
 
@@ -25,6 +26,8 @@ const MODELS: Record<string, [number, number]> = { "@cf/openai/gpt-oss-120b": [0
 /** The most neurons this job may use in a day. The account gets 10,000 a day for free and pays for more, so this stays far below it. */
 const DAY_LIMIT = 4000;
 const ANSWER = 6000;
+/** Where Claude's scheduled task leaves the news. */
+export const FROM_CLAUDE = "https://raw.githubusercontent.com/mixutin/mixutin-workshop/refs/heads/claude/news/today.json";
 const HOURS = 36, PER_SOURCE = 12, MOST = 60, STORIES = 7, FEWEST = 3, FEED_BYTES = 300_000, AGENT = "MixutinWorkshopNews/1.0 (+https://0x11a.org/news)";
 
 export interface Item { title: string; text: string; url: string; source: string; at: number; points: number }
@@ -61,12 +64,12 @@ async function top(url: string, most: number): Promise<string> {
   for (;;) { const { done, value } = await reader.read(); if (done) return t + d.decode(); t += d.decode(value, { stream: true }); if (t.length > most) { await reader.cancel(); return t; } }
 }
 /** Everything new, most talked about first. One broken feed doesn't stop the others. */
-export async function gather(now: number, seen: Set<string>): Promise<Item[]> {
+export async function gather(now: number, seen: Set<string>, most = MOST): Promise<Item[]> {
   const talk = top(TALK, 400_000).then((t) => new Map((JSON.parse(t) as { hits: { url?: string; points: number }[] }).hits.map((h) => [key(h.url ?? ""), h.points]))).catch(() => new Map<string, number>());
   const lists = await Promise.all(SOURCES.map(async (s) => { try { const xml = await top(s.feed, FEED_BYTES), found = readFeed(xml, s, now); if (!found.length && !readFeed(xml, s, now, 24 * 60).length) console.warn(JSON.stringify({ message: "news feed has nothing from the last 60 days", source: s.name })); return found; } catch (e) { console.warn(JSON.stringify({ message: "news feed failed", source: s.name, error: String(e) })); return []; } }));
   const points = await talk, have = new Set(seen), all: Item[] = [];
   for (const i of lists.flat()) if (!have.has(i.url)) { have.add(i.url); all.push({ ...i, points: points.get(key(i.url)) ?? 0 }); }
-  return all.sort((a, b) => b.points - a.points || b.at - a.at).slice(0, MOST);
+  return all.sort((a, b) => b.points - a.points || b.at - a.at).slice(0, most);
 }
 const key = (u: string) => u.replace(/^https?:\/\/(www\.)?/, "").replace(/[?#].*$/, "").replace(/\/$/, "");
 
@@ -182,14 +185,34 @@ export async function write(items: Item[], before: string[], run: Run): Promise<
 /** The sources' own headlines, one per source, for a day when no model works. */
 export function plainDay(items: Item[]): Story[] { const from = new Set<string>(); return items.filter((i) => !from.has(i.source) && from.add(i.source)).slice(0, STORIES).map((i) => bare([i])); }
 
-/** Runs on a schedule, a few times each morning. Later runs only do something when the earlier ones failed. */
-export async function makeNews(env: Pick<Env, "DB" | "AI">, when: Date, last: boolean): Promise<string> {
-  const day = when.toISOString().slice(0, 10), recent = (await env.DB.prepare("SELECT day, stories FROM news ORDER BY day DESC LIMIT 7").all<{ day: string; stories: string }>()).results;
-  if (recent.some((r) => r.day === day)) return "already there";
-  const old = recent.map((r) => JSON.parse(r.stories) as Story[]), items = await gather(when.getTime(), new Set(old.flat().flatMap((s) => [...s.links.map((l) => l.url), ...(s.also ?? [])])));
+/** Claude's stories that hold up against the articles, and what's wrong with the others. */
+export function readClaude(file: unknown, items: Item[], day: string): { stories: Story[]; by: string; wrong: string[] } {
+  const f = (file ?? {}) as { day?: unknown; by?: unknown; stories?: unknown }, stories: Story[] = [], wrong: string[] = [], used = new Set<number>(), by = typeof f.by === "string" && /^Claude[A-Za-z0-9 .]{0,30}$/.test(f.by) ? f.by : "Claude";
+  if (f.day !== day) return { stories, by, wrong: [`the day must be ${day}`] };
+  for (const [n, s] of (Array.isArray(f.stories) ? f.stories : []).slice(0, STORIES).entries()) {
+    const urls: unknown[] = Array.isArray(s?.urls) ? s.urls : [], g = group(urls.map((u) => items.findIndex((i) => i.url === u)), items, used);
+    if (!g.ids.length || g.ids.length < urls.length) wrong.push(`story ${n + 1}: ${g.ids.length} of its ${urls.length} articles are known, unused and about the same thing`); if (!g.ids.length) continue;
+    const { story, why } = check({ ids: g.ids, headline: s.headline, summary: s.summary }, g.about); if (!story) { wrong.push(`story ${n + 1}: ${why}`); continue; }
+    g.ids.forEach((i) => used.add(i)); stories.push(story);
+  }
+  return { stories, by, wrong };
+}
+async function claude(items: Item[], day: string): Promise<{ stories: Story[]; by: string }> {
+  const r = await fetch(FROM_CLAUDE, { signal: AbortSignal.timeout(15_000) }); if (!r.ok) { await r.body?.cancel(); throw new Error(`Claude's news answered ${r.status}`); }
+  if (Number(r.headers.get("content-length")) > 50_000) { await r.body?.cancel(); throw new Error("Claude's news is too big"); }
+  const { stories, by, wrong } = readClaude(await r.json(), items, day); if (wrong.length) console.warn(JSON.stringify({ message: "Claude's news has mistakes", wrong }));
+  if (stories.length < FEWEST) throw new Error(`only ${stories.length} of Claude's stories can be used`); return { stories, by };
+}
+
+/** Runs on a schedule, a few times each morning. Later runs only do something when Claude's news isn't on the site yet. backup lets the free AI write. */
+export async function makeNews(env: Pick<Env, "DB" | "AI">, when: Date, backup: boolean, last: boolean): Promise<string> {
+  const day = when.toISOString().slice(0, 10), rows = (await env.DB.prepare("SELECT day, stories, made_by, hidden FROM news ORDER BY day DESC LIMIT 8").all<{ day: string; stories: string; made_by: string; hidden: number }>()).results;
+  const have = rows.find((r) => r.day === day), recent = rows.filter((r) => r !== have); if (have && (have.hidden || have.made_by.startsWith("Claude"))) return "already there";
+  const old = recent.map((r) => JSON.parse(r.stories) as Story[]), items = await gather(when.getTime(), new Set(old.flat().flatMap((s) => [...s.links.map((l) => l.url), ...(s.also ?? [])])), 200);
   if (items.length < FEWEST) throw new Error(`only ${items.length} new articles found`);
-  let made: { stories: Story[]; by: string };
-  try { made = await write(items, old.slice(0, 3).flat().map((s) => s.headline), runner(env.AI, env.DB)); } catch (e) { if (!last) throw e; made = { stories: plainDay(items), by: "" }; }
-  await env.DB.prepare("INSERT INTO news (day, stories, made_by, created) VALUES (?, ?, ?, ?) ON CONFLICT (day) DO NOTHING").bind(day, JSON.stringify(made.stories), made.by, new Date().toISOString()).run();
+  let made: { stories: Story[]; by: string } | undefined;
+  try { made = await claude(items, day); } catch (e) { console.warn(JSON.stringify({ message: "no news from Claude", error: String(e) })); if (have) return "already there"; if (!backup) return "waiting for Claude"; }
+  if (!made) try { made = await write(items.slice(0, MOST), old.slice(0, 3).flat().map((s) => s.headline), runner(env.AI, env.DB)); } catch (e) { if (!last) throw e; made = { stories: plainDay(items), by: "" }; }
+  await env.DB.prepare("INSERT INTO news (day, stories, made_by, created) VALUES (?, ?, ?, ?) ON CONFLICT (day) DO UPDATE SET stories = excluded.stories, made_by = excluded.made_by WHERE hidden = 0 AND made_by NOT LIKE 'Claude%' AND excluded.made_by LIKE 'Claude%'").bind(day, JSON.stringify(made.stories), made.by, new Date().toISOString()).run();
   console.log(JSON.stringify({ message: "news published", day, articles: items.length, stories: made.stories.length, bare: made.stories.filter((s) => !s.summary).length, by: made.by })); return "published";
 }

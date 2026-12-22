@@ -28,6 +28,7 @@ async function main() {
   // One command line without anything from outside in it; the secrets go in through stdin.
   const r = spawnSync("npx wrangler secret bulk", { cwd: site, shell: true, input: JSON.stringify({ DISCORD_TOKEN: token, DISCORD_KEY: app.verify_key, DISCORD_APP: app.id }), stdio: ["pipe", "inherit", "inherit"] }); if (r.status !== 0) throw new Error("Cloudflare didn't take the secrets. See the message above.");
   for (let i = 0; ; i++) { process.stdout.write(i ? "." : "Waiting until the site knows the bot"); await new Promise((f) => setTimeout(f, 8000)); try { await discord("PATCH", "/applications/@me", { interactions_endpoint_url: ENDPOINT }); break; } catch (e) { if (i >= 9) throw e; } }
+  console.log("\nOne thing left: on the app's General Information page, set\n  Terms of Service URL  https://0x11a.org/terms\n  Privacy Policy URL    https://0x11a.org/privacy");
   console.log(`\nDone. Add the bot to a server with the button on ${ENDPOINT}`);
 }
 main().catch((e) => { console.error(`\n${e.message}`); process.exitCode = 1; });

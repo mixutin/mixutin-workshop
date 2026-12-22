@@ -5,7 +5,7 @@ import { test } from "node:test";
 const site = process.env.SITE ?? "http://127.0.0.1:8787", get = (p, o) => fetch(site + p, { redirect: "manual", ...o });
 
 test("pages load, are escaped and have the security headers", async () => {
-  for (const p of ["/", "/mods", "/projects", "/skills", "/blog", "/blog/four-players", "/blog/black-hole", "/app", "/mods/lsw-4-players", "/projects/dauntless-revived", "/news", "/news/2001-01-01", "/discord"]) {
+  for (const p of ["/", "/mods", "/projects", "/skills", "/blog", "/blog/four-players", "/blog/black-hole", "/app", "/mods/lsw-4-players", "/projects/dauntless-revived", "/news", "/news/2001-01-01", "/discord", "/privacy", "/terms"]) {
     const r = await get(p), t = await r.text();
     assert.equal(r.status, 200, p); assert.match(r.headers.get("content-security-policy"), /default-src 'none'/); assert.ok(!/undefined|\[object/.test(t), p);
   }

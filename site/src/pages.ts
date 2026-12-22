@@ -3,6 +3,7 @@ import type { Mod, Release } from "./data";
 import { Html, html } from "./html";
 import { dauntlessBody } from "./dauntless";
 import { discordBody } from "./discord";
+import { LEGAL, legalBody } from "./legal";
 import { LOGO } from "./logo";
 import { POSTS, blogBody, day, postBody, postCards, type Post } from "./blog";
 import { dayBody, newsBody, newsRow, type Edition } from "./news";
@@ -44,6 +45,7 @@ function layout(title: string, description: string, body: Html, image = "/shots/
 <main id="main">${body}</main>
 <footer class="foot"><p>Made by <a href="https://github.com/mixutin">Mixutin</a>. The code of this site, the app and my mods is <a href="${REPO}">on GitHub</a>.</p>
 <p>These are unofficial fan projects. They aren't made or endorsed by the games' owners, and you need your own copy of each game.</p>
+<p><a href="/privacy">Privacy policy</a> and <a href="/terms">terms of service</a></p>
 <button id="motion" type="button" hidden>Pause motion</button></footer>
 </body>
 </html>`;
@@ -83,6 +85,7 @@ export const projectsPage = (): Html => layout("Projects: Mixutin Workshop", "Re
 <section class="wrap" aria-label="All projects">${projectCards(PROJECTS)}</section>`, undefined, "projects");
 export const skillsPage = (): Html => layout("Skills: Mixutin Workshop", "What Mixutin builds with: Unity, Roblox Studio, full stack web, Cloudflare, desktop apps, cyber security and more.", skillsBody(), undefined, "skills");
 export const blogPage = (): Html => layout("Blog: Mixutin Workshop", "How the things I make work, and what went wrong on the way.", blogBody(), undefined, "blog");
+export const legalPage = (path: string): Html => layout(`${LEGAL[path].title}: Mixutin Workshop`, LEGAL[path].summary, legalBody(LEGAL[path]));
 export const discordPage = (app?: string): Html => layout("Horizon for Discord: AI news every morning", "A free Discord bot that posts the biggest AI stories of the day in your server, every morning.", discordBody(app), "/bot.png", "news");
 export const newsPage = (list: Edition[], bot: boolean): Html => layout("AI news: Mixutin Workshop", "The biggest AI stories of the day, new every morning, with links to the real articles.", newsBody(list, bot), undefined, "news");
 export const newsDayPage = (e: Edition, older?: Edition): Html => layout(`AI news, ${day(e.day)}: Mixutin Workshop`, `${e.stories[0].headline}, and more AI news from ${day(e.day)}.`, dayBody(e, older), undefined, "news");
@@ -120,8 +123,8 @@ ${app && html`<p class="facts">Version ${app.version}, ${size(app.size)}, for Wi
 <div><dt>A live black hole</dt><dd>Your graphics card draws it, and it rests while you play. You can turn it and the animations off in the settings.</dd></div>
 <div><dt>Checks every download</dt><dd>A file that doesn't match what I published is thrown away.</dd></div>
 </dl></section>
-<section class="wrap split"><div><h2>First start</h2><p>Windows may say it doesn't know the app, because it isn't signed with a paid certificate. Choose “More info”, then “Run anyway”. If you'd rather check first, the source is on <a href="${REPO}">GitHub</a>.</p><p>Give the app a folder of its own instead of leaving it in Downloads. To get rid of it, remove your mods in the app first, then delete the file.</p></div>
-<div><h2>Privacy</h2><p>No account and no tracking. The app only contacts 0x11a.org, to get the mod list and downloads. The site counts downloads per file, not who made them. Cloudflare hosts the site, so it handles your IP address to deliver the files.</p>
+<section class="wrap split"><div><h2>First start</h2><p>Windows may say it doesn't know the app, because it isn't signed with a paid certificate. Choose “More info”, then “Run anyway”. If you'd rather check first, the source is on <a href="${REPO}">GitHub</a>.</p><p>Give the app a folder of its own instead of leaving it in Downloads. To get rid of it, remove your mods in the app first, then delete the file and the folder %LOCALAPPDATA%\\MixutinWorkshop.</p></div>
+<div><h2>Privacy</h2><p>No account and no tracking. The app only contacts 0x11a.org, to get the mod list and downloads. The site counts downloads per file, not who made them. Cloudflare hosts the site, so it handles your IP address to deliver the files. The <a href="/privacy">privacy policy</a> has the rest.</p>
 ${app && html`<h3>File check (SHA-256)</h3><p class="hash">${app.sha256}</p>`}</div></section>`, "/shots/app.webp", "app");
 }
 

@@ -4,7 +4,7 @@ import { makeNews } from "./gather";
 import { Html } from "./html";
 import { edition, editions, newsFeed } from "./news";
 import { POSTS, feed } from "./blog";
-import { appPage, blogPage, dauntlessPage, discordPage, homePage, modPage, modsPage, newsDayPage, newsPage, notFoundPage, postPage, projectsPage, skillsPage } from "./pages";
+import { appPage, blogPage, dauntlessPage, discordPage, homePage, legalPage, modPage, modsPage, newsDayPage, newsPage, notFoundPage, postPage, projectsPage, skillsPage } from "./pages";
 
 const HEADERS: Record<string, string> = {
   "content-security-policy": "default-src 'none'; style-src 'self'; img-src 'self'; frame-src https://www.youtube-nocookie.com https://www.tiktok.com; font-src 'self'; script-src 'self'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'",
@@ -70,6 +70,7 @@ export default {
       if (pathname === "/blog") return page(blogPage());
       if (pathname === "/blog/feed.xml") return new Response(feed(), { headers: { ...HEADERS, "content-type": "application/rss+xml; charset=utf-8", "cache-control": "public, max-age=600" } });
       if (pathname === "/news") return page(newsPage(await editions(env.DB, 60), !!env.DISCORD_APP));
+      if (pathname === "/privacy" || pathname === "/terms") return page(legalPage(pathname));
       if (pathname === "/discord") return page(discordPage(env.DISCORD_APP));
       if (pathname === "/news/feed.xml") return new Response(newsFeed(await editions(env.DB, 14)), { headers: { ...HEADERS, "content-type": "application/rss+xml; charset=utf-8", "cache-control": "public, max-age=600" } });
       if (/^\/news\/\d{4}-\d\d-\d\d$/.test(pathname)) { const day = pathname.slice(6), [e, older] = await Promise.all([edition(env.DB, day), editions(env.DB, 1, day)]); return e ? page(newsDayPage(e, older[0])) : page(notFoundPage(), 404); }
@@ -93,9 +94,10 @@ export default {
       return new Response("Something went wrong on the server. Try again in a minute.", { status: 500, headers: { ...HEADERS, "content-type": "text/plain; charset=utf-8", "cache-control": "no-store" } });
     }
   },
-  /** Makes the daily AI news and sends it to Discord. The times are in wrangler.jsonc; the last one of the day settles for plain headlines. */
+  /** Puts the daily AI news on the site and sends it to Discord. The times are in wrangler.jsonc. The first one only takes Claude's news, and the last one settles for plain headlines. */
   async scheduled(event, env): Promise<void> {
-    const when = new Date(event.scheduledTime); await makeNews(env, when, when.getUTCHours() >= 8);
-    const today = await edition(env.DB, when.toISOString().slice(0, 10)); if (today) await deliver(env, today);
+    const when = new Date(event.scheduledTime); const hour = when.getUTCHours(); let failed: unknown;
+    try { await makeNews(env, when, hour >= 5, hour >= 8); } catch (e) { failed = e; }
+    const today = await edition(env.DB, when.toISOString().slice(0, 10)); if (today) await deliver(env, today); if (failed) throw failed;
   },
 } satisfies ExportedHandler<Env & BotKeys>;

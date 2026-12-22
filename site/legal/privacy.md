@@ -1,0 +1,49 @@
+This covers 0x11a.org, the Mixutin Workshop app, my game mods and the Horizon Discord bot. I'm Mixutin, and I run them on my own as a hobby. I keep as little as I can. There are no accounts, no ads and no tracking, and I don't sell data or share it for advertising.
+
+## The website
+
+- **No cookies of mine.** If you press "Pause motion", your browser remembers that choice. It stays on your device, and you can clear it with your browser's site data.
+- **Download counts.** I count how often each file is downloaded, but not who downloaded it.
+- **Error logs.** When something breaks, the site logs the error and the address of the page for up to 7 days. It doesn't log your IP address.
+- **Hosting.** Cloudflare delivers the site, so it handles your IP address and basic browser details. It uses them to send you the pages and to stop attacks, and it shows me traffic statistics. If a connection to the site fails, your browser may send Cloudflare a short error report. It may run a security check or set a security cookie. See [Cloudflare's privacy policy](https://www.cloudflare.com/privacypolicy/).
+- **Videos.** The YouTube and TikTok players only load when you press play. Those companies then get your IP address and may use cookies, under their own privacy policies.
+
+The AI news is made from public news feeds. Nothing about visitors goes to the AI.
+
+## The app and the mods
+
+The app contacts only 0x11a.org, to get the list of mods, pictures and downloads. It sends its version number with that. The site sees which mod or picture the app asks for, but I don't record who asked. The app doesn't send your name, your files or a list of your games. The mods don't send anything anywhere.
+
+Your settings, game folders and installed mods are kept on your PC, in `%LOCALAPPDATA%\MixutinWorkshop`. The app also adds a Windows registry entry, so that the install buttons on the site can open it. **Deleting it:** remove your mods in the app, then delete the app and that folder. The registry entry only holds the app's location, and you can delete it too: `HKEY_CURRENT_USER\Software\Classes\mixutinworkshop`.
+
+## The Horizon Discord bot
+
+When a server manager sets the bot up, I store:
+
+- the ID of the server, the channel and the role to ping, if there is one
+- how many stories the server wants
+- the day of the last news it got, and how many times in a row posting has failed
+
+I need these to post the news in the right place, and use them for nothing else.
+
+When someone uses a command or a button, Discord also sends details such as their user ID, name and permissions. The bot checks the permissions, answers, and stores none of it. It can't read your messages.
+
+**Deleting it:** press "Turn off" in `/setup` and the server's settings are deleted right away. If you remove the bot without that, they are deleted after about a week of failed posts. Backups of the database disappear within 30 days.
+
+Discord handles your data under [its own privacy policy](https://discord.com/privacy).
+
+## Who else gets data
+
+Cloudflare hosts all of this and stores the data for me. Discord gets what the bot posts. If you write to me on GitHub, GitHub handles that. These companies may process data outside your country, including in the United States. I would give data to authorities only if the law made me.
+
+## Your rights
+
+Depending on where you live, you can ask what I have about you, get a copy, have it corrected or deleted, or object to how I use it. In the EU, my legal ground is legitimate interest: running the site safely, and posting the news a server asked for. You can also complain to your data protection authority.
+
+## Contact
+
+[Open an issue on GitHub](https://github.com/mixutin/mixutin-workshop/issues). Issues are public, so don't put anything private in one. Say that it's about privacy, and we'll find a private way to talk.
+
+## Changes
+
+If this changes, the new version goes here with a new date. Every older version is in the [history on GitHub](https://github.com/mixutin/mixutin-workshop/commits/main/site/legal/privacy.md).

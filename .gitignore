@@ -4,3 +4,5 @@ build/
 dist/
 .dev.vars*
 .env*
+news.json
+news-articles.json
