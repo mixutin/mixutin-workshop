@@ -1,4 +1,4 @@
-These terms cover 0x11a.org, the Mixutin Workshop app, my game mods and the Horizon Discord bot. By using them, you agree to these terms. If you don't agree, please don't use them.
+These terms cover 0x11a.org, the Mixutin Workshop app, Pulsar, my game mods and the Horizon Discord bot. By using them, you agree to these terms. If you don't agree, please don't use them.
 
 ## What you get
 
@@ -13,6 +13,13 @@ The code is open source under the [MIT licence](https://github.com/mixutin/mixut
 - Mods change how a game works, so things can go wrong. Back up your saves first.
 - The programs under "Mirrors" are made by other people and have their own licences. I only pass on unchanged copies.
 - Follow the rules of the game and of any online service you use it with. Don't use the mods to cheat against other people.
+
+## Pulsar
+
+- Pulsar doesn't support piracy. Use it only with games you own and copied yourself, and follow the law where you live.
+- It has no games, BIOS files, firmware or keys in it. Don't ask me for them.
+- The emulators are made by other people and have their own licences. Pulsar gets them from their makers when you ask it to.
+- Pulsar isn't made or endorsed by any console maker.
 
 ## The Horizon Discord bot
 

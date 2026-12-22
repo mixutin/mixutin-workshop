@@ -137,17 +137,21 @@ export function pulsarPage(app: Release | null): Html {
 <div><h1>Pulsar</h1><p class="lead">All the console games you own in one library. Pick one and press Play: Pulsar sets up the right emulator and starts it.</p>
 <p class="actions">${app ? html`<a class="button" href="/download/pulsar/${app.version}">Download for Windows</a><a class="button quiet" href="${PULSAR}">Source code</a>` : html`Pulsar isn't out yet.`}</p>
 ${app && html`<p class="facts">Version ${app.version}, ${size(app.size)}, for Windows 10 and 11. No installer.</p>`}</div>
-<img src="/shots/pulsar.webp" alt="Pulsar's home page, with a glowing pulsar in space and a row of games." width="1240" height="820">
+<img src="/shots/pulsar.webp" alt="Pulsar's home page, with a glowing pulsar in space and a row of games." width="1280" height="820">
 </section>
 <section class="wrap"><h2>Pulsar doesn't support piracy</h2><p>Only play games you own and copied yourself. There are no games, BIOS files, firmware or keys in Pulsar, and it won't help you find any.</p></section>
+<section class="wrap shots">
+<figure><img src="/shots/pulsar-library.webp" alt="The library in Pulsar, with games from many consoles." loading="lazy" width="1280" height="820"><figcaption>The library, with a filter for each console. The games in these pictures are made up.</figcaption></figure>
+<figure><img src="/shots/pulsar-game.webp" alt="The page of one game, with a description, release date, maker, genre and players." loading="lazy" width="1280" height="820"><figcaption>Every game has its own page with details.</figcaption></figure></section>
 <section class="wrap"><h2>What it does</h2><dl class="features">
 <div><dt>One click to play</dt><dd>If the emulator is missing, Pulsar gets it from its makers, sets it up and starts your game.</dd></div>
-<div><dt>Knows your games</dt><dd>Point it to your folders. It works out the console and the title, and shows details about the game.</dd></div>
+<div><dt>Knows your games</dt><dd>Point it to your folders. It works out the console and the title, and shows what the game is about, when it came out and who made it.</dd></div>
+<div><dt>36 consoles</dt><dd>From the NES to the Wii U, 3DS, PS3, Xbox 360 and PS Vita. PS4 is an early experiment.</dd></div>
 <div><dt>Looks after your saves</dt><dd>They're backed up after you play, and you can bring an older one back.</dd></div>
 <div><dt>Made for the couch</dt><dd>You can use every page with a controller.</dd></div>
 </dl></section>
 <section class="wrap split"><div><h2>First start</h2><p>Windows may say it doesn't know the app, because it isn't signed with a paid certificate. Choose “More info”, then “Run anyway”. If you'd rather check first, the source is on <a href="${PULSAR}">GitHub</a>.</p></div>
-<div><h2>Good to know</h2><p>The emulators are made by other people and have their own licences. Newer consoles need a fast PC, and not every game runs. Pulsar isn't connected to or endorsed by any console maker.</p>
+<div><h2>Good to know</h2><p>The emulators are made by other people and have their own licences. Newer consoles need a fast PC, and not every game runs. Some consoles need a BIOS or system software from you, and Pulsar tells you which.</p><p>So far it's been tested with free homebrew and a simulated controller, not with bought games or a real controller. The <a href="${PULSAR}#what-was-tested">readme lists what was tested</a>.</p><p> Pulsar isn't connected to or endorsed by any console maker.</p>
 ${app && html`<h3>File check (SHA-256)</h3><p class="hash">${app.sha256}</p>`}</div></section>`, "/shots/pulsar.webp", "projects");
 }
 

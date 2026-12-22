@@ -28,7 +28,7 @@ export const PROJECTS: Project[] = [
     text: "One library for the console games you own. It sets up the right emulator and starts the game with one click.",
     made: "Free and open source, made with C# and WPF. It has no games in it and doesn't support piracy.",
     link: "/pulsar", linkText: "See Pulsar", code: PULSAR,
-    image: { src: "/shots/pulsar.webp", alt: "Pulsar's home page, with a glowing pulsar in space and a row of games.", width: 1240, height: 820 },
+    image: { src: "/shots/pulsar.webp", alt: "Pulsar's home page, with a glowing pulsar in space and a row of games.", width: 1280, height: 820 },
   },
   {
     name: "Zipline Workers", kind: "File sharing",
