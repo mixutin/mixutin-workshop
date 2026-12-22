@@ -10,6 +10,9 @@
   "assets": { "directory": "public", "binding": "ASSETS" },
   "d1_databases": [{ "binding": "DB", "database_name": "mixutin-workshop", "database_id": "43c18291-702a-4483-a232-fcc50a340f75", "migrations_dir": "migrations" }],
   "r2_buckets": [{ "binding": "FILES", "bucket_name": "mixutin-workshop" }],
+  "ai": { "binding": "AI" },
+  // The daily AI news (UTC). The later times only do something when the first one failed; at 8 it settles for plain headlines.
+  "triggers": { "crons": ["15 4,5,6,8 * * *"] },
   // Errors are logged, visits are not: the site promises not to track anyone.
   "observability": { "enabled": true, "logs": { "enabled": true, "invocation_logs": false }, "traces": { "enabled": false } }
 }

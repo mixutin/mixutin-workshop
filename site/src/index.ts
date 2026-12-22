@@ -1,7 +1,10 @@
 import { allMods, countDownload, cover, history, latest, oneMod, release } from "./data";
+import { type BotKeys, deliver, interact } from "./bot";
+import { makeNews } from "./gather";
 import { Html } from "./html";
+import { edition, editions, newsFeed } from "./news";
 import { POSTS, feed } from "./blog";
-import { appPage, blogPage, dauntlessPage, homePage, modPage, modsPage, notFoundPage, postPage, projectsPage, skillsPage } from "./pages";
+import { appPage, blogPage, dauntlessPage, discordPage, homePage, modPage, modsPage, newsDayPage, newsPage, notFoundPage, postPage, projectsPage, skillsPage } from "./pages";
 
 const HEADERS: Record<string, string> = {
   "content-security-policy": "default-src 'none'; style-src 'self'; img-src 'self'; frame-src https://www.youtube-nocookie.com https://www.tiktok.com; font-src 'self'; script-src 'self'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'",
@@ -52,21 +55,26 @@ async function catalog(env: Env): Promise<Response> {
 
 export default {
   async fetch(req, env, ctx): Promise<Response> {
+    if (req.method === "POST" && new URL(req.url).pathname === "/discord") return interact(req, env, async () => (await editions(env.DB, 1))[0]);
     if (req.method !== "GET" && req.method !== "HEAD") return new Response("Method not allowed", { status: 405, headers: { ...HEADERS, allow: "GET, HEAD" } });
     const url = new URL(req.url), { pathname } = url;
     if (req.headers.get("cf-visitor")?.includes('"http"')) // set by Cloudflare, so not when running locally
       { url.protocol = "https:"; return Response.redirect(url.href, 301); }
     try {
       if (pathname === "/") {
-        return page(homePage(await allMods(env.DB)));
+        const [mods, news] = await Promise.all([allMods(env.DB), editions(env.DB, 1)]); return page(homePage(mods, news[0]));
       }
       if (pathname === "/mods") return page(modsPage(await allMods(env.DB)));
       if (pathname === "/projects") return page(projectsPage());
       if (pathname === "/skills") return page(skillsPage());
       if (pathname === "/blog") return page(blogPage());
       if (pathname === "/blog/feed.xml") return new Response(feed(), { headers: { ...HEADERS, "content-type": "application/rss+xml; charset=utf-8", "cache-control": "public, max-age=600" } });
+      if (pathname === "/news") return page(newsPage(await editions(env.DB, 60), !!env.DISCORD_APP));
+      if (pathname === "/discord") return page(discordPage(env.DISCORD_APP));
+      if (pathname === "/news/feed.xml") return new Response(newsFeed(await editions(env.DB, 14)), { headers: { ...HEADERS, "content-type": "application/rss+xml; charset=utf-8", "cache-control": "public, max-age=600" } });
+      if (/^\/news\/\d{4}-\d\d-\d\d$/.test(pathname)) { const day = pathname.slice(6), [e, older] = await Promise.all([edition(env.DB, day), editions(env.DB, 1, day)]); return e ? page(newsDayPage(e, older[0])) : page(notFoundPage(), 404); }
       if (pathname.startsWith("/blog/")) { const post = POSTS.find((p) => pathname === `/blog/${p.id}`); return post ? page(postPage(post)) : page(notFoundPage(), 404); }
-      if (pathname.length > 1 && pathname.endsWith("/")) return Response.redirect(new URL(pathname.replace(/\/+$/, "") || "/", url.origin).href, 301);
+      if (pathname.length > 1 && pathname.endsWith("/")) { url.pathname = pathname.replace(/^\/+/, "/").replace(/\/+$/, "") || "/"; return Response.redirect(url.href, 301); }
       if (pathname === "/projects/dauntless-revived") return page(dauntlessPage());
       if (pathname === "/app") return page(appPage(await latest(env.DB, "app")));
       if (pathname === "/api/catalog") return await catalog(env);
@@ -85,4 +93,9 @@ export default {
       return new Response("Something went wrong on the server. Try again in a minute.", { status: 500, headers: { ...HEADERS, "content-type": "text/plain; charset=utf-8", "cache-control": "no-store" } });
     }
   },
-} satisfies ExportedHandler<Env>;
+  /** Makes the daily AI news and sends it to Discord. The times are in wrangler.jsonc; the last one of the day settles for plain headlines. */
+  async scheduled(event, env): Promise<void> {
+    const when = new Date(event.scheduledTime); await makeNews(env, when, when.getUTCHours() >= 8);
+    const today = await edition(env.DB, when.toISOString().slice(0, 10)); if (today) await deliver(env, today);
+  },
+} satisfies ExportedHandler<Env & BotKeys>;

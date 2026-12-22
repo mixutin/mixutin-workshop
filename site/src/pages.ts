@@ -2,8 +2,10 @@ import { cover } from "./data";
 import type { Mod, Release } from "./data";
 import { Html, html } from "./html";
 import { dauntlessBody } from "./dauntless";
+import { discordBody } from "./discord";
 import { LOGO } from "./logo";
-import { POSTS, blogBody, postBody, postCards, type Post } from "./blog";
+import { POSTS, blogBody, day, postBody, postCards, type Post } from "./blog";
+import { dayBody, newsBody, newsRow, type Edition } from "./news";
 import { PROJECTS, REPO, type Project } from "./projects";
 import { skillsBody, skillsRow } from "./skills";
 
@@ -11,7 +13,7 @@ const size = (n: number) => (n < 1e6 ? `${Math.max(1, Math.round(n / 1e3))} KB` 
 const date = (iso: string) => new Date(iso).toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" });
 const times = (n: number) => (n === 1 ? "1 download" : `${n.toLocaleString("en-US")} downloads`);
 
-const NAV = ["Mods", "Projects", "Skills", "Blog", "App"];
+const NAV = ["Mods", "Projects", "Skills", "Blog", "News", "App"];
 function layout(title: string, description: string, body: Html, image = "/shots/hole.webp", name = ""): Html {
   return html`<!doctype html>
 <html lang="en">
@@ -28,6 +30,7 @@ function layout(title: string, description: string, body: Html, image = "/shots/
 <link rel="icon" href="/icon.svg" type="image/svg+xml">
 <link rel="preload" href="/fonts/rubik.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="alternate" type="application/rss+xml" title="Mixutin Workshop" href="/blog/feed.xml">
+<link rel="alternate" type="application/rss+xml" title="AI news from Mixutin Workshop" href="/news/feed.xml">
 <link rel="stylesheet" href="/style.css">
 <script src="/space.js" type="module"></script>
 </head>
@@ -58,7 +61,7 @@ const modCards = (mods: Mod[]): Html => html`${mods.length ? mods.map((m) => htm
 </article>`) : html`<p>No mods are published yet.</p>`}`;
 const projectCards = (projects: Project[]): Html => html`<div class="work">${projects.map((p) => html`<article data-tilt${p.image && new Html(' class="wide"')}>${p.image && html`<img src="${p.image.src}" alt="${p.image.alt}" width="${p.image.width}" height="${p.image.height}" loading="lazy">`}<p class="game">${p.kind}</p><h3>${p.name}</h3><p>${p.text}</p><p class="made">${p.made}</p><p class="links"><a href="${p.link}">${p.linkText}</a>${p.code && html`<a href="${p.code}">Source code</a>`}</p></article>`)}</div>`;
 
-export function homePage(mods: Mod[]): Html {
+export function homePage(mods: Mod[], news?: Edition): Html {
   return layout("Mixutin Workshop: game mods, games and apps", "Game mods, revived games, apps and websites by Mixutin.", html`
 <section class="hero">
 <div class="hero-text">
@@ -69,7 +72,8 @@ export function homePage(mods: Mod[]): Html {
 <section id="skills" class="wrap"><div class="row"><h2>What I work with</h2><a href="/skills">See all skills</a></div>${skillsRow()}</section>
 <section id="mods" class="wrap"><div class="row"><h2>Newest mod</h2><a href="/mods">See all mods</a></div>${modCards(mods.slice(0, 1))}</section>
 <section id="work" class="wrap"><div class="row"><h2>Biggest project</h2><a href="/projects">See all projects</a></div>${projectCards(PROJECTS.slice(0, 1))}</section>
-<section class="wrap"><div class="row"><h2>From the blog</h2><a href="/blog">See all posts</a></div>${postCards(POSTS.slice(0, 2))}</section>`, undefined, "home");
+<section class="wrap"><div class="row"><h2>From the blog</h2><a href="/blog">See all posts</a></div>${postCards(POSTS.slice(0, 2))}</section>
+${news && html`<section class="wrap"><div class="row"><h2>AI news, <time datetime="${news.day}">${day(news.day)}</time></h2><a href="/news">See all AI news</a></div>${newsRow(news)}</section>`}`, undefined, "home");
 }
 export const modsPage = (mods: Mod[]): Html => layout("Mods: Mixutin Workshop", "Every game mod by Mixutin, free and open source.", html`
 <section class="wrap page-head"><h1>Mods</h1><p class="lead">Free, open source, and easy to remove again. The <a href="/app">Workshop app</a> installs them for you.</p></section>
@@ -79,6 +83,9 @@ export const projectsPage = (): Html => layout("Projects: Mixutin Workshop", "Re
 <section class="wrap" aria-label="All projects">${projectCards(PROJECTS)}</section>`, undefined, "projects");
 export const skillsPage = (): Html => layout("Skills: Mixutin Workshop", "What Mixutin builds with: Unity, Roblox Studio, full stack web, Cloudflare, desktop apps, cyber security and more.", skillsBody(), undefined, "skills");
 export const blogPage = (): Html => layout("Blog: Mixutin Workshop", "How the things I make work, and what went wrong on the way.", blogBody(), undefined, "blog");
+export const discordPage = (app?: string): Html => layout("Horizon for Discord: AI news every morning", "A free Discord bot that posts the biggest AI stories of the day in your server, every morning.", discordBody(app), "/bot.png", "news");
+export const newsPage = (list: Edition[], bot: boolean): Html => layout("AI news: Mixutin Workshop", "The biggest AI stories of the day, new every morning, with links to the real articles.", newsBody(list, bot), undefined, "news");
+export const newsDayPage = (e: Edition, older?: Edition): Html => layout(`AI news, ${day(e.day)}: Mixutin Workshop`, `${e.stories[0].headline}, and more AI news from ${day(e.day)}.`, dayBody(e, older), undefined, "news");
 export const postPage = (p: Post): Html => layout(`${p.title}: Mixutin Workshop`, p.summary, postBody(p), p.image, "blog");
 
 export function modPage(m: Mod, versions: Release[]): Html {

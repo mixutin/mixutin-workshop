@@ -39,13 +39,19 @@ node ..\tools\publish.mjs lsw-4-players --local
 npm run dev
 ```
 
-With the site running on port 8787, `npm test` checks it. Set `MIXUTIN_SERVER=http://127.0.0.1:8787` and `MIXUTIN_DATA=<an empty folder>` to run the app against it.
+Load the test news with `npx wrangler d1 execute DB --local --file test/news.sql`. With the site running on port 8787, `npm test` checks it. Set `MIXUTIN_SERVER=http://127.0.0.1:8787` and `MIXUTIN_DATA=<an empty folder>` to run the app against it.
 
 ## Add a mod
 
 Make a folder in `mods/` with a `mod.json` (what the app needs), a `page.json` (what the site shows) and the files. The card gets the game's own art from Steam, unless `page.json` names a `cover` in `site/public/shots`. Then run `node tools\publish.mjs <id>`. A published version can't be changed, so raise the version number for every release.
 
 Blog posts are Markdown files in `site/posts`, listed in `site/src/blog.ts`. Projects are in `site/src/projects.ts` and skills in `site/src/skills.ts`. After a change there, run `npx wrangler deploy` in `site`.
+
+The [AI news](https://0x11a.org/news) makes itself. `site/src/gather.ts` runs every morning at 4:15 UTC on a Cloudflare Cron Trigger: it reads the news feeds, a model on Workers AI picks the biggest stories and sums them up, and a second pass drops every summary that says something its articles don't. When that fails it tries again at 5:15, 6:15 and 8:15, and the last try falls back to the sources' own headlines. The feeds and the limits are at the top of the file. `DAY_LIMIT` keeps the job at 4,000 of the 10,000 neurons that Workers AI gives for free each day, so it never costs anything by itself. Keep that in mind if other projects on the account use Workers AI too.
+
+The same job sends the news to the Discord servers that use the bot, [Horizon](https://0x11a.org/discord) (`site/src/bot.ts`). It has no program that stays online: Discord sends commands and clicks to the site. To connect your own, make an app on the [Discord developer page](https://discord.com/developers/applications), run `node tools\discord.mjs` and paste its bot token. Run it again after a change to the commands or the picture.
+
+To take a day off the site, run `npx wrangler d1 execute DB --remote --command "UPDATE news SET hidden = 1 WHERE day = '2026-12-22'"` in `site`. To try the job on your own PC, start the site with `npx wrangler dev --test-scheduled` and open `/__scheduled`. That needs `npx wrangler login` and uses the real AI on your account. Your PC counts its own use, apart from the live site, and starts from zero when you delete `.wrangler`, so don't do that more than once a day.
 
 ## Licence
 

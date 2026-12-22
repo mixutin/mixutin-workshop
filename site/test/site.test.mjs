@@ -1,11 +1,11 @@
-// Runs against a started site: SITE=http://127.0.0.1:8787 npm test  (publish the mod with --local first)
+// Runs against a started site: SITE=http://127.0.0.1:8787 npm test  (publish the mod with --local and load test/news.sql first)
 import assert from "node:assert/strict";
 import { createHash } from "node:crypto";
 import { test } from "node:test";
 const site = process.env.SITE ?? "http://127.0.0.1:8787", get = (p, o) => fetch(site + p, { redirect: "manual", ...o });
 
 test("pages load, are escaped and have the security headers", async () => {
-  for (const p of ["/", "/mods", "/projects", "/skills", "/blog", "/blog/four-players", "/blog/black-hole", "/app", "/mods/lsw-4-players", "/projects/dauntless-revived"]) {
+  for (const p of ["/", "/mods", "/projects", "/skills", "/blog", "/blog/four-players", "/blog/black-hole", "/app", "/mods/lsw-4-players", "/projects/dauntless-revived", "/news", "/news/2001-01-01", "/discord"]) {
     const r = await get(p), t = await r.text();
     assert.equal(r.status, 200, p); assert.match(r.headers.get("content-security-policy"), /default-src 'none'/); assert.ok(!/undefined|\[object/.test(t), p);
   }
@@ -30,9 +30,15 @@ test("every link and picture on the site leads somewhere", async () => {
   while (todo.length) { const p = todo.pop(), r = await get(p); assert.equal(r.status, 200, p); if (!r.headers.get("content-type").includes("html")) { await r.body?.cancel(); continue; }
     const t = await r.text(); for (const [, a] of t.matchAll(/(?:href|src)="(\/[^"#]*)[^"]*"/g)) if (!a.startsWith("/download/") && !seen.has(a)) { seen.add(a); todo.push(a); } }
   for (const p of ["/skills", "/projects", "/blog/black-hole", "/blog/feed.xml"]) assert.ok(seen.has(p), p);
-  const feed = await (await get("/blog/feed.xml")).text(); assert.equal(feed.match(/<item>/g).length, 2); assert.equal((await get("/mods/")).status, 301);
+  const feed = await (await get("/blog/feed.xml")).text(); assert.equal(feed.match(/<item>/g).length, 2); assert.equal((await get("/mods/")).status, 301); assert.equal(new URL((await get("//example.com/")).headers.get("location")).host, new URL(site).host);
+});
+test("AI news is escaped, linked by day and in its feed", async () => {
+  const t = await (await get("/news/2001-01-02")).text(); assert.ok(!/<script>alert|<img src=x/.test(t)); assert.match(t, /Lab &lt;script&gt;/); assert.match(t, /href="https:\/\/example\.org\/b"/); assert.match(t, /href="\/news\/2001-01-01"/);
+  const r = await get("/news/feed.xml"), feed = await r.text(); assert.match(r.headers.get("content-type"), /rss/); assert.ok(!/<script|<img/.test(feed)); assert.match(feed, /&amp;lt;script|<item>/);
+  for (const p of ["/news/2001-01-03", "/news/nope", "/news/2001-1-1", "/news/2001-01-01/x"]) assert.equal((await get(p)).status, 404, p);
 });
 test("wrong addresses and methods are refused", async () => {
   for (const p of ["/nope", "/mods/nope", "/blog/nope", "/download/nope", "/download/lsw-4-players/9.9.9", "/download/..%2f..%2fx", "/mods/' OR 1=1", "/download/lsw-4-players/1.0.0/x"]) assert.equal((await get(p)).status, 404, p);
+  assert.ok([401, 404].includes((await get("/discord", { method: "POST", body: "{}" })).status));
   for (const method of ["POST", "PUT", "DELETE"]) assert.equal((await get("/api/catalog", { method })).status, 405);
 });
