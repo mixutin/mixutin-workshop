@@ -5,7 +5,7 @@ import { Html } from "./html";
 import { edition, editions, newsFeed } from "./news";
 import { POSTS, feed } from "./blog";
 import { MIRROR } from "./mirror-files";
-import { appPage, blogPage, dauntlessPage, discordPage, ds4Page, homePage, legalPage, modPage, modsPage, newsDayPage, newsPage, notFoundPage, postPage, projectsPage, skillsPage } from "./pages";
+import { appPage, blogPage, dauntlessPage, discordPage, ds4Page, homePage, legalPage, modPage, modsPage, newsDayPage, newsPage, notFoundPage, postPage, projectsPage, pulsarPage, skillsPage } from "./pages";
 
 const HEADERS: Record<string, string> = {
   "content-security-policy": "default-src 'none'; style-src 'self'; img-src 'self'; frame-src https://www.youtube-nocookie.com https://www.tiktok.com; font-src 'self'; script-src 'self'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'",
@@ -31,7 +31,7 @@ async function download(req: Request, env: Env, ctx: ExecutionContext, id: strin
   return new Response(req.method === "HEAD" ? null : file.body, {
     headers: {
       ...HEADERS, "content-type": "application/octet-stream", "content-length": String(file.size), "cache-control": "no-store",
-      "content-disposition": `attachment; filename="${id === "app" ? "MixutinWorkshop.exe" : `${id}-${r.version}.zip`}"`, "x-sha256": r.sha256,
+      "content-disposition": `attachment; filename="${id === "app" ? "MixutinWorkshop.exe" : id === "pulsar" ? "Pulsar.exe" : `${id}-${r.version}.zip`}"`, "x-sha256": r.sha256,
     },
   });
 }
@@ -86,6 +86,7 @@ export default {
       if (pathname.startsWith("/blog/")) { const post = POSTS.find((p) => pathname === `/blog/${p.id}`); return post ? page(postPage(post)) : page(notFoundPage(), 404); }
       if (pathname.length > 1 && pathname.endsWith("/")) { url.pathname = pathname.replace(/^\/+/, "/").replace(/\/+$/, "") || "/"; return Response.redirect(url.href, 301); }
       if (pathname === "/projects/dauntless-revived") return page(dauntlessPage());
+      if (pathname === "/pulsar") return page(pulsarPage(await latest(env.DB, "pulsar")));
       if (pathname === "/ds4windows") return page(ds4Page());
       if (pathname.startsWith("/ds4windows/")) return await mirrored(req, env, pathname.slice(12));
       if (pathname === "/app") return page(appPage(await latest(env.DB, "app")));

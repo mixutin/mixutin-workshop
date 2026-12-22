@@ -1,6 +1,7 @@
 /** Everything on the Projects page. The first one is also on the front page. Mods come from the database. */
 export interface Project { name: string; kind: string; text: string; made: string; link: string; linkText: string; code?: string; image?: { src: string; alt: string; width: number; height: number } }
 export const REPO = "https://github.com/mixutin/mixutin-workshop";
+export const PULSAR = "https://github.com/mixutin/pulsar";
 export const PROJECTS: Project[] = [
   {
     name: "Dauntless Revived", kind: "Server revival",
@@ -21,6 +22,13 @@ export const PROJECTS: Project[] = [
     text: "Installs my mods, keeps them up to date and puts the game back how it was when you remove them.",
     made: "One small file made with C# and WPF. The site and downloads run on Cloudflare Workers.",
     link: "/app", linkText: "See the app", code: REPO,
+  },
+  {
+    name: "Pulsar", kind: "Windows app",
+    text: "One library for the console games you own. It sets up the right emulator and starts the game with one click.",
+    made: "Free and open source, made with C# and WPF. It has no games in it and doesn't support piracy.",
+    link: "/pulsar", linkText: "See Pulsar", code: PULSAR,
+    image: { src: "/shots/pulsar.webp", alt: "Pulsar's home page, with a glowing pulsar in space and a row of games.", width: 1240, height: 820 },
   },
   {
     name: "Zipline Workers", kind: "File sharing",

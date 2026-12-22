@@ -1,4 +1,4 @@
-// Publishes a mod or the app to the site: node tools/publish.mjs <mod id | app> [--local]
+// Publishes a mod, the app or Pulsar to the site: node tools/publish.mjs <mod id | app | pulsar> [--local]
 // Uses your own wrangler sign-in. The site itself has no way to upload anything.
 import { execFileSync } from "node:child_process";
 import { createHash } from "node:crypto";
@@ -9,7 +9,7 @@ import { crc32, deflateRawSync } from "node:zlib";
 
 const root = join(dirname(fileURLToPath(import.meta.url)), ".."), site = join(root, "site"), dist = join(root, "dist");
 const args = process.argv.slice(2), where = args.includes("--local") ? "--local" : "--remote", id = args.find((a) => !a.startsWith("--"));
-if (!id || !/^[a-z0-9][a-z0-9-]{0,63}$/.test(id)) throw new Error("Usage: node tools/publish.mjs <mod id | app> [--local]");
+if (!id || !/^[a-z0-9][a-z0-9-]{0,63}$/.test(id)) throw new Error("Usage: node tools/publish.mjs <mod id | app | pulsar> [--local]");
 const json = (f) => JSON.parse(readFileSync(f, "utf8")), quote = (s) => `'${String(s).replaceAll("'", "''")}'`;
 const wrangler = (...a) => execFileSync(process.execPath, [join(site, "node_modules/wrangler/bin/wrangler.js"), ...a], { cwd: site, encoding: "utf8", stdio: ["ignore", "pipe", "inherit"] });
 
@@ -33,6 +33,11 @@ if (id === "app") {
   ({ version, notes } = json(join(root, "app/release.json"))); bytes = readFileSync(join(root, "app/build/MixutinWorkshop.exe")); name = `app/MixutinWorkshop-${version}.exe`;
   const built = execFileSync("powershell", ["-NoProfile", "-Command", `(Get-Item -LiteralPath '${join(root, "app/build/MixutinWorkshop.exe").replaceAll("'", "''")}').VersionInfo.FileVersion`], { encoding: "utf8" }).trim();
   if (built !== `${version}.0`) throw new Error(`The built app is ${built}, but release.json says ${version}. Run app/build.ps1 first.`);
+} else if (id === "pulsar") { // lives in its own repository, next to this one
+  const dir = join(root, "..", "emulator-manager"), exe = join(dir, "build/Pulsar.exe");
+  ({ version, notes } = json(join(dir, "release.json"))); bytes = readFileSync(exe); name = `pulsar/Pulsar-${version}.exe`;
+  const built = execFileSync("powershell", ["-NoProfile", "-Command", `(Get-Item -LiteralPath '${exe.replaceAll("'", "''")}').VersionInfo.FileVersion`], { encoding: "utf8" }).trim();
+  if (built !== `${version}.0` && built !== version) throw new Error(`The built Pulsar is ${built}, but release.json says ${version}. Build it first.`);
 } else {
   const dir = join(root, "mods", id), manifest = json(join(dir, "mod.json")), page = json(join(dir, "page.json"));
   if (manifest.id !== id) throw new Error(`mod.json says the id is ${manifest.id}`);

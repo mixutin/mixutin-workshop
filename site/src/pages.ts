@@ -8,7 +8,7 @@ import { LOGO } from "./logo";
 import { POSTS, blogBody, day, postBody, postCards, type Post } from "./blog";
 import { ds4Body } from "./mirror";
 import { dayBody, newsBody, newsRow, type Edition } from "./news";
-import { PROJECTS, REPO, type Project } from "./projects";
+import { PROJECTS, PULSAR, REPO, type Project } from "./projects";
 import { skillsBody, skillsRow } from "./skills";
 
 const size = (n: number) => (n < 1e6 ? `${Math.max(1, Math.round(n / 1e3))} KB` : `${(n / 1e6).toFixed(1)} MB`);
@@ -129,6 +129,26 @@ ${app && html`<p class="facts">Version ${app.version}, ${size(app.size)}, for Wi
 <section class="wrap split"><div><h2>First start</h2><p>Windows may say it doesn't know the app, because it isn't signed with a paid certificate. Choose “More info”, then “Run anyway”. If you'd rather check first, the source is on <a href="${REPO}">GitHub</a>.</p><p>Give the app a folder of its own instead of leaving it in Downloads. To get rid of it, remove your mods in the app first, then delete the file and the folder %LOCALAPPDATA%\\MixutinWorkshop.</p></div>
 <div><h2>Privacy</h2><p>No account and no tracking. The app only contacts 0x11a.org, to get the mod list and downloads. The site counts downloads per file, not who made them. Cloudflare hosts the site, so it handles your IP address to deliver the files. The <a href="/privacy">privacy policy</a> has the rest.</p>
 ${app && html`<h3>File check (SHA-256)</h3><p class="hash">${app.sha256}</p>`}</div></section>`, "/shots/app.webp", "app");
+}
+
+export function pulsarPage(app: Release | null): Html {
+  return layout("Pulsar: a library for your console games", "A free, open source Windows app that keeps your own console games in one library and starts them in the right emulator.", html`
+<section class="wrap mod-head">
+<div><h1>Pulsar</h1><p class="lead">All the console games you own in one library. Pick one and press Play: Pulsar sets up the right emulator and starts it.</p>
+<p class="actions">${app ? html`<a class="button" href="/download/pulsar/${app.version}">Download for Windows</a><a class="button quiet" href="${PULSAR}">Source code</a>` : html`Pulsar isn't out yet.`}</p>
+${app && html`<p class="facts">Version ${app.version}, ${size(app.size)}, for Windows 10 and 11. No installer.</p>`}</div>
+<img src="/shots/pulsar.webp" alt="Pulsar's home page, with a glowing pulsar in space and a row of games." width="1240" height="820">
+</section>
+<section class="wrap"><h2>Pulsar doesn't support piracy</h2><p>Only play games you own and copied yourself. There are no games, BIOS files, firmware or keys in Pulsar, and it won't help you find any.</p></section>
+<section class="wrap"><h2>What it does</h2><dl class="features">
+<div><dt>One click to play</dt><dd>If the emulator is missing, Pulsar gets it from its makers, sets it up and starts your game.</dd></div>
+<div><dt>Knows your games</dt><dd>Point it to your folders. It works out the console and the title, and shows details about the game.</dd></div>
+<div><dt>Looks after your saves</dt><dd>They're backed up after you play, and you can bring an older one back.</dd></div>
+<div><dt>Made for the couch</dt><dd>You can use every page with a controller.</dd></div>
+</dl></section>
+<section class="wrap split"><div><h2>First start</h2><p>Windows may say it doesn't know the app, because it isn't signed with a paid certificate. Choose “More info”, then “Run anyway”. If you'd rather check first, the source is on <a href="${PULSAR}">GitHub</a>.</p></div>
+<div><h2>Good to know</h2><p>The emulators are made by other people and have their own licences. Newer consoles need a fast PC, and not every game runs. Pulsar isn't connected to or endorsed by any console maker.</p>
+${app && html`<h3>File check (SHA-256)</h3><p class="hash">${app.sha256}</p>`}</div></section>`, "/shots/pulsar.webp", "projects");
 }
 
 export const notFoundPage = (): Html => layout("Page not found", "That page doesn't exist.", html`<section class="wrap"><h1>That page doesn't exist</h1><p>The link may be old. Try the <a href="/">front page</a> or <a href="/mods">all mods</a>.</p></section>`);
