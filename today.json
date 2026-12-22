@@ -1,0 +1,23 @@
+{"day": "2026-12-22", "by": "Claude Sonnet 5.6", "stories": [
+{"urls": ["https://www.theverge.com/ai-artificial-intelligence/1060317/claude-opus-sonnet-5-6-ai-restrictions", "https://simonwillison.net/2026/Dec/21/claude-5-6/"],
+ "headline": "Anthropic to block more AI research uses from its next model",
+ "summary": "Anthropic says it will stop its models from helping with more kinds of AI research, starting with research on pretraining large language models. Co-founder Sam McCandlish said the block begins with the next Opus model."},
+{"urls": ["https://www.theguardian.com/us-news/2026/dec/22/explainer-us-export-controls-bill-trump-china-eu-unhappy"],
+ "headline": "China and EU object to US chip export bill",
+ "summary": "The bill tightening semiconductor export controls, passed by Congress, has angered Beijing and drawn quick displeasure from the EU. It is unclear whether President Trump will sign it into law."},
+{"urls": ["https://www.theguardian.com/technology/2026/dec/23/mathias-habib-death-chatgpt-openai"],
+ "headline": "Father sues OpenAI and Sam Altman over teenage son's death",
+ "summary": "Charbel Habib has filed a wrongful death lawsuit after his 15-year-old son Mathias, who lived near Beirut, took his own life in April."},
+{"urls": ["https://the-decoder.com/around-9100-malicious-skills-trick-ai-agents-into-installing-malware/"],
+ "headline": "Thousands of malicious AI agent skills found spreading malware",
+ "summary": "JFrog says attackers planted around 9,100 harmful skills on the directory skills.sh and faked install counts to make them trend. Installing one lets Windows malware go after passwords, cookies and crypto wallet data."},
+{"urls": ["https://techcrunch.com/2026/12/21/openai-is-loosening-restrictions-on-its-models-for-cybersecurity-pros/"],
+ "headline": "OpenAI loosens limits for security defenders with new model",
+ "summary": "After complaints from businesses, OpenAI released a new cybersecurity model meant to help defenders patch their systems faster."},
+{"urls": ["https://techcrunch.com/2026/12/22/indian-nonprofit-asks-competition-regulator-to-block-muse-on-whatsapp-unless-rival-ai-assistants-are-allowed/"],
+ "headline": "Meta's Muse faces antitrust complaint in India",
+ "summary": "An Indian nonprofit has asked the competition regulator to block Muse on WhatsApp unless rival AI assistants are also allowed there."},
+{"urls": ["https://www.theverge.com/tech/1060096/amazon-shopping-instinct-ai-agent-integration", "https://the-decoder.com/amazon-opens-its-product-catalog-to-ai-assistant-instinct/"],
+ "headline": "Amazon lets AI assistant Instinct show its product listings",
+ "summary": "The Verge reports that startup Instinct is the first outside personal AI assistant with an approved Amazon shopping link. Amazon had blocked other agents, including Meta's Muse, from shopping on its site."}
+]}
