@@ -139,7 +139,7 @@ namespace MixutinWorkshop {
       if (HasPack(p)) return; string file = PackFile(p), part = file + ".part"; long at = File.Exists(part) ? new FileInfo(part).Length : 0; if (at > p.size) { File.Delete(part); at = 0; }
       if (!File.Exists(file)) {
         Disk.Room(Data, p.size - at + p.room); Directory.CreateDirectory(Path.GetDirectoryName(file)); Downloading = true;
-        try { if (at < p.size) await FetchPack(p, part, at, progress); if (new FileInfo(part).Length != p.size || await Task.Run(() => Rules.Hash(part)) != p.sha256) { File.Delete(part); throw new Problem("The download of " + p.name + " isn't the file this mod was made for, so it was thrown away. Try again. If it keeps happening, tell me on GitHub."); } File.Move(part, file); }
+        try { if (at < p.size) await FetchPack(p, part, at, progress); if (new FileInfo(part).Length != p.size || await Task.Run(() => Rules.Hash(part)) != p.sha256) { File.Delete(part); throw new Problem("The download of " + p.name + " isn't the file this mod was made for, so it was thrown away. Try again. If it keeps happening, tell us on GitHub."); } File.Move(part, file); }
         catch (Exception e) when (e is HttpRequestException || e is OperationCanceledException || e is IOException) { long free = Disk.Free(Data); throw new Problem(free >= 0 && free < 100 << 20 ? "The disk is full. Make some room, then try again. The download goes on where it stopped." : "The download didn't finish. Check your internet connection and try again. It goes on where it stopped.", e); }
         finally { Downloading = false; }
       }
