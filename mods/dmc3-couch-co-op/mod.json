@@ -2,9 +2,9 @@
   "format": 1,
   "id": "dmc3-couch-co-op",
   "name": "Couch Co-op",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "author": "Mixutin",
-  "summary": "Two to four players in Devil May Cry 3, on one screen, each with their own look.",
+  "summary": "Two to four players in Devil May Cry 3, on a shared camera or split screen, each with their own look.",
   "game": { "name": "Devil May Cry HD Collection", "steamAppId": 631510, "exe": "dmc3.exe" },
   "files": [
     { "path": "xinput9_1_0.dll", "marker": "dmc3coop" },
@@ -25,8 +25,9 @@
         { "type": "text", "section": "names", "key": "p3", "label": "Player 3", "default": "P3", "max": 16, "color": "#FF5A45" },
         { "type": "text", "section": "names", "key": "p4", "label": "Player 4", "default": "P4", "max": 16, "color": "#FFCF3A" }
       ] },
-      { "title": "Camera and reviving", "fields": [
-        { "type": "choice", "section": "camera", "key": "bring_back", "label": "Seconds off screen before you're brought back (0 = never)", "default": "4", "options": ["0", "2", "4", "6", "10"] },
+      { "title": "Camera and reviving", "help": "Player 1 can also turn split screen on and off in the game: hold BACK (View).", "fields": [
+        { "type": "choice", "section": "camera", "key": "split_screen", "label": "Split screen (0 = shared camera, 1 = split screen)", "default": "0", "options": ["0", "1"] },
+        { "type": "choice", "section": "camera", "key": "bring_back", "label": "Seconds off screen before you're brought back (0 = never, shared camera only)", "default": "4", "options": ["0", "2", "4", "6", "10"] },
         { "type": "choice", "section": "revive", "key": "seconds", "label": "Seconds to hold B to revive", "default": "3", "options": ["1", "2", "3", "5"] },
         { "type": "choice", "section": "revive", "key": "health", "label": "Health after a revive (%)", "default": "40", "options": ["20", "40", "60", "100"] }
       ] },

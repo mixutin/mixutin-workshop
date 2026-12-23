@@ -8,6 +8,7 @@
 #include "../ThirdParty/glm/glm.hpp"
 #include "../ThirdParty/ImGui/imgui.h"
 #include "Coop.hpp"
+#include "Split.hpp"
 #include "Config.hpp"
 #include "CrimsonConfig.hpp"
 #include "Global.hpp"
@@ -29,7 +30,7 @@ namespace Coop {
 using Clock = std::chrono::steady_clock;
 static const char* INI = ".\\dmc3coop.ini";
 struct Skin { std::string id, name, path; uint8 costume = 0; byte8* data = 0; uint32 size = 0; bool ready = false; };
-struct Player { bool down = false, wake = false; float off = 0, revive = 0, hold = 0; int skin = 0; bool menu = false; int row = 0, pick = 0; WORD raw = 0, last = 0; int target = -1; };
+struct Player { bool down = false, wake = false; float off = 0, revive = 0, hold = 0, y = 0; int skin = 0; bool menu = false; int row = 0, pick = 0; WORD raw = 0, last = 0; int target = -1; };
 static Player g_p[PLAYER_COUNT];
 static std::vector<Skin> g_skins;
 static bool g_enabled = false, g_dev = false;
@@ -52,7 +53,13 @@ bool IsDown(uint8 i) { return g_enabled && i < PLAYER_COUNT && g_p[i].down; }
 static glm::vec3 Pos(PlayerActorData* a) { return { a->position.x, a->position.y, a->position.z }; }
 
 static EventData* Events() { if (!InGame()) return 0; auto p = *reinterpret_cast<byte8***>(appBaseAddr + 0xC90E10); return p && p[8] ? reinterpret_cast<EventData*>(p[8]) : 0; }
-static bool Playing() { auto e = Events(); return g_enabled && Count() > 1 && InGame() && g_scene == SCENE::GAME && !InCutscene() && !g_inGameCutscene && e && e->event == EVENT::MAIN; }
+bool Playing() { auto e = Events(); return g_enabled && Count() > 1 && InGame() && g_scene == SCENE::GAME && !InCutscene() && !g_inGameCutscene && e && e->event == EVENT::MAIN; }
+
+bool Where(int i, Body& b) {
+    auto a = Get(i); if (!a) return false; b.x = a->position.x; b.y = a->position.y; b.z = a->position.z; b.yaw = a->rotation / 65536.f * 6.2831853f;
+    auto& t = a->lockOnData; b.lock = a->lockOn && t.targetBaseAddr60; b.tx = t.targetPosition.x; b.ty = t.targetPosition.y; b.tz = t.targetPosition.z; return true;
+}
+int Who(byte8* actor) { for (int i = 0; i < Count(); i++) { auto a = Get(i); if (a && (a->baseAddr == actor || reinterpret_cast<byte8*>(a) == actor || a->cloneActorBaseAddr == actor)) return i; } return -1; }
 
 // ---- skins -----------------------------------------------------------------------------------------------------
 static void FindSkins() {
@@ -140,6 +147,7 @@ void Init() {
     g_enemyEach = std::max(0.f, IniF("health", "enemy_per_player", 50)) / 100; g_bossEach = std::max(0.f, IniF("health", "boss_per_player", 60)) / 100;
     for (int i = 0; i < 5; i++) { g_enemyDiff[i] = std::max(10.f, IniF("enemy_health", diff[i], def[i])) / 100; g_bossDiff[i] = std::max(10.f, IniF("boss_health", diff[i], def[i])) / 100; }
     g_dev = GetPrivateProfileIntA("test", "background", 0, INI) != 0; if (g_dev) activeConfig.forceWindowFocus = queuedConfig.forceWindowFocus = true;
+    Split::Init(GetPrivateProfileIntA("camera", "split_screen", 0, INI) != 0, GetPrivateProfileIntA("test", "background", 0, INI) != 0);
     Log("co-op ready, %d players, %d skins", Count(), (int)g_skins.size());
 }
 
@@ -175,24 +183,32 @@ static bool ToScreen(glm::vec3 p, ImVec2& out) {
     auto s = debug_draw_world_to_screen(&p.x, 1.0f); out = { s.x, s.y };
     return glm::dot(p - eye, at - eye) > 0;
 }
-static bool Visible(int i) { ImVec2 s; auto a = Get(i); auto z = ImGui::GetIO().DisplaySize; return a && ToScreen(Pos(a) + glm::vec3(0, 90, 0), s) && s.x > 0 && s.y > 0 && s.x < z.x && s.y < z.y; }
+static bool Visible(int i) { if (Split::Active()) return true;  ImVec2 s; auto a = Get(i); auto z = ImGui::GetIO().DisplaySize; return a && ToScreen(Pos(a) + glm::vec3(0, 90, 0), s) && s.x > 0 && s.y > 0 && s.x < z.x && s.y < z.y; }
 static void MoveTo(int i, int to, float gap = 60) {
     auto a = Get(i), b = Get(to); if (!a || !b) return; float side = (i - to) * gap;
     a->position.x = b->position.x + side; a->position.y = b->position.y + 20; a->position.z = b->position.z + side;
 }
 void FilterPad(DWORD i, XINPUT_STATE* s) {
-    if (!g_enabled || i >= PLAYER_COUNT || !s) return; auto& p = g_p[i]; p.raw = s->Gamepad.wButtons;
+    if (!g_enabled || i >= PLAYER_COUNT || !s) return; auto& p = g_p[i]; p.raw = s->Gamepad.wButtons; Split::Stick(i, s->Gamepad.sThumbRX, s->Gamepad.sThumbRY, (p.raw & XINPUT_GAMEPAD_RIGHT_THUMB) != 0);
     if (p.menu || p.down) { auto start = p.menu ? 0 : s->Gamepad.wButtons & XINPUT_GAMEPAD_START; memset(&s->Gamepad, 0, sizeof s->Gamepad); s->Gamepad.wButtons = (WORD)start; }
     else if (p.target >= 0) s->Gamepad.wButtons &= ~XINPUT_GAMEPAD_B; // B is reviving right now, not the style move
+}
+// Missions 18 and 19 and the credits move the camera in their own way: one picture for everyone there.
+static bool SplitHere() {
+    auto a = Get(0); auto pool = *reinterpret_cast<byte8***>(appBaseAddr + 0xC90E10); if (!a || !pool || !pool[12]) return false;
+    return a->mode != ACTOR_MODE::MISSION_18 && a->mode != ACTOR_MODE::MISSION_19 && !(reinterpret_cast<SessionData*>(appBaseAddr + 0xC8F250)->mission == 20 && reinterpret_cast<NextEventData*>(pool[12])->room == 12);
 }
 static void Menu(int i, float dt) {
     auto& p = g_p[i]; WORD now = p.raw, hit = now & ~p.last; p.last = now;
     if (!p.menu) { p.hold = now == XINPUT_GAMEPAD_BACK && !p.down ? p.hold + dt : 0; if (p.hold > 0.6f) { p.menu = true; p.hold = 0; p.row = 0; p.pick = p.skin; } return; }
-    int n = (int)g_skins.size(), dir = hit & XINPUT_GAMEPAD_DPAD_RIGHT ? 1 : hit & XINPUT_GAMEPAD_DPAD_LEFT ? -1 : 0;
-    if (i == 0 && hit & (XINPUT_GAMEPAD_DPAD_UP | XINPUT_GAMEPAD_DPAD_DOWN)) p.row ^= 1;
+    int n = (int)g_skins.size(), rows = i == 0 ? 4 : 2, dir = hit & XINPUT_GAMEPAD_DPAD_RIGHT ? 1 : hit & XINPUT_GAMEPAD_DPAD_LEFT ? -1 : 0;
+    if (hit & XINPUT_GAMEPAD_DPAD_DOWN) p.row = (p.row + 1) % rows;
+    if (hit & XINPUT_GAMEPAD_DPAD_UP) p.row = (p.row + rows - 1) % rows;
     if (dir && p.row == 0) p.pick = (p.pick + dir + n) % n;
-    if (dir && p.row == 1) { SetCount(std::clamp(Count() + dir, 2, (int)PLAYER_COUNT)); WritePrivateProfileStringA("coop", "players", std::to_string(Count()).c_str(), INI); Note("New players join in the next room"); }
-    if (hit & XINPUT_GAMEPAD_A) { Note(UseSkin(i, p.pick) ? "New look from the next room" : "That skin's file can't be used"); p.menu = false; }
+    if (dir && p.row == 2) { SetCount(std::clamp(Count() + dir, 2, (int)PLAYER_COUNT)); WritePrivateProfileStringA("coop", "players", std::to_string(Count()).c_str(), INI); Note("New players join in the next room"); }
+    if ((dir || hit & XINPUT_GAMEPAD_A) && p.row == 3) { Split::Want(!Split::Wanted()); WritePrivateProfileStringA("camera", "split_screen", Split::Wanted() ? "1" : "0", INI); Note(!Split::Wanted() ? "Shared camera" : SplitHere() ? "Split screen" : "Split screen starts after this part"); return; }
+    if (hit & XINPUT_GAMEPAD_A && p.row == 1) { for (int k = 0; k < Count(); k++) if (k != i && Standing(k)) { MoveTo(i, k); break; } p.menu = false; }
+    if (hit & XINPUT_GAMEPAD_A && p.row == 0) { Note(UseSkin(i, p.pick) ? "New look from the next room" : "That skin's file can't be used"); p.menu = false; }
     if (hit & (XINPUT_GAMEPAD_B | XINPUT_GAMEPAD_BACK)) p.menu = false;
 }
 // Only with [test] background=1: commands in dmc3coop.dev, and a status line every two seconds.
@@ -210,6 +226,8 @@ static void Dev(float dt) {
             else if (sscanf_s(l, "move %d %f %f", &p, &x, &y) == 3) { if (auto a = Get(p)) { a->position.x += x; a->position.z += y; } }
             else if (sscanf_s(l, "to %d %f", &p, &x) == 2) MoveTo(p, (int)x);
             else if (sscanf_s(l, "diff %d", &p) == 1) reinterpret_cast<SessionData*>(appBaseAddr + 0xC8F250)->difficultyMode = p;
+            else if (sscanf_s(l, "views %d", &p) == 1) Split::Force(p);
+            else if (sscanf_s(l, "split %d", &p) == 1) Split::Want(p != 0);
             else if (sscanf_s(l, "strong %d", &p) == 1) g_strong = (float)p;
             else if (sscanf_s(l, "plain %d", &p) == 1) g_plain = p != 0;
             else if (sscanf_s(l, "lift %d %f", &p, &x) == 2) { if (auto a = Get(p)) a->position.y += x; }
@@ -221,7 +239,7 @@ static void Dev(float dt) {
     }
     if ((t += dt) < 0.5f) return; t = 0; auto e = Events(); auto& s = *reinterpret_cast<SessionData*>(appBaseAddr + 0xC8F250);
     Log("state scene %u event %d room %d mission %u diff %u playing %d players %d mpcam %d cut %d", (uint32)g_scene, e ? (int)e->event : -1, e ? (int)e->room : -1, (uint32)s.mission, (uint32)s.difficultyMode, Playing(), Count(), g_isMPCamActive, InGame() && InCutscene());
-    for (int i = 0; i < Count(); i++) if (auto a = InGame() ? Get(i) : 0) Log(" p%d hp %.0f/%.0f mp %.0f pos %.0f %.0f %.0f down %d dead %d vis %d off %.1f costume %u act %u", i + 1, a->hitPoints, a->maxHitPoints, a->magicPoints, a->position.x, a->position.y, a->position.z, g_p[i].down, (int)a->dead, Visible(i), g_p[i].off, (uint32)a->costume, (uint32)a->eventData[0].event);
+    for (int i = 0; i < Count(); i++) if (auto a = InGame() ? Get(i) : 0) Log(" p%d hp %.0f/%.0f mp %.0f pos %.0f %.0f %.0f down %d dead %d vis %d off %.1f costume %u act %u yaw %.0f split %d", i + 1, a->hitPoints, a->maxHitPoints, a->magicPoints, a->position.x, a->position.y, a->position.z, g_p[i].down, (int)a->dead, Visible(i), g_p[i].off, (uint32)a->costume, (uint32)a->eventData[0].event, Split::Yaw(i), Split::Active());
     if (auto pool = *reinterpret_cast<byte8***>(appBaseAddr + 0xC90E28); InGame() && pool && pool[8]) for (auto& m : reinterpret_cast<EnemyVectorData*>(pool[8])->metadata) if (m.baseAddr) { auto& n = *reinterpret_cast<EnemyActorData*>(m.baseAddr); if (n.baseAddr) Log("  enemy %u at %.0f %.0f %.0f", (uint32)n.enemy, n.position.x, n.position.y, n.position.z); }
 }
 float EnemyHealth() { return Tough(false); }
@@ -235,6 +253,7 @@ void Tick() {
     Dev(dt); queuedConfig.Actor.enable = true; // the original-rules preset turns the extra players off
     if (!Events()) g_room = -1;
     if (!InGame() || g_scene != SCENE::GAME) { for (auto& p : g_p) { p.wake |= p.down; p.down = p.menu = false; p.off = p.revive = 0; p.target = -1; } return; }
+    Split::Tick(Count(), dt, Playing() && SplitHere());
     if (!Playing()) { for (auto& p : g_p) { p.off = 0; p.target = -1; p.menu = false; } return; }
     static float fresh = 0; // some rooms start on a ledge: the others are placed beside player 1 and can fall off
     if (auto e = Events(); e->room != g_room) { g_room = e->room; fresh = 2.5f; }
@@ -244,7 +263,10 @@ void Tick() {
     for (int i = 0; i < Count(); i++) if (anchor < 0 && Standing(i)) anchor = i;
     for (int i = 0; i < Count(); i++) {
         auto& p = g_p[i]; auto a = Get(i); Menu(i, dt); if (!a) continue;
-        if (g_bringBack > 0 && anchor >= 0 && anchor != i && !Visible(i)) { if ((p.off += dt) >= g_bringBack) { MoveTo(i, anchor); p.off = 0; } } else p.off = 0;
+        bool gone = !Visible(i); // in split screen being far apart is fine: only fetch someone who keeps falling or left the level
+        if (Split::Active() && anchor >= 0) { auto b = Get(anchor); float up = a->position.y - b->position.y; gone = (p.y - a->position.y > 100 * dt && up < -700) || !(fabsf(up) < 8000) || !(glm::distance(Pos(a), Pos(b)) < 30000); if (gone) p.off += dt; }
+        p.y = a->position.y;
+        if (g_bringBack > 0 && anchor >= 0 && anchor != i && gone) { if ((p.off += dt) >= g_bringBack) { MoveTo(i, anchor); p.off = 0; } } else p.off = 0;
         p.target = -1;
     }
     // Everyone down: the game only ends a mission when player 1 dies, so tell it to.
@@ -268,9 +290,56 @@ static void Text(ImDrawList* l, ImVec2 c, float size, ImU32 col, const char* s) 
     l->AddText(f, size, p, col, s);
 }
 static void Bar(ImDrawList* l, ImVec2 p, ImVec2 z, float v, ImU32 col) { l->AddRectFilled({ p.x - 2, p.y - 2 }, { p.x + z.x + 2, p.y + z.y + 2 }, IM_COL32(0, 0, 0, 190), 3); l->AddRectFilled(p, { p.x + z.x * std::clamp(v, 0.f, 1.f), p.y + z.y }, col, 2); }
+static void Ring(ImDrawList* l, ImVec2 c, float k, float v, ImU32 col) {
+    l->PathArcTo(c, 24 * k, 0, 6.2832f, 40); l->PathStroke(IM_COL32(0, 0, 0, 190), 0, 9 * k);
+    if (v > 0) { l->PathArcTo(c, 24 * k, -1.5708f, -1.5708f + 6.2832f * v, 40); l->PathStroke(col, 0, 7 * k); }
+}
+static ImU32 Color(int i) { auto c = activeCrimsonConfig.PlayerProperties.playerColor[i]; return IM_COL32(c[0], c[1], c[2], 255); }
+static const char* Name(int i) { return activeCrimsonConfig.PlayerProperties.playerName[i].c_str(); }
+static void DrawMenu(ImDrawList* l, int i, ImVec2 m, float k) {
+    auto& p = g_p[i]; float w = 190 * k; bool one = i == 0; float h = (one ? 254 : 170) * k; auto col = Color(i); auto shade = [&](int r) { return p.row == r ? IM_COL32(255, 255, 255, 255) : IM_COL32(150, 150, 150, 255); };
+    l->AddRectFilled({ m.x - w, m.y - 14 * k }, { m.x + w, m.y + h }, IM_COL32(12, 12, 16, 225), 10 * k); l->AddRect({ m.x - w, m.y - 14 * k }, { m.x + w, m.y + h }, col, 10 * k, 0, 3 * k);
+    Text(l, m, 24 * k, col, Name(i));
+    Text(l, { m.x, m.y + 36 * k }, 28 * k, shade(0), ("< " + g_skins[p.pick].name + " >").c_str());
+    Text(l, { m.x, m.y + 78 * k }, 26 * k, shade(1), "Go to a friend");
+    if (one) { Text(l, { m.x, m.y + 120 * k }, 26 * k, shade(2), ("< " + std::to_string(Count()) + " players >").c_str()); Text(l, { m.x, m.y + 162 * k }, 26 * k, shade(3), Split::Wanted() ? "< Split screen >" : "< Shared camera >"); }
+    Text(l, { m.x, m.y + (one ? 214 : 130) * k }, 18 * k, IM_COL32(200, 200, 200, 255), "A  use      B  close");
+}
+static const char* Weapon(uint8 w) {
+    static const char* n[] = { "Rebellion", "Cerberus", "Agni & Rudra", "Nevan", "Beowulf", "Ebony & Ivory", "Shotgun", "Artemis", "Spiral", "Kalina Ann", "", "Yamato", "Beowulf", "Force Edge" };
+    return w < 14 ? n[w] : "";
+}
+// Split screen: each view shows its own player's health in the corner and tags over the others.
+static void DrawView(ImDrawList* l, int i, ImVec2 z) {
+    auto r = Split::View(i, Split::Count()); ImVec2 a(r.x * z.x, r.y * z.y), b(a.x + r.w * z.x, a.y + r.h * z.y); float k = z.y / 1080 * (Split::Count() > 2 ? 0.8f : 1); int me = i % Count(); auto own = Get(me); if (!own) return;
+    l->PushClipRect(a, b); auto spot = [&](glm::vec3 p, ImVec2& s) { float x, y; bool in = Split::Project(i, p.x, p.y, p.z, x, y); s = { a.x + x * (b.x - a.x), a.y + y * (b.y - a.y) }; return in; }; ImVec2 s;
+    for (int j = 0; j < Count(); j++) if (j != me) if (auto o = Get(j)) {
+        if (!spot(Pos(o) + glm::vec3(0, 215, 0), s)) continue; auto& p = g_p[j]; float t = 0.8f * k; Text(l, { s.x, s.y - 34 * t }, 30 * t, Color(j), Name(j));
+        if (p.down) { Ring(l, { s.x, s.y + 34 * t }, t, p.revive / g_reviveTime, Color(j)); Text(l, { s.x, s.y + 64 * t }, 22 * t, IM_COL32(255, 255, 255, 255), "Hold B to revive"); }
+        else Bar(l, { s.x - 55 * t, s.y + 4 * t }, { 110 * t, 9 * t }, o->hitPoints / std::max(1.f, o->maxHitPoints), Color(j));
+    }
+    if (own->lockOn && own->lockOnData.targetBaseAddr60) { auto& t = own->lockOnData.targetPosition; if (spot({ t.x, t.y, t.z }, s)) { l->AddCircle(s, 15 * k, IM_COL32(0, 0, 0, 170), 24, 6 * k); l->AddCircle(s, 15 * k, Color(me), 24, 3 * k); } }
+    auto f = UI::g_ImGuiFont_RussoOne256; auto left = [&](float x, float y, float size, ImU32 c, const char* t) { Text(l, { x + f->CalcTextSizeA(size, FLT_MAX, 0, t).x / 2, y }, size, c, t); }; float x = a.x + 28 * k, y = a.y + 22 * k;
+    left(x, y, 30 * k, Color(me), Name(me)); Bar(l, { x, y + 40 * k }, { 280 * k, 15 * k }, own->hitPoints / std::max(1.f, own->maxHitPoints), Color(me));
+    if (own->maxMagicPoints > 0) Bar(l, { x, y + 62 * k }, { 280 * k, 8 * k }, own->magicPoints / own->maxMagicPoints, IM_COL32(190, 90, 255, 255));
+    static const char* style[] = { "Swordmaster", "Gunslinger", "Trickster", "Royalguard", "Quicksilver", "Doppelganger" }; auto& c = GetCharacterData((uint8)me, GetPlayerData((uint8)me).activeCharacterIndex, ENTITY::MAIN);
+    std::string line = own->character == CHARACTER::VERGIL && own->style == 2 ? "Dark Slayer" : own->style < 6 ? style[own->style] : "";
+    if (c.meleeWeaponIndex < MELEE_WEAPON_COUNT) if (auto w = Weapon(c.meleeWeapons[c.meleeWeaponIndex]); *w) line += std::string(" / ") + w;
+    if (own->character != CHARACTER::VERGIL && c.rangedWeaponIndex < RANGED_WEAPON_COUNT) if (auto w = Weapon(c.rangedWeapons[c.rangedWeaponIndex]); *w) line += std::string(" / ") + w;
+    left(x, y + 78 * k, 19 * k, IM_COL32(230, 230, 230, 255), line.c_str());
+    static const char* rank[] = { "", "Dope!", "Crazy!", "Blast!", "Alright!", "Sweet!!", "SShowtime!!", "SSStylish!!!" };
+    if (own->styleData.rank > 0 && own->styleData.rank < 8) Text(l, { b.x - 130 * k, a.y + (b.y - a.y) * 0.3f }, 34 * k, Color(me), rank[own->styleData.rank]);
+    if (g_p[me].down) { ImVec2 m((a.x + b.x) / 2, a.y + (b.y - a.y) * 0.3f); Ring(l, m, 1.4f * k, g_p[me].revive / g_reviveTime, Color(me)); Text(l, { m.x, m.y + 44 * k }, 26 * k, IM_COL32(255, 255, 255, 255), "You are down"); }
+    if (g_p[me].menu) DrawMenu(l, me, { (a.x + b.x) / 2, a.y + (b.y - a.y) * 0.42f }, k);
+    l->PopClipRect();
+}
 void Draw() {
-    if (!Playing()) return; auto l = ImGui::GetForegroundDrawList(); auto z = ImGui::GetIO().DisplaySize; float k = z.y / 1080; ImVec2 used[PLAYER_COUNT]; float tall[PLAYER_COUNT]; int n = 0;
-    for (int i = 0; i < Count(); i++) {
+    if (!Playing()) return; auto l = ImGui::GetForegroundDrawList(); auto z = ImGui::GetIO().DisplaySize; float k = z.y / 1080; ImVec2 used[PLAYER_COUNT]; float tall[PLAYER_COUNT]; int n = 0; bool split = Split::Active();
+    if (split) {
+        for (int i = 0; i < Split::Count(); i++) DrawView(l, i, z);
+        l->AddRectFilled({ z.x / 2 - 2 * k, 0 }, { z.x / 2 + 2 * k, z.y }, IM_COL32(0, 0, 0, 255)); if (Split::Count() > 2) l->AddRectFilled({ 0, z.y / 2 - 2 * k }, { z.x, z.y / 2 + 2 * k }, IM_COL32(0, 0, 0, 255));
+    }
+    else for (int i = 0; i < Count(); i++) {
         auto a = Get(i); if (!a) continue; auto& p = g_p[i]; auto c = activeCrimsonConfig.PlayerProperties.playerColor[i]; ImU32 col = IM_COL32(c[0], c[1], c[2], 255); ImVec2 s;
         bool front = ToScreen(Pos(a) + glm::vec3(0, 215, 0), s); if (!front) s = { z.x - s.x, z.y };
         s.x = std::clamp(s.x, 90 * k, z.x - 90 * k); s.y = std::clamp(s.y, 110 * k, z.y - 90 * k);
@@ -280,21 +349,13 @@ void Draw() {
         used[n++] = s;
         Text(l, { s.x, s.y - 34 * k }, 30 * k, col, activeCrimsonConfig.PlayerProperties.playerName[i].c_str());
         if (p.down) {
-            l->PathArcTo({ s.x, s.y + 34 * k }, 24 * k, 0, 6.2832f, 40); l->PathStroke(IM_COL32(0, 0, 0, 190), 0, 9 * k);
-            if (p.revive > 0) { l->PathArcTo({ s.x, s.y + 34 * k }, 24 * k, -1.5708f, -1.5708f + 6.2832f * p.revive / g_reviveTime, 40); l->PathStroke(col, 0, 7 * k); }
+            Ring(l, { s.x, s.y + 34 * k }, k, p.revive / g_reviveTime, col);
             Text(l, { s.x, s.y + 64 * k }, 22 * k, IM_COL32(255, 255, 255, 255), "Hold B to revive");
         } else {
             Bar(l, { s.x - 55 * k, s.y + 4 * k }, { 110 * k, 9 * k }, a->hitPoints / std::max(1.f, a->maxHitPoints), col);
             if (a->maxMagicPoints > 0) Bar(l, { s.x - 55 * k, s.y + 18 * k }, { 110 * k, 5 * k }, a->magicPoints / a->maxMagicPoints, IM_COL32(190, 90, 255, 255));
         }
-        if (p.menu) {
-            ImVec2 m((i + 0.5f) * z.x / Count(), z.y * 0.60f); float w = 190 * k; bool two = i == 0;
-            l->AddRectFilled({ m.x - w, m.y - 14 * k }, { m.x + w, m.y + (two ? 170 : 126) * k }, IM_COL32(12, 12, 16, 225), 10 * k); l->AddRect({ m.x - w, m.y - 14 * k }, { m.x + w, m.y + (two ? 170 : 126) * k }, col, 10 * k, 0, 3 * k);
-            Text(l, m, 24 * k, col, (activeCrimsonConfig.PlayerProperties.playerName[i] + " look").c_str());
-            Text(l, { m.x, m.y + 36 * k }, 28 * k, p.row == 0 ? IM_COL32(255, 255, 255, 255) : IM_COL32(150, 150, 150, 255), ("< " + g_skins[p.pick].name + " >").c_str());
-            if (two) Text(l, { m.x, m.y + 78 * k }, 26 * k, p.row == 1 ? IM_COL32(255, 255, 255, 255) : IM_COL32(150, 150, 150, 255), ("< " + std::to_string(Count()) + " players >").c_str());
-            Text(l, { m.x, m.y + (two ? 130 : 88) * k }, 18 * k, IM_COL32(200, 200, 200, 255), "A  use      B  close");
-        }
+        if (p.menu) DrawMenu(l, i, { (i + 0.5f) * z.x / Count(), z.y * 0.55f }, k);
     }
     if (Clock::now() < g_noteUntil) Text(l, { z.x / 2, z.y * 0.2f }, 28 * k, IM_COL32(255, 255, 255, 255), g_note.c_str());
 }

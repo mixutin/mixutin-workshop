@@ -1,6 +1,6 @@
 # Couch Co-op for Devil May Cry 3 (HD Collection, Steam)
 
-Two to four players on one screen in the normal missions. Built on [DMC3 Crimson](https://github.com/berthrage/DMC3-Crimson) V0.5a.
+Two to four players in the normal missions, on one shared camera or in split screen. Built on [DMC3 Crimson](https://github.com/berthrage/DMC3-Crimson) V0.5a.
 
 **Needs an older version of the game.** Crimson was made for the 2018 version, and the September 2026 update moved the game's code around. The steps below put the older version in its own folder, so your normal game stays as it is.
 
@@ -15,8 +15,10 @@ Two to four players on one screen in the normal missions. Built on [DMC3 Crimson
 
 - **Everyone gets a controller.** Player 1 is the first one Windows sees.
 - **Pick a look or the number of players:** hold BACK (View), choose with the d-pad, A to use, B to close. A new look shows up from the next room.
+- **Split screen:** player 1 holds BACK (View) and switches between shared camera and split screen. It changes right away. Two players get half the screen each, three or four get a quarter each. Your right stick turns your own camera, and pressing it in puts the camera behind you.
 - **Someone's down:** stand next to them and hold B until the ring is full. The mission only ends when everyone is down.
-- **Off screen for a few seconds:** you're brought back to the others.
+- **Off screen for a few seconds:** with the shared camera, you're brought back to the others. In split screen you can go your own way, and you're only brought back if you fall out of the level.
+- **Lost each other in split screen?** Hold BACK and pick "Go to a friend".
 - **Names, colours, camera, reviving and health:** `dmc3coop.ini` in the game folder.
 
 With more players, enemies and bosses get more health. Normal difficulty:
@@ -28,6 +30,8 @@ With more players, enemies and bosses get more health. Normal difficulty:
 | 4 | 2.5x | 2.8x |
 
 Easy is lower and the harder modes are higher. All of it can be changed in the ini.
+
+Split screen turns itself off for cutscenes, menus, mission 18 and the credits, and comes back afterwards. It draws the game once per player, so it needs a faster PC than the shared camera does.
 
 Crimson asks its own website (`crimson-api-redirect.vercel.app`) for updates and its list of supporters when the game starts. This mod adds nothing to that.
 
@@ -44,7 +48,7 @@ These are downloaded from Nexus Mods with your own account. Their authors don't 
 
 ## Tested so far
 
-With simulated controllers in the real game: 2, 3 and 4 players, room changes, reviving, everyone down, a mission's end and the next one's start, and the fights with Cerberus, Agni & Rudra, Vergil (mission 7), Beowulf and Lady. Doppelganger's fight starts properly, but hits on him weren't tested.
+With simulated controllers in the real game: 2, 3 and 4 players, room changes, reviving, everyone down, a mission's end and the next one's start, and the fights with Cerberus, Agni & Rudra, Vergil (mission 7), Beowulf and Lady. In split screen: 2, 3 and 4 players, switching it on and off, reviving, falling out of the level, players far apart, cutscenes, the pause menu, twelve rooms in missions 1 to 19, and parts of the fights with Cerberus and Arkham. Doppelganger's fight starts properly, but hits on him weren't tested.
 
 Not tested yet: real controllers, the community looks above, the other bosses, walking through every kind of door, and playing the whole game from start to finish.
 
@@ -60,8 +64,8 @@ This is a changed version of DMC3 Crimson, not the original. Please don't report
 - **DDMK**, which Crimson builds on: serpentiem
 - **DMCHDFix**, also part of Crimson: Lyall
 
-Extra players, their controls and the shared camera are Crimson's work. This mod adds the tags and bars, reviving, bringing players back, the look picker and `skins` folder, and the enemy and boss health.
+Extra players, their controls and the shared camera are Crimson's work. This mod adds split screen, the tags and bars, reviving, bringing players back, the look picker and `skins` folder, and the enemy and boss health.
 
 ## Build
 
-`build.cmd` makes the loader (Visual Studio 2022). For `Crimson.dll`, get Crimson's source at tag V0.5a, apply `crimson-changes/changes.patch` with `git apply --ignore-whitespace`, put `Coop.cpp` and `Coop.hpp` in its `src` folder, and build it the way its readme says.
+`build.cmd` makes the loader (Visual Studio 2022). For `Crimson.dll`, get Crimson's source at tag V0.5a, apply `crimson-changes/changes.patch` with `git apply --ignore-whitespace`, put `Coop.cpp`, `Coop.hpp`, `Split.cpp` and `Split.hpp` in its `src` folder, and build it the way its readme says.

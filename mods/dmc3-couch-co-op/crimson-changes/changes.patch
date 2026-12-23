@@ -55,19 +55,21 @@ index 27d16d6..caa3ed0 100644
              value = 0.0f;
          auto pool_13274 = *reinterpret_cast<byte8***>(appBaseAddr + 0xC90E28);
 diff --git a/src/CMakeLists.txt b/src/CMakeLists.txt
-index 0d6d055..55f2bc1 100644
+index 0d6d055..116ff91 100644
 --- a/src/CMakeLists.txt
 +++ b/src/CMakeLists.txt
-@@ -209,6 +209,8 @@ file(GLOB MAIN_SRC
+@@ -209,6 +209,10 @@ file(GLOB MAIN_SRC
      CrimsonLDK.cpp
      CrimsonLDK.hpp
      CrimsonUtil.cpp
 +    Coop.cpp
 +    Coop.hpp
++    Split.cpp
++    Split.hpp
      CrimsonUtil.hpp
      CrimsonVisualStyle.cpp
      CrimsonVisualStyle.hpp
-@@ -345,6 +347,11 @@ target_compile_options(${PROJECT_NAME} PRIVATE
+@@ -345,6 +349,11 @@ target_compile_options(${PROJECT_NAME} PRIVATE
  set_target_properties(${PROJECT_NAME} PROPERTIES 
  OUTPUT_NAME Crimson)
  
@@ -109,7 +111,7 @@ index 5c6df2f..37d9a54 100644
  
          Arcade::Toggle(false);
 diff --git a/src/CrimsonEfk.cpp b/src/CrimsonEfk.cpp
-index cb0e4c3..093219e 100644
+index cb0e4c3..2e003b7 100644
 --- a/src/CrimsonEfk.cpp
 +++ b/src/CrimsonEfk.cpp
 @@ -758,7 +758,7 @@ public:
@@ -121,7 +123,15 @@ index cb0e4c3..093219e 100644
          ID3D11RenderTargetView* pRTV = nullptr;
          ID3D11DepthStencilView* pDSV = nullptr;
          pDSV = render->renderTargets[g_rt_index].depthStencilView;
-@@ -1091,7 +1091,7 @@ public:
+@@ -997,6 +997,7 @@ public:
+         g_frame_counter_current += 1;
+     }
+ 
++    void NextView() { g_frame_counter_last = g_frame_counter_current - 1; } // dmc3coop: split screen draws them once per view
+     void EffekRenderOnPresent(ID3D11DeviceContext* pContext) {
+         (void)pContext;
+     }
+@@ -1091,7 +1092,7 @@ public:
  #if 0
          static constexpr ptrdiff_t RENDER_OFFSET = 0x425B0;
          s_renderProcHook = std::make_unique<Utility::Detour_t>(
@@ -130,6 +140,20 @@ index cb0e4c3..093219e 100644
              sub_14032D8C0, NULL,
              "srender_draw_stuff_maybe");
          bool res = s_renderProcHook->Toggle();
+diff --git a/src/CrimsonEfk.hpp b/src/CrimsonEfk.hpp
+index 8c10b04..1f1d034 100644
+--- a/src/CrimsonEfk.hpp
++++ b/src/CrimsonEfk.hpp
+@@ -38,7 +38,8 @@ namespace CrimsonEfk {
+ 	void CaptureDepthStencilForPresent(ID3D11DeviceContext* pContext);
+ 
+ 	void EffekRender(ID3D11DeviceContext* pContext, float deltaTime = 1.0f / 60.0f);
+-  void EffekRenderOnPresent(ID3D11DeviceContext* pContext);
++  void NextView(); // dmc3coop
++    void EffekRenderOnPresent(ID3D11DeviceContext* pContext);
+ 	void EffekIncFrames();
+ }
+ 
 diff --git a/src/CrimsonEnemyAITarget.cpp b/src/CrimsonEnemyAITarget.cpp
 index e6d1dd4..159f021 100644
 --- a/src/CrimsonEnemyAITarget.cpp
@@ -152,18 +176,19 @@ index e6d1dd4..159f021 100644
  		}
  
 diff --git a/src/CrimsonGUI.cpp b/src/CrimsonGUI.cpp
-index e89d54d..27c0cf0 100644
+index e89d54d..ef1e5ee 100644
 --- a/src/CrimsonGUI.cpp
 +++ b/src/CrimsonGUI.cpp
-@@ -85,6 +85,7 @@
+@@ -85,6 +85,8 @@
  #include "CrimsonHUD.hpp"
  #include "CrimsonFX.hpp"
  #include "CrimsonReversedCalls.hpp"
-+#include "Coop.hpp" // dmc3coop
++#include "Coop.hpp"
++#include "Split.hpp" // dmc3coop
  
  #define SDL_FUNCTION_DECLRATION(X) decltype(X)* fn_##X
  #define LOAD_SDL_FUNCTION(X) fn_##X = GetSDLFunction<decltype(X)*>(#X)
-@@ -2394,8 +2395,8 @@ void WeaponWheelsMultiplayerController(IDXGISwapChain* pSwapChain) {
+@@ -2394,8 +2396,8 @@ void WeaponWheelsMultiplayerController(IDXGISwapChain* pSwapChain) {
  		const float baseY = g_renderSize.y * 0.8462f; // Bottom of the screen
  
  
@@ -174,7 +199,7 @@ index e89d54d..27c0cf0 100644
  
  		std::string meleeWheelName = "MeleeWheel " + std::to_string(playerIndex + 1);
  		std::string rangedWheelName = "RangedWheel " + std::to_string(playerIndex + 1);
-@@ -4071,7 +4072,8 @@ void RenderMissionResultGameModeStats() {
+@@ -4071,7 +4073,8 @@ void RenderMissionResultGameModeStats() {
  			ImGui::PushFont(g_ImGuiFont_Messenger[25.0f]);
  			ImGui::Text("Multiplayer");
  
@@ -184,7 +209,7 @@ index e89d54d..27c0cf0 100644
  				!activeCrimsonGameplay.Cheats.General.customDamage) {
  				ImGui::SameLine();
  				ImGui::Text(" (Dmg Scaling %.1f)", activeCrimsonGameplay.Cheats.Damage.enemyReceivedDmgMult);
-@@ -4608,9 +4610,9 @@ void RenderMultiplayerBar(
+@@ -4608,9 +4611,9 @@ void RenderMultiplayerBar(
  	
  
  	ImVec2 pos = ImVec2(
@@ -196,7 +221,7 @@ index e89d54d..27c0cf0 100644
  	);
  
  	ImGui::SetNextWindowPos(pos);
-@@ -4668,6 +4670,7 @@ void RenderMultiplayerBar(
+@@ -4668,6 +4671,7 @@ void RenderMultiplayerBar(
  		ImGui::PopFont();
  
  		ImGui::PushStyleColor(ImGuiCol_Text, ImVec4(0, 0, 0, alpha));
@@ -204,7 +229,7 @@ index e89d54d..27c0cf0 100644
  		ImGui::PushStyleColor(ImGuiCol_PlotHistogram, *reinterpret_cast<ImVec4*>(&hitColor));
  		ImGui::ProgressBar(hitPoints, ImVec2(200 * scaleFactorY, 10 * scaleFactorY), "");
  		ImGui::PopStyleColor(2);
-@@ -14221,8 +14224,9 @@ void Main(IDXGISwapChain* pSwapChain) {
+@@ -14221,8 +14225,9 @@ void Main(IDXGISwapChain* pSwapChain) {
  
  		versionCheckerThread = std::thread{
  			[&] {
@@ -216,7 +241,7 @@ index e89d54d..27c0cf0 100644
  			}
  		};
      }
-@@ -16656,7 +16660,7 @@ void ExperimentalInputUpdate() {
+@@ -16656,7 +16661,7 @@ void ExperimentalInputUpdate() {
  	}
  	if (hasEnteredMainScene) {
  		for (uint8 playerIndex = 0; playerIndex < 4; playerIndex++) {
@@ -225,14 +250,31 @@ index e89d54d..27c0cf0 100644
  		}
  	}
  }
-@@ -16715,6 +16719,7 @@ void GUI_Render(IDXGISwapChain* pSwapChain) {
+@@ -16714,13 +16719,15 @@ void GUI_Render(IDXGISwapChain* pSwapChain) {
+     // TIMERS
      CrimsonTimers::CallAllTimers();
  
-     MultiplayerBars(pSwapChain);
 +    Coop::Draw(); // dmc3coop
++	CrimsonHUD::RedOrbCounterWindow();
++	if (!Split::Active()) { // dmc3coop: in split screen every view has its own small display instead
+     MultiplayerBars(pSwapChain);
  	DummyWeaponWheelController(pSwapChain);
  	WeaponWheels1PController(pSwapChain);
  	WeaponWheelsMultiplayerController(pSwapChain);
+ 	WorldSpaceWeaponWheels1PController(pSwapChain);
+ 	WorldSpaceWeaponWheelsController(pSwapChain);
+-	CrimsonHUD::RedOrbCounterWindow();
+ 	CrimsonBetterArkham2::BlackoutArkham2OriginalScene();
+ 	CrimsonHUD::CheatsHUDIndicatorWindow();
+ 	CrimsonHUD::CheatHotkeysPopUpWindow();
+@@ -16736,6 +16743,7 @@ void GUI_Render(IDXGISwapChain* pSwapChain) {
+ 	CrimsonHUD::StyleEXPDisplayWindow();
+ 	CrimsonHUD::RoyalGaugeDispWindow();
+ 	CrimsonHUD::MirageGaugeMainPlayer();
++	} // dmc3coop
+ 
+ 	UI::g_UIContext.SelectedGameMode = (UI::UIContext::GameModes)activeCrimsonGameplay.GameMode.preset;
+ 	RenderMissionResultGameModeStats();
 diff --git a/src/CrimsonGameModes.cpp b/src/CrimsonGameModes.cpp
 index 4c9da52..3694269 100644
 --- a/src/CrimsonGameModes.cpp
@@ -311,3 +353,23 @@ index 4e95e47..d6ca915 100644
  }
  
  static DWORD __fastcall Hooked_dmc3_XInputWrapper(DWORD dwUserIndex, XINPUT_STATE* pState) {
+diff --git a/src/Global/HooksBase.hpp b/src/Global/HooksBase.hpp
+index 5efe598..a5fc045 100644
+--- a/src/Global/HooksBase.hpp
++++ b/src/Global/HooksBase.hpp
+@@ -1,5 +1,6 @@
+ #pragma once
+ 
++#include "../Split.hpp" // dmc3coop
+ #include "../Core/Core.hpp"
+ #define DIRECTINPUT_VERSION 0x0800
+ #include <dinput.h>
+@@ -264,7 +265,7 @@ template <new_size_t api> HRESULT Present(IDXGISwapChain* pSwapChain, UINT SyncI
+     CrimsonSDL::InitSDL();
+     GUI_Render(pSwapChain);
+ 
+-    DrawStyleSwitchFxTexture();
++    if (!Split::Active()) DrawStyleSwitchFxTexture(); // dmc3coop: drawn at a spot of the shared camera
+ 
+     ImGui::Render();
+ 

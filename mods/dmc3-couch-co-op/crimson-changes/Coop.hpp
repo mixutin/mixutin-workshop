@@ -14,6 +14,10 @@ uint8 Costume(uint8 player, uint8 fallback);                  // costume slot th
 byte8* SkinFile(uint8 player, uint32 index);                  // part of a community skin, 0 = use the game's own
 bool IsDown(uint8 player);
 bool Enabled();
+bool Playing();                                               // in a fight or walking around, not in a scene or menu
+struct Body { float x, y, z, yaw, tx, ty, tz; bool lock; };
+bool Where(int player, Body& b);                              // where a player stands, which way they face and what they are locked on to
+int Who(byte8* actor);                                        // which player this is, -1 = none
 float EnemyHealth();                                          // how many times normal health, for the results screen
 float BossHealth();
 }

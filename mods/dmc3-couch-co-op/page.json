@@ -1,12 +1,20 @@
 {
   "manual": true,
   "headline": "What's different",
-  "intro": "Devil May Cry 3 is a one-player game. This mod puts two to four of you in the normal missions together, on one screen, built on the DMC3 Crimson mod.",
+  "intro": "Devil May Cry 3 is a one-player game. This mod puts two to four of you in the normal missions together, on a shared camera or split screen, built on the DMC3 Crimson mod.",
   "source": "https://github.com/mixutin/mixutin-workshop/tree/main/mods/dmc3-couch-co-op",
   "shots": [
     {
       "src": "/shots/dmc3-cerberus.webp",
       "alt": "Two players fighting Cerberus, each with a name and health bar over their head."
+    },
+    {
+      "src": "/shots/dmc3-split-two.webp",
+      "alt": "Split screen with two players fighting Cerberus, each half following its own player."
+    },
+    {
+      "src": "/shots/dmc3-split-four.webp",
+      "alt": "Split screen with four players fighting Cerberus, one quarter of the screen each."
     },
     {
       "src": "/shots/dmc3-four.webp",
@@ -23,8 +31,8 @@
   ],
   "features": [
     {
-      "title": "One shared camera",
-      "text": "It moves back as you spread out. Anyone off screen for a few seconds is brought back to the group."
+      "title": "Shared camera or split screen",
+      "text": "Switch between them while you play. In split screen everyone turns their own camera. The shared one moves back as you spread out. Anyone off screen for a few seconds is brought back to the group."
     },
     {
       "title": "Pick your look",
@@ -51,10 +59,11 @@
     "The Workshop app can't install this one yet. You copy the files yourself.",
     "Needs the 2018 version of the game, which you download through your own Steam account (about 13 GB), and files from DMC3 Crimson's own download. The readme has the steps.",
     "Devil May Cry 3 only, not 1 or 2.",
-    "Tested with simulated controllers so far, and with five of the bosses. If something acts up with yours, please open an issue on GitHub.",
+    "Tested with simulated controllers so far, and with six of the bosses. If something acts up with yours, please open an issue on GitHub.",
     "Community looks haven't been tested yet, only the game's own outfits and one file loaded from the skins folder.",
     "Crimson, which this is built on, asks its own website for updates and its list of supporters when the game starts.",
+    "Split screen turns itself off in cutscenes, menus, mission 18 and the credits. It shows a simpler display than the game's own.",
     "A fallen player stands still with a ring over them instead of lying down."
   ],
-  "notes": "First version. Two to four players, a shared camera, names and bars, reviving, a look picker, and enemy and boss health that grows with the group. Built on DMC3 Crimson V0.5a by Berthrage and the C-Team."
+  "notes": "New: split screen for two to four players. Player 1 turns it on or off in the BACK menu, or you can set it in the settings. The shared camera is still the default."
 }
