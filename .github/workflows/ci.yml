@@ -29,8 +29,8 @@ jobs:
           npx wrangler d1 migrations apply DB --local
           node ../tools/publish.mjs lsw-4-players --local
           node ../tools/publish.mjs dmc-baby-mode --local
-          # Crimson.dll is built from Crimson's own source, not here. A stand-in is enough to test the page.
-          echo stand-in > ../mods/dmc3-couch-co-op/build/Crimson.dll
+          # Crimson.dll is built from Crimson's own source, not here. A stand-in of a believable size is enough to test the page.
+          node -e "const b = Buffer.alloc(2e6); b.write('MZ'); b.writeUInt32LE(128, 60); b.write('PE', 128); b.write('dmc3coop', 512); require('fs').writeFileSync('../mods/dmc3-couch-co-op/build/Crimson.dll', b)"
           node ../tools/publish.mjs dmc3-couch-co-op --local
           node ../tools/publish.mjs barotrauma-easy --local
           node ../tools/mirror.mjs --local

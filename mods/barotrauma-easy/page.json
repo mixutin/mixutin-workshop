@@ -31,11 +31,11 @@
   ],
   "limits": [
     "After installing, turn it on in the game under Mods.",
-    "The app lets you choose from three strengths. App 1.0 and copying by hand give you the normal one.",
+    "The app lets you choose from three strengths. If you copy it by hand, the zip's files folder is the normal one and the other two are in variants.",
     "Made for game version 1.15.41.0. A big game update may need a new version of the mod.",
     "Starting supplies only change in new campaigns.",
     "Oxygen tanks last as long as before.",
     "Tested in short single-player and server rounds, not yet in a long campaign."
   ],
-  "notes": "Choose how much easier it gets: a little, clearly or very. Needs app 1.1.0."
+  "notes": "Choose how much easier it gets: a little, clearly or very. Choosing in the app needs version 1.1.0. App 1.0 installs the normal one."
 }
