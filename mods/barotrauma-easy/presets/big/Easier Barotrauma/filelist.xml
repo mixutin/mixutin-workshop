@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Easier Barotrauma 1.0.0 by Mixutin, strength: big. Made by build.py for game 1.15.41.0. -->
-<contentpackage name="Easier Barotrauma" modversion="1.0.0" corepackage="false" gameversion="1.15.41.0">
+<!-- Easier Barotrauma 1.1.0 by Mixutin, strength: big. Made by build.py for game 1.15.41.0. -->
+<contentpackage name="Easier Barotrauma" modversion="1.1.0" corepackage="false" gameversion="1.15.41.0">
   <Afflictions file="%ModDir%/crew.xml" />
   <Item file="%ModDir%/loot.xml" />
   <RandomEvents file="%ModDir%/events.xml" />

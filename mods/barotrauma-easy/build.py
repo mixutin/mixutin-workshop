@@ -13,7 +13,7 @@ from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 NAME = "Easier Barotrauma"
-VERSION = "1.0.0"
+VERSION = json.loads((HERE / "mod.json").read_text("utf-8"))["version"]
 P = "mixutineasy_"          # prefix on everything we add, so nothing collides
 
 # Containers that get bonus loot. Normal outposts are left out on purpose:

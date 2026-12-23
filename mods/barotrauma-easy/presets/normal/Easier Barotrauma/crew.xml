@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Easier Barotrauma 1.0.0 by Mixutin, strength: normal. Made by build.py for game 1.15.41.0. Easy to edit by hand: 0.5 means +50 percent. -->
+<!-- Easier Barotrauma 1.1.0 by Mixutin, strength: normal. Made by build.py for game 1.15.41.0. Easy to edit by hand: 0.5 means +50 percent. -->
 <Afflictions>
   <Affliction identifier="mixutineasy_crew" name="Easier Barotrauma" description="More health, faster healing, longer breath and better prices." type="mixutineasy" isbuff="true" limbspecific="false" maxstrength="100" resetbetweenrounds="true" hideiconafterdelay="true" showbarinhealthmenu="false" healableinmedicalclinic="false" treatmentthreshold="1000" affectmachines="false">
     <Effect minstrength="0" maxstrength="100" strengthchange="0">

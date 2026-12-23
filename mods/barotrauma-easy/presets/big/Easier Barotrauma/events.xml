@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Easier Barotrauma 1.0.0 by Mixutin, strength: big. Made by build.py for game 1.15.41.0. -->
+<!-- Easier Barotrauma 1.1.0 by Mixutin, strength: big. Made by build.py for game 1.15.41.0. -->
 <Randomevents>
   <EventPrefabs>
     <ScriptedEvent identifier="mixutineasy_crewevent" commonness="100" triggereventcooldown="false">
