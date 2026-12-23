@@ -16,7 +16,7 @@ using Microsoft.Win32;
 
 namespace MixutinWorkshop {
   public partial class Ui {
-    CopyLook copy; string copyOf = ""; bool looking, stepsOpen; Action<CopyLook> copyMoved; DispatcherTimer watch, padWatch; int at; string cantOpen = "";
+    CopyLook copy; string copyOf = "", copyWant; bool looking, stepsOpen; Action<CopyLook> copyMoved; DispatcherTimer watch, padWatch; int at; string cantOpen = "";
     static bool Guided(Manifest x) { return x.game.copy != null || x.pack != null; }
     static bool HasSetup(Manifest x) { return x.controllers || x.variants != null || x.settings != null && x.settings.groups.Any(g => g.setup); }
     /// <summary>True when a mod can't simply be installed or switched on, so its page shows the steps.</summary>
@@ -39,7 +39,7 @@ namespace MixutinWorkshop {
     ProgressBar Meter(double v, string name) { var b = new ProgressBar { Height = 6, Maximum = 1, Value = v, BorderThickness = new Thickness(0), Foreground = (Brush)Res("Fire"), Background = (Brush)Res("Line"), Margin = new Thickness(0, 14, 0, 0) }; AutomationProperties.SetName(b, name); return b; }
 
     void Steps(ModEntry e, Manifest x) {
-      int n = 0; bool ready = true; stepsOpen = true; if (e != null) x = e.manifest; string id = x.id; if (copyOf != id) { copyOf = id; copy = null; cantOpen = ""; }
+      int n = 0; bool ready = true; stepsOpen = true; if (e != null) x = e.manifest; string id = x.id; string want = x.game.copy == null ? null : x.game.copy.manifest; if (copyOf != id || copyWant != want) { copyOf = id; copyWant = want; copy = null; cantOpen = ""; }
       body.Children.Add(Text("Get it ready", "H2", new Thickness(0, 8, 0, 4))); body.Children.Add(Text("The app remembers where you are, so you can close it and come back. The first steps can be done in any order.", "Note", new Thickness(0, 0, 0, 14)));
       if (x.game.copy != null) { bool ok = copy != null && copy.at == CopyAt.Ready && m.GameDir(x.game) != null; ready &= ok; CopyStep(++n, x, ok); }
       if (x.pack != null) { bool ok = m.HasPack(x.pack); ready &= ok; PackStep(++n, x, ok); }
@@ -71,6 +71,7 @@ namespace MixutinWorkshop {
     /// <summary>Follows the download on the disk while its step is on screen.</summary>
     async void Watch(Manifest x) {
       if (looking) return; looking = true; CopyLook now = null; try { now = await Task.Run(() => m.LookForCopy(x)); } catch (Exception e) when (e is IOException || e is UnauthorizedAccessException || e is InvalidOperationException || e is Problem) { } finally { looking = false; }
+      if ((copyOf != x.id || copyWant != x.game.copy.manifest) && view == "mod" && mod == copyOf && stepsOpen) { var other = All().FirstOrDefault(k => k.id == copyOf); if (other != null) { if (Entry(copyOf) != null) other = Entry(copyOf).manifest; if (other.game.copy != null && other.game.copy.manifest == copyWant) Watch(other); } return; }
       if (copyOf != x.id || view != "mod" || mod != x.id || !stepsOpen) return; var was = copy; if (now != null) copy = now; if (now != null && (was == null || was.at != now.at || was.say != now.say || was.dir != now.dir)) { if (!busy) Quiet(); } else if (now != null && copyMoved != null) copyMoved(now);
       if (copy != null && copy.at == CopyAt.Ready) return; if (watch == null) { watch = new DispatcherTimer { Interval = TimeSpan.FromSeconds(2) }; watch.Tick += (s, e) => { watch.Stop(); var y = All().FirstOrDefault(k => k.id == copyOf); if (view == "mod" && mod == copyOf && y != null && stepsOpen) Watch(Entry(y.id) != null ? Entry(y.id).manifest : y); }; } watch.Stop(); watch.Start();
     }

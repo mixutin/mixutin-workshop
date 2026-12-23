@@ -99,7 +99,7 @@ namespace MixutinWorkshop {
     CopyLook LookAt(Manifest m, string dir) {
       var g = m.game; var c = g.copy; var r = new CopyLook { dir = dir }; int n = 0; DateTime newest = DateTime.MinValue; bool steams = Steam.CopyFolders(g).Any(x => SameDir(x, dir)); var said = steams ? SteamLog.Last(c.depot) : null;
       try {
-        foreach (var f in Disk.Files(dir)) { if (f.Key.EndsWith(".mixtmp") || m.files.Any(x => Rules.Same(x.path, f.Key)) || m.pack != null && m.pack.take.Any(p => Rules.Match(p, f.Key)) || (m.made ?? new List<string>()).Concat(m.leftovers ?? new List<string>()).Any(p => Rules.Match(p, f.Key))) continue; n++; r.have += f.Value.Length; if (f.Value.LastWriteTimeUtc > newest) newest = f.Value.LastWriteTimeUtc; }
+        foreach (var f in Disk.Files(dir)) { if (f.Key.EndsWith(".mixtmp") || f.Key.EndsWith(".mixold") || m.files.Any(x => Rules.Same(x.path, f.Key)) || m.pack != null && m.pack.take.Any(p => Rules.Match(p, f.Key)) || (m.made ?? new List<string>()).Concat(m.leftovers ?? new List<string>()).Any(p => Rules.Match(p, f.Key))) continue; n++; r.have += f.Value.Length; if (f.Value.LastWriteTimeUtc > newest) newest = f.Value.LastWriteTimeUtc; }
         bool all = n >= c.files && r.have >= c.size, still = DateTime.UtcNow - newest > Quiet;
         if (said != null && said.started) { r.at = CopyAt.Loading; r.say = DateTime.UtcNow - newest > TimeSpan.FromMinutes(3) && DateTime.Now - said.when > TimeSpan.FromMinutes(3) ? "Nothing new has come in for a few minutes. If Steam was closed, do this step again. Steam then carries on or starts over." : ""; return r; }
         if (said != null && said.complete && said.manifest != c.manifest) { r.at = CopyAt.Wrong; r.say = "Steam downloaded another version into this folder. Do this step again, with the command below."; return r; }
@@ -116,7 +116,11 @@ namespace MixutinWorkshop {
     void MustBeCopy(Manifest m, string dir, IEnumerable<string> paths) {
       if (IsNormal(m.game, dir)) throw new Problem("That's your normal game, and " + m.name + " never changes it. It needs the older copy.");
       var x = LookAt(m, dir); if (x.at != CopyAt.Ready) throw new Problem(x.at == CopyAt.Loading ? "The older copy of the game isn't finished yet. Wait for Steam, then try again." : x.say);
-      foreach (string d in paths.SelectMany(p => Parents(p)).Distinct(StringComparer.OrdinalIgnoreCase)) { var i = new DirectoryInfo(Path.Combine(dir, d.Replace('/', '\\'))); if (i.Exists && (i.Attributes & FileAttributes.ReparsePoint) != 0) throw new Problem("The folder " + d + " in the older copy leads somewhere else, so nothing was changed. Use a copy with real folders."); }
+      NoLinks(dir, paths);
+    }
+    /// <summary>A folder in the older copy may lead to the normal game, for example to save space. Nothing is changed through one.</summary>
+    static void NoLinks(string dir, IEnumerable<string> paths) {
+      foreach (string d in paths.SelectMany(p => Parents(p)).Distinct(StringComparer.OrdinalIgnoreCase)) { var i = new DirectoryInfo(Path.Combine(dir, d.Replace('/', '\\'))); if (i.Exists && (i.Attributes & FileAttributes.ReparsePoint) != 0) throw new Problem("The folder " + d + " in the older copy leads somewhere else, so nothing was changed. Put a real folder there, or delete the older copy, and try again."); }
     }
     static IEnumerable<string> Parents(string path) { for (int i = path.LastIndexOf('/'); i > 0; i = path.LastIndexOf('/', i - 1)) yield return path.Substring(0, i); }
 
@@ -174,20 +178,23 @@ namespace MixutinWorkshop {
     }
     string Stage(Pack p) { string d = PackDir(p) + ".new"; Wipe(d); Directory.CreateDirectory(d); return d; }
     void Unpack(Pack p, string file) {
-      Disk.Room(Data, p.room); string to = Stage(p), list = PackDir(p) + ".txt";
+      Disk.Room(Data, p.room); string to = Stage(p), list = PackDir(p) + ".txt", packs = Path.GetDirectoryName(to), link = PackDir(p) + ".arc", name = file;
       try {
-        string said; if (!File.Exists(Tar) || Tool("-tf \"" + file + "\"", out said) != 0) throw new CantOpen(p.File());
+        // tar can't read letters outside Windows' own code page, so our folder is where it runs, and everything in there has a plain name.
+        if (file.StartsWith(packs + "\\", StringComparison.OrdinalIgnoreCase)) name = file.Substring(packs.Length + 1); else if (file.Any(c => c > 126)) { File.Delete(link); if (!CreateHardLinkW(link, file, IntPtr.Zero)) { Disk.Room(Data, p.room + p.size); File.Copy(file, link); } name = Path.GetFileName(link); }
+        string said; if (!File.Exists(Tar) || Tool("-tf \"" + name + "\"", packs, out said) != 0) throw new CantOpen(p.File());
         // Only names the mod asks for, and only plain ones. Everything else in the archive stays in it.
         var want = said.Split('\n').Select(l => l.TrimEnd('\r')).Where(l => l != "" && !l.EndsWith("/") && p.take.Any(t => Rules.Match(t, l.Replace('\\', '/')))).ToList();
         if (want.Any(l => !Rules.SafePath(l) || l.StartsWith("-")) || want.Distinct(StringComparer.OrdinalIgnoreCase).Count() != want.Count) throw new Problem(p.File() + " has a file with a name that isn't allowed, so nothing was taken from it.");
         want = want.Where(l => !want.Any(o => o.StartsWith(l + "/", StringComparison.OrdinalIgnoreCase))).ToList(); // some archives list folders like files
-        File.WriteAllText(list, string.Join("\n", want) + "\n", new UTF8Encoding(false)); if (Tool("-xf \"" + file + "\" -C \"" + to + "\" -T \"" + list + "\"", out said) != 0) throw new CantOpen(p.File());
+        File.WriteAllText(list, string.Join("\n", want) + "\n", new UTF8Encoding(false)); if (Tool("-xf \"" + name + "\" -C \"" + Path.GetFileName(to) + "\" -T \"" + Path.GetFileName(list) + "\"", packs, out said) != 0) throw new CantOpen(p.File());
         Keep(p, to, "What came out of " + p.File() + " isn't what this mod was made for, so it was thrown away. Try again.");
-      } finally { Wipe(to); try { File.Delete(list); } catch (IOException) { } catch (UnauthorizedAccessException) { } }
+      } finally { Wipe(to); try { File.Delete(list); File.Delete(link); } catch (IOException) { } catch (UnauthorizedAccessException) { } }
     }
     /// <summary>Runs Windows' tar.exe, the only other program the app uses for this.</summary>
-    static int Tool(string arguments, out string said) {
-      using (var t = Process.Start(new ProcessStartInfo(Tar, arguments) { UseShellExecute = false, CreateNoWindow = true, RedirectStandardOutput = true, RedirectStandardError = true, WorkingDirectory = Environment.SystemDirectory })) {
+    [DllImport("kernel32.dll", CharSet = CharSet.Unicode)] static extern bool CreateHardLinkW(string link, string file, IntPtr none);
+    static int Tool(string arguments, string where, out string said) {
+      using (var t = Process.Start(new ProcessStartInfo(Tar, arguments) { UseShellExecute = false, CreateNoWindow = true, RedirectStandardOutput = true, RedirectStandardError = true, WorkingDirectory = where })) {
         var err = t.StandardError.ReadToEndAsync(); var all = t.StandardOutput.ReadToEndAsync(); if (!t.WaitForExit(600000)) { try { t.Kill(); } catch (InvalidOperationException) { } throw new Problem("Unpacking took too long, so it was stopped. Try again."); }
         t.WaitForExit(); said = all.Result; var _ = err.Result; return t.ExitCode;
       }
