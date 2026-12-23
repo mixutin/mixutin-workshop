@@ -10,6 +10,17 @@ This covers 0x11a.org, the Mixutin Workshop app, Pulsar, my game mods and the Ho
 
 The AI news is made from public news feeds. Nothing about visitors goes to the AI.
 
+## The forum
+
+You can post without an account. When you do, I store what you wrote, the name you chose, the topic and the time. All of that is public, and search engines can copy it, so leave out anything private.
+
+- **Spam protection.** Your IP address is turned into a code that shows which posts came from the same connection on the same day. I use it for daily limits and to take down spam. The address itself isn't saved. The code is erased within about a day after that day ends, together with the random value it was made from. Cloudflare also counts posts per address for a minute.
+- **Reports.** If you report a post, I store your reason with the same kind of code. The reason is deleted after about 30 days, or when I've dealt with a post that was hidden.
+- **Deleting a post.** After posting you see a private link once, and opening it lets you delete the post at any time. The text and name are erased right away. If you lost the link, contact me.
+- **Posts I take down** disappear from the site right away and are deleted for good after about 30 days. If the post started a topic, the replies go with it. Posts hidden by reports are kept, out of sight, until I decide. Other posts stay until you or I delete them.
+
+Backups of the database disappear within 30 days.
+
 ## The app and the mods
 
 The app contacts 0x11a.org, to get the list of mods, pictures and downloads. It sends its version number with that. The site sees which mod or picture the app asks for, but I don't record who asked. The app doesn't send your name, your files or a list of your games. My mods don't send anything anywhere.
@@ -55,7 +66,7 @@ Cloudflare hosts all of this and stores the data for me. Discord gets what the b
 
 ## Your rights
 
-Depending on where you live, you can ask what I have about you, get a copy, have it corrected or deleted, or object to how I use it. In the EU, my legal ground is legitimate interest: running the site safely, and posting the news a server asked for. You can also complain to your data protection authority.
+Depending on where you live, you can ask what I have about you, get a copy, have it corrected or deleted, or object to how I use it. In the EU, my legal ground is legitimate interest: running the site and the forum safely, showing the posts people send, and posting the news a server asked for. You can also complain to your data protection authority.
 
 ## Contact
 

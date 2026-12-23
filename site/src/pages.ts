@@ -15,8 +15,8 @@ const size = (n: number) => (n < 1e6 ? `${Math.max(1, Math.round(n / 1e3))} KB` 
 const date = (iso: string) => new Date(iso).toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" });
 const times = (n: number) => (n === 1 ? "1 download" : `${n.toLocaleString("en-US")} downloads`);
 
-const NAV = ["Mods", "Projects", "Skills", "Blog", "News", "App"];
-function layout(title: string, description: string, body: Html, image = "/shots/hole.webp", name = ""): Html {
+const NAV = ["Mods", "Projects", "Skills", "Blog", "News", "Forum", "App"];
+export function layout(title: string, description: string, body: Html, image = "/shots/hole.webp", name = ""): Html {
   return html`<!doctype html>
 <html lang="en">
 <head>
@@ -46,6 +46,7 @@ function layout(title: string, description: string, body: Html, image = "/shots/
 <main id="main">${body}</main>
 <footer class="foot"><p>Made by <a href="https://github.com/mixutin">Mixutin</a>. The code of this site, the app and my mods is <a href="${REPO}">on GitHub</a>.</p>
 <p>These are unofficial fan projects. They aren't made or endorsed by the games' owners, and you need your own copy of each game.</p>
+<p>Something broken or unclear? <a href="/forum/new?kind=bug">Report a bug</a> or <a href="/forum/new?kind=help">ask for help</a>. No login needed.</p>
 <p><a href="/privacy">Privacy policy</a> and <a href="/terms">terms of service</a></p>
 <button id="motion" type="button" hidden>Pause motion</button></footer>
 </body>
@@ -105,7 +106,8 @@ ${p.shots[0] ? html`<img src="${p.shots[0].src}" alt="${p.shots[0].alt}" width="
 </section>
 <section class="wrap"><h2>${p.headline}</h2><dl class="features">${p.features.map((f) => html`<div><dt>${f.title}</dt><dd>${f.text}</dd></div>`)}</dl></section>
 ${p.shots.length > 1 && html`<section class="wrap shots">${p.shots.slice(1).map((s) => html`<figure><img src="${s.src}" alt="${s.alt}" width="1024" height="768" loading="lazy"><figcaption>${s.alt}</figcaption></figure>`)}</section>`}
-<section class="wrap split"><div><h2>Good to know</h2><ul>${p.limits.map((l) => html`<li>${l}</li>`)}</ul></div>
+<section class="wrap split"><div><h2>Good to know</h2><ul>${p.limits.map((l) => html`<li>${l}</li>`)}</ul>
+<h3>Something not working?</h3><p><a href="/forum/new?kind=bug&amp;about=${a.id}">Report a bug</a>, <a href="/forum/new?kind=help&amp;about=${a.id}">ask for help</a>, or see <a href="/forum?about=${a.id}">what others have posted</a>.</p></div>
 <div><h2>Versions</h2>${versions.map((v) => html`<h3>${v.version}</h3><p class="facts">${date(v.released)}</p><p>${v.notes}</p>`)}
 <p><a href="${p.source}">Read the source code</a></p></div></section>`, p.shots[0]?.src ?? cover(m), "mods");
 }

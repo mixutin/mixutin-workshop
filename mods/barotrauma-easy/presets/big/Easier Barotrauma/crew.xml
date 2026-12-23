@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Easier Barotrauma 1.0.0 by Mixutin, strength: big. Made by build.py for game 1.15.41.0. Easy to edit by hand: 0.5 means +50 percent. -->
+<Afflictions>
+  <Affliction identifier="mixutineasy_crew" name="Easier Barotrauma" description="More health, faster healing, longer breath and better prices." type="mixutineasy" isbuff="true" limbspecific="false" maxstrength="100" resetbetweenrounds="true" hideiconafterdelay="true" showbarinhealthmenu="false" healableinmedicalclinic="false" treatmentthreshold="1000" affectmachines="false">
+    <Effect minstrength="0" maxstrength="100" strengthchange="0">
+      <StatValue stattype="MaximumHealthMultiplier" value="1" />
+      <StatValue stattype="MedicalItemEffectivenessMultiplier" value="1" />
+      <StatValue stattype="DebuffDurationMultiplier" value="-0.4" />
+      <StatValue stattype="HoldBreathMultiplier" value="2" />
+      <StatValue stattype="StoreSellMultiplier" value="0.35" />
+      <StatValue stattype="StoreBuyMultiplier" value="0.3" />
+      <StatValue stattype="ShipyardBuyMultiplier" value="0.3" />
+      <StatusEffect target="Character">
+        <ReduceAffliction type="damage" amount="0.25" />
+        <ReduceAffliction type="burn" amount="0.25" />
+      </StatusEffect>
+    </Effect>
+    <Icon texture="Content/UI/TalentsIcons2.png" sheetindex="2,6" sheetelementsize="128,128" color="10,193,114,255" origin="0,0" />
+  </Affliction>
+  <Affliction identifier="mixutineasy_pay" name="Bonus pay" description="" type="mixutineasy_pay" isbuff="true" limbspecific="false" maxstrength="100" resetbetweenrounds="true" showiconthreshold="1000" showicontoothersthreshold="1000" showinhealthscannerthreshold="1000" healableinmedicalclinic="false" treatmentthreshold="1000" affectmachines="false">
+    <Effect minstrength="0" maxstrength="100" strengthchange="0">
+      <StatValue stattype="MissionMoneyGainMultiplier" minvalue="0" maxvalue="1" />
+    </Effect>
+  </Affliction>
+  <Affliction identifier="mixutineasy_looted" name="Looted" description="" type="mixutineasy_looted" isbuff="true" limbspecific="false" maxstrength="1" showiconthreshold="1000" showicontoothersthreshold="1000" showinhealthscannerthreshold="1000" healableinmedicalclinic="false" treatmentthreshold="1000">
+    <Effect minstrength="0" maxstrength="1" strengthchange="0" />
+  </Affliction>
+</Afflictions>

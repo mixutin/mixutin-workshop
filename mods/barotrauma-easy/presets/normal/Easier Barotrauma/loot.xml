@@ -1,0 +1,1301 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Easier Barotrauma 1.0.0 by Mixutin, strength: normal. Made by build.py for game 1.15.41.0. -->
+<Items>
+  <Item identifier="mixutineasy_loot_abandonedarmcab" name="Bonus loot" description="" category="Misc" tags="smallitem" hideinmenus="true" scale="0.5" maxstacksize="1">
+    <PreferredContainer secondary="abandonedarmcab" amount="1" spawnprobability="1" />
+    <Sprite texture="Content/Items/InventoryIconAtlas2.png" sourcerect="576,128,64,64" origin="0.5,0.5" />
+    <Body width="30" height="30" density="15" />
+    <Pickable slots="Any">
+      <StatusEffect type="Always" target="This" oneshot="true" disabledeltatime="true">
+        <SpawnItem identifier="bodyarmor" spawnposition="SameInventory" mincount="1" maxcount="1" probability="0.06" />
+        <SpawnItem identifier="ballistichelmet1" spawnposition="SameInventory" mincount="1" maxcount="1" probability="0.06" />
+        <SpawnItem identifier="ballistichelmet2" spawnposition="SameInventory" mincount="1" maxcount="1" probability="0.06" />
+        <SpawnItem identifier="ballistichelmet3" spawnposition="SameInventory" mincount="1" maxcount="1" probability="0.06" />
+        <SpawnItem identifier="handcuffs" spawnposition="SameInventory" mincount="1" maxcount="1" probability="0.06" />
+        <SpawnItem identifier="toyhammer" spawnposition="SameInventory" mincount="1" maxcount="1" probability="0.072" />
+        <SpawnItem identifier="syringegun" spawnposition="SameInventory" mincount="1" maxcount="1" probability="0.06" />
+        <SpawnItem identifier="uex" spawnposition="SameInventory" mincount="1" maxcount="1" probability="0.12" />
+        <SpawnItem identifier="c4block" spawnposition="SameInventory" mincount="1" maxcount="1" probability="0.06" />
+        <SpawnItem identifier="ic4block" spawnposition="SameInventory" mincount="1" maxcount="1" probability="0.024" />
+        <SpawnItem identifier="detonator" spawnposition="SameInventory" mincount="1" maxcount="1" probability="0.06" />
+        <SpawnItem identifier="timeddetonator" spawnposition="SameInventory" mincount="1" maxcount="1" probability="0.012" />
+        <SpawnItem identifier="spear" spawnposition="SameInventory" mincount="1" maxcount="3" probability="0.12" />
+        <SpawnItem identifier="explosivespear" spawnposition="SameInventory" mincount="1" maxcount="6" probability="0.12" />
+        <SpawnItem identifier="harpoongun" spawnposition="SameInventory" mincount="1" maxcount="1" probability="0.12" />
+        <SpawnItem identifier="revolverround" spawnposition="SameInventory" mincount="1" maxcount="3" probability="0.15" />
+        <SpawnItem identifier="stungrenade" spawnposition="SameInventory" mincount="1" maxcount="3" probability="0.12" />
+        <SpawnItem identifier="empgrenade" spawnposition="SameInventory" mincount="1" maxcount="2" probability="0.12" />
+        <SpawnItem identifier="fraggrenade" spawnposition="SameInventory" mincount="1" maxcount="2" probability="0.12" />
+        <SpawnItem identifier="incendiumgrenade" spawnposition="SameInventory" mincount="1" maxcount="2" probability="0.06" />
+        <SpawnItem identifier="stunbaton" spawnposition="SameInventory" mincount="1" maxcount="1" probability="0.12" />
+        <SpawnItem identifier="divingknife" spawnposition="SameInventory" mincount="1" maxcount="1" probability="0.15" />
+        <SpawnItem identifier="40mmgrenade" spawnposition="SameInventory" mincount="1" maxcount="2" probability="0.12" />
+        <SpawnItem identifier="40mmstungrenade" spawnposition="SameInventory" mincount="1" maxcount="3" probability="0.12" />
+        <SpawnItem identifier="shotgunshell" spawnposition="SameInventory" mincount="1" maxcount="3" probability="0.12" />
+        <SpawnItem identifier="shotgunshellblunt" spawnposition="SameInventory" mincount="1" maxcount="3" probability="0.12" />
+        <SpawnItem identifier="stungun" spawnposition="SameInventory" mincount="1" maxcount="1" probability="0.12" />
+        <SpawnItem identifier="stungundart" spawnposition="SameInventory" mincount="1" maxcount="3" probability="0.12" />
+        <SpawnItem identifier="spearunique" spawnposition="SameInventory" mincount="6" maxcount="6" probability="0.06" />
+        <SpawnItem identifier="riflebullet" spawnposition="SameInventory" mincount="1" maxcount="3" probability="0.12" />
+        <SpawnItem identifier="harpooncoilrifle" spawnposition="SameInventory" mincount="1" maxcount="1" probability="0.012" />
+        <SpawnItem identifier="makeshiftarmor" spawnposition="SameInventory" mincount="1" maxcount="1" probability="0.012" />
+        <SpawnItem identifier="ironhelmet" spawnposition="SameInventory" mincount="1" maxcount="1" probability="0.012" />
+        <SpawnItem identifier="chemgrenade" spawnposition="SameInventory" mincount="1" maxcount="2" probability="0.06" />
+        <Remove />
+      </StatusEffect>
+    </Pickable>
+  </Item>
+  <Item identifier="mixutineasy_loot_abandonedcrewcab" name="Bonus loot" description="" category="Misc" tags="smallitem" hideinmenus="true" scale="0.5" maxstacksize="1">
+    <PreferredContainer secondary="abandonedcrewcab" amount="1" spawnprobability="1" />
+    <Sprite texture="Content/Items/InventoryIconAtlas2.png" sourcerect="576,128,64,64" origin="0.5,0.5" />
+    <Body width="30" height="30" density="15" />
+    <Pickable slots="Any">
+      <StatusEffect type="Always" target="This" oneshot="true" disabledeltatime="true">
+        <SpawnItem identifier="banditclothes1" spawnposition="SameInventory" mincount="1" maxcount="1" probability="0.12" />
+        <SpawnItem identifier="banditclothes2" spawnposition="SameInventory" mincount="1" maxcount="1" probability="0.12" />
+        <SpawnItem identifier="cymbals" spawnposition="SameInventory" mincount="1" maxcount="1" probability="0.012" />
+        <SpawnItem identifier="bananapeel" spawnposition="SameInventory" mincount="1" maxcount="1" probability="0.012" />
+        <SpawnItem identifier="bananapeelprojectile" spawnposition="SameInventory" mincount="1" maxcount="1" probability="0.012" />
+        <SpawnItem identifier="bikehorn" spawnposition="SameInventory" mincount="1" maxcount="1" probability="0.06" />
+        <SpawnItem identifier="meth" spawnposition="SameInventory" mincount="1" maxcount="1" probability="0.06" />
+        <SpawnItem identifier="steroids" spawnposition="SameInventory" mincount="1" maxcount="1" probability="0.06" />
+        <SpawnItem identifier="hyperzine" spawnposition="SameInventory" mincount="1" maxcount="1" probability="0.06" />
+        <SpawnItem identifier="ethanol" spawnposition="SameInventory" mincount="1" maxcount="2" probability="0.18" />
+        <SpawnItem identifier="energydrink" spawnposition="SameInventory" mincount="1" maxcount="2" probability="0.09" />
+        <SpawnItem identifier="proteinbar" spawnposition="SameInventory" mincount="1" maxcount="2" probability="0.09" />
+        <SpawnItem identifier="mindsense" spawnposition="SameInventory" mincount="1" maxcount="1" probability="0.06" />
+        <SpawnItem identifier="beerbottle1" spawnposition="SameInventory" mincount="1" maxcount="1" probability="0.12" />
+        <SpawnItem identifier="beerbottle2" spawnposition="SameInventory" mincount="1" maxcount="1" probability="0.12" />
+        <SpawnItem identifier="harmonica" spawnposition="SameInventory" mincount="1" maxcount="1" probability="0.12" />
+        <SpawnItem identifier="accordion" spawnposition="SameInventory" mincount="1" maxcount="1" probability="0.12" />
+        <SpawnItem identifier="captainspipe" spawnposition="SameInventory" mincount="1" maxcount="1" probability="0.12" />
+        <SpawnItem identifier="pipetobacco" spawnposition="SameInventory" mincount="1" maxcount="1" probability="0.12" />
+        <SpawnItem identifier="wateringcan" spawnposition="SameInventory" mincount="1" maxcount="1" probability="0.12" />
+        <SpawnItem identifier="fertilizer" spawnposition="SameInventory" mincount="1" maxcount="1" probability="0.12" />
+        <SpawnItem identifier="seedbag" spawnposition="SameInventory" mincount="1" maxcount="1" probability="0.12" />
+        <SpawnItem identifier="rum" spawnposition="SameInventory" mincount="1" maxcount="1" probability="0.012" />
+        <Remove />
+      </StatusEffect>
+    </Pickable>
+  </Item>
+  <Item identifier="mixutineasy_loot_abandonedengcab" name="Bonus loot" description="" category="Misc" tags="smallitem" hideinmenus="true" scale="0.5" maxstacksize="1">
+    <PreferredContainer secondary="abandonedengcab" amount="1" spawnprobability="1" />
+    <Sprite texture="Content/Items/InventoryIconAtlas2.png" sourcerect="576,128,64,64" origin="0.5,0.5" />
+    <Body width="30" height="30" density="15" />
+    <Pickable slots="Any">
+      <StatusEffect type="Always" target="This" oneshot="true" disabledeltatime="true">
+        <SpawnItem identifier="batterycell" spawnposition="SameInventory" mincount="1" maxcount="2" probability="0.12" />
+        <SpawnItem identifier="fulguriumbatterycell" spawnposition="SameInventory" mincount="1" maxcount="1" probability="0.06" />
+        <SpawnItem identifier="wire" spawnposition="SameInventory" mincount="1" maxcount="1" probability="0.12" />
+        <SpawnItem identifier="redwire" spawnposition="SameInventory" mincount="1" maxcount="1" probability="0.12" />
+        <SpawnItem identifier="bluewire" spawnposition="SameInventory" mincount="1" maxcount="1" probability="0.12" />
+        <SpawnItem identifier="orangewire" spawnposition="SameInventory" mincount="1" maxcount="1" probability="0.12" />
+        <SpawnItem identifier="greenwire" spawnposition="SameInventory" mincount="1" maxcount="1" probability="0.12" />
+        <SpawnItem identifier="blackwire" spawnposition="SameInventory" mincount="1" maxcount="1" probability="0.12" />
+        <SpawnItem identifier="brownwire" spawnposition="SameInventory" mincount="1" maxcount="1" probability="0.12" />
+        <SpawnItem identifier="fpgacircuit" spawnposition="SameInventory" mincount="1" maxcount="1" probability="0.06" />
+        <SpawnItem identifier="andcomponent" spawnposition="SameInventory" mincount="1" maxcount="1" probability="0.06" />
+        <SpawnItem identifier="equalscomponent" spawnposition="SameInventory" mincount="1" maxcount="1" probability="0.06" />
+        <SpawnItem identifier="greatercomponent" spawnposition="SameInventory" mincount="1" maxcount="1" probability="0.06" />
+        <SpawnItem identifier="addercomponent" spawnposition="SameInventory" mincount="1" maxcount="1" probability="0.06" />
+        <SpawnItem identifier="colorcomponent" spawnposition="SameInventory" mincount="1" maxcount="1" probability="0.06" />
+        <SpawnItem identifier="subtractcomponent" spawnposition="SameInventory" mincount="1" maxcount="1" probability="0.06" />
+        <SpawnItem identifier="multiplycomponent" spawnposition="SameInventory" mincount="1" maxcount="1" probability="0.06" />
+        <SpawnItem identifier="dividecomponent" spawnposition="SameInventory" mincount="1" maxcount="1" probability="0.06" />
+        <SpawnItem identifier="powcomponent" spawnposition="SameInventory" mincount="1" maxcount="1" probability="0.06" />
+        <SpawnItem identifier="orcomponent" spawnposition="SameInventory" mincount="1" maxcount="1" probability="0.06" />
+        <SpawnItem identifier="xorcomponent" spawnposition="SameInventory" mincount="1" maxcount="1" probability="0.06" />
+        <SpawnItem identifier="notcomponent" spawnposition="SameInventory" mincount="1" maxcount="1" probability="0.06" />
+        <SpawnItem identifier="concatcomponent" spawnposition="SameInventory" mincount="1" maxcount="1" probability="0.06" />
+        <SpawnItem identifier="sincomponent" spawnposition="SameInventory" mincount="1" maxcount="1" probability="0.06" />
+        <SpawnItem identifier="coscomponent" spawnposition="SameInventory" mincount="1" maxcount="1" probability="0.06" />
+        <SpawnItem identifier="tancomponent" spawnposition="SameInventory" mincount="1" maxcount="1" probability="0.06" />
+        <SpawnItem identifier="asincomponent" spawnposition="SameInventory" mincount="1" maxcount="1" probability="0.06" />
+        <SpawnItem identifier="acoscomponent" spawnposition="SameInventory" mincount="1" maxcount="1" probability="0.06" />
+        <SpawnItem identifier="atancomponent" spawnposition="SameInventory" mincount="1" maxcount="1" probability="0.06" />
+        <SpawnItem identifier="roundcomponent" spawnposition="SameInventory" mincount="1" maxcount="1" probability="0.06" />
+        <SpawnItem identifier="ceilcomponent" spawnposition="SameInventory" mincount="1" maxcount="1" probability="0.06" />
+        <SpawnItem identifier="floorcomponent" spawnposition="SameInventory" mincount="1" maxcount="1" probability="0.06" />
+        <SpawnItem identifier="factorialcomponent" spawnposition="SameInventory" mincount="1" maxcount="1" probability="0.06" />
+        <SpawnItem identifier="abscomponent" spawnposition="SameInventory" mincount="1" maxcount="1" probability="0.06" />
+        <SpawnItem identifier="squarerootcomponent" spawnposition="SameInventory" mincount="1" maxcount="1" probability="0.06" />
+        <SpawnItem identifier="modulocomponent" spawnposition="SameInventory" mincount="1" maxcount="1" probability="0.06" />
+        <SpawnItem identifier="relaycomponent" spawnposition="SameInventory" mincount="1" maxcount="1" probability="0.06" />
+        <SpawnItem identifier="delaycomponent" spawnposition="SameInventory" mincount="1" maxcount="1" probability="0.06" />
+        <SpawnItem identifier="memorycomponent" spawnposition="SameInventory" mincount="1" maxcount="1" probability="0.06" />
+        <SpawnItem identifier="lightcomponent" spawnposition="SameInventory" mincount="1" maxcount="1" probability="0.06" />
+        <SpawnItem identifier="lightcomponent90" spawnposition="SameInventory" mincount="1" maxcount="1" probability="0.06" />
+        <SpawnItem identifier="lightcomponentround" spawnposition="SameInventory" mincount="1" maxcount="1" probability="0.06" />
+        <SpawnItem identifier="oxygendetector" spawnposition="SameInventory" mincount="1" maxcount="1" probability="0.06" />
+        <SpawnItem identifier="waterdetector" spawnposition="SameInventory" mincount="1" maxcount="1" probability="0.06" />
+        <SpawnItem identifier="smokedetector" spawnposition="SameInventory" mincount="1" maxcount="1" probability="0.06" />
+        <SpawnItem identifier="motiondetector" spawnposition="SameInventory" mincount="1" maxcount="1" probability="0.06" />
+        <SpawnItem identifier="signalcheckcomponent" spawnposition="SameInventory" mincount="1" maxcount="1" probability="0.06" />
+        <SpawnItem identifier="regexcomponent" spawnposition="SameInventory" mincount="1" maxcount="1" probability="0.06" />
+        <SpawnItem identifier="oscillator" spawnposition="SameInventory" mincount="1" maxcount="1" probability="0.06" />
+        <SpawnItem identifier="wificomponent" spawnposition="SameInventory" mincount="1" maxcount="1" probability="0.06" />
+        <SpawnItem identifier="multiplexercomponent" spawnposition="SameInventory" mincount="1" maxcount="1" probability="0.06" />
+        <SpawnItem identifier="demultiplexercomponent" spawnposition="SameInventory" mincount="1" maxcount="1" probability="0.06" />
+        <SpawnItem identifier="emergencysiren" spawnposition="SameInventory" mincount="1" maxcount="1" probability="0.06" />
+        <SpawnItem identifier="alarmbuzzer" spawnposition="SameInventory" mincount="1" maxcount="1" probability="0.06" />
+        <SpawnItem identifier="electriciansgoggles" spawnposition="SameInventory" mincount="1" maxcount="1" probability="0.036" />
+        <SpawnItem identifier="machinepistolblueprint" spawnposition="SameInventory" mincount="1" maxcount="1" probability="0.036" />
+        <SpawnItem identifier="rifleblueprint" spawnposition="SameInventory" mincount="1" maxcount="1" probability="0.036" />
+        <SpawnItem identifier="advancedsyringegunblueprint" spawnposition="SameInventory" mincount="1" maxcount="1" probability="0.012" />
+        <SpawnItem identifier="clowncrateblueprint" spawnposition="SameInventory" mincount="1" maxcount="1" probability="0.012" />
+        <SpawnItem identifier="weldingtool" spawnposition="SameInventory" mincount="1" maxcount="1" probability="0.12" />
+        <SpawnItem identifier="weldingfueltank" spawnposition="SameInventory" mincount="1" maxcount="3" probability="0.12" />
+        <SpawnItem identifier="incendiumfueltank" spawnposition="SameInventory" mincount="1" maxcount="1" probability="0.06" />
+        <SpawnItem identifier="sprayer" spawnposition="SameInventory" mincount="1" maxcount="1" probability="0.12" />
+        <SpawnItem identifier="screwdriver" spawnposition="SameInventory" mincount="1" maxcount="1" probability="0.3" />
+        <SpawnItem identifier="wrench" spawnposition="SameInventory" mincount="1" maxcount="1" probability="0.3" />
+        <SpawnItem identifier="crowbar" spawnposition="SameInventory" mincount="1" maxcount="1" probability="0.12" />
+        <SpawnItem identifier="fuelrod" spawnposition="SameInventory" mincount="1" maxcount="1" probability="0.06" />
+        <SpawnItem identifier="fulguriumfuelrod" spawnposition="SameInventory" mincount="1" maxcount="1" probability="0.012" />
+        <SpawnItem identifier="thoriumfuelrod" spawnposition="SameInventory" mincount="1" maxcount="1" probability="0.012" />
+        <Remove />
+      </StatusEffect>
+    </Pickable>
+  </Item>
+  <Item identifier="mixutineasy_loot_abandonedmedcab" name="Bonus loot" description="" category="Misc" tags="smallitem" hideinmenus="true" scale="0.5" maxstacksize="1">
+    <PreferredContainer secondary="abandonedmedcab" amount="1" spawnprobability="1" />
+    <Sprite texture="Content/Items/InventoryIconAtlas2.png" sourcerect="576,128,64,64" origin="0.5,0.5" />
+    <Body width="30" height="30" density="15" />
+    <Pickable slots="Any">
+      <StatusEffect type="Always" target="This" oneshot="true" disabledeltatime="true">
+        <SpawnItem identifier="healthscanner" spawnposition="SameInventory" mincount="1" maxcount="1" probability="0.036" />
+        <SpawnItem identifier="woodenleg" spawnposition="SameInventory" mincount="1" maxcount="1" probability="0.024" />
+        <SpawnItem identifier="hook" spawnposition="SameInventory" mincount="1" maxcount="1" probability="0.024" />
+        <SpawnItem identifier="prostheticbasicleg" spawnposition="SameInventory" mincount="1" maxcount="1" probability="0.024" />
+        <SpawnItem identifier="prostheticbasicarm" spawnposition="SameInventory" mincount="1" maxcount="1" probability="0.024" />
+        <SpawnItem identifier="prostheticbikehornarm" spawnposition="SameInventory" mincount="1" maxcount="1" probability="0.024" />
+        <SpawnItem identifier="bonesaw" spawnposition="SameInventory" mincount="0" maxcount="1" probability="0.12" />
+        <SpawnItem identifier="genesplicer" spawnposition="SameInventory" mincount="1" maxcount="1" probability="0.024" />
+        <SpawnItem identifier="geneticmaterial_unresearched" spawnposition="SameInventory" mincount="1" maxcount="1" probability="0.18" />
+        <SpawnItem identifier="antibleeding1" spawnposition="SameInventory" mincount="1" maxcount="2" probability="0.48" />
+        <SpawnItem identifier="antibleeding2" spawnposition="SameInventory" mincount="1" maxcount="2" probability="0.24" />
+        <SpawnItem identifier="antibleeding3" spawnposition="SameInventory" mincount="1" maxcount="1" probability="0.18" />
+        <SpawnItem identifier="antidama1" spawnposition="SameInventory" mincount="1" maxcount="2" probability="0.48" />
+        <SpawnItem identifier="antidama2" spawnposition="SameInventory" mincount="1" maxcount="2" probability="0.24" />
+        <SpawnItem identifier="pomegrenadeextract" spawnposition="SameInventory" mincount="1" maxcount="2" probability="0.12" />
+        <SpawnItem identifier="antibloodloss1" spawnposition="SameInventory" mincount="1" maxcount="3" probability="0.3" />
+        <SpawnItem identifier="antibloodloss2" spawnposition="SameInventory" mincount="1" maxcount="2" probability="0.12" />
+        <SpawnItem identifier="deusizine" spawnposition="SameInventory" mincount="1" maxcount="2" probability="0.12" />
+        <SpawnItem identifier="liquidoxygenite" spawnposition="SameInventory" mincount="1" maxcount="2" probability="0.12" />
+        <SpawnItem identifier="calyxanide" spawnposition="SameInventory" mincount="1" maxcount="1" probability="0.12" />
+        <SpawnItem identifier="antipsychosis" spawnposition="SameInventory" mincount="1" maxcount="1" probability="0.12" />
+        <SpawnItem identifier="antinarc" spawnposition="SameInventory" mincount="1" maxcount="1" probability="0.12" />
+        <SpawnItem identifier="morbusineantidote" spawnposition="SameInventory" mincount="1" maxcount="1" probability="0.12" />
+        <SpawnItem identifier="cyanideantidote" spawnposition="SameInventory" mincount="1" maxcount="1" probability="0.12" />
+        <SpawnItem identifier="sufforinantidote" spawnposition="SameInventory" mincount="1" maxcount="1" probability="0.12" />
+        <SpawnItem identifier="deliriumineantidote" spawnposition="SameInventory" mincount="1" maxcount="1" probability="0.12" />
+        <SpawnItem identifier="antirad" spawnposition="SameInventory" mincount="1" maxcount="1" probability="0.12" />
+        <SpawnItem identifier="antiparalysis" spawnposition="SameInventory" mincount="1" maxcount="2" probability="0.48" />
+        <SpawnItem identifier="elastin" spawnposition="SameInventory" mincount="1" maxcount="2" probability="0.3" />
+        <SpawnItem identifier="opium" spawnposition="SameInventory" mincount="1" maxcount="2" probability="0.3" />
+        <SpawnItem identifier="antibiotics" spawnposition="SameInventory" mincount="1" maxcount="2" probability="0.3" />
+        <SpawnItem identifier="stabilozine" spawnposition="SameInventory" mincount="1" maxcount="2" probability="0.3" />
+        <SpawnItem identifier="adrenaline" spawnposition="SameInventory" mincount="1" maxcount="2" probability="0.3" />
+        <SpawnItem identifier="tonicliquid" spawnposition="SameInventory" mincount="1" maxcount="2" probability="0.12" />
+        <SpawnItem identifier="meth" spawnposition="SameInventory" mincount="1" maxcount="1" probability="0.12" />
+        <SpawnItem identifier="steroids" spawnposition="SameInventory" mincount="1" maxcount="1" probability="0.12" />
+        <SpawnItem identifier="hyperzine" spawnposition="SameInventory" mincount="1" maxcount="1" probability="0.12" />
+        <SpawnItem identifier="ethanol" spawnposition="SameInventory" mincount="1" maxcount="1" probability="0.12" />
+        <SpawnItem identifier="energydrink" spawnposition="SameInventory" mincount="1" maxcount="1" probability="0.12" />
+        <SpawnItem identifier="proteinbar" spawnposition="SameInventory" mincount="1" maxcount="1" probability="0.12" />
+        <SpawnItem identifier="mindsense" spawnposition="SameInventory" mincount="1" maxcount="1" probability="0.12" />
+        <SpawnItem identifier="beerbottle1" spawnposition="SameInventory" mincount="1" maxcount="1" probability="0.06" />
+        <SpawnItem identifier="beerbottle2" spawnposition="SameInventory" mincount="1" maxcount="1" probability="0.06" />
+        <SpawnItem identifier="syringegun" spawnposition="SameInventory" mincount="1" maxcount="1" probability="0.06" />
+        <SpawnItem identifier="rum" spawnposition="SameInventory" mincount="1" maxcount="1" probability="0.012" />
+        <Remove />
+      </StatusEffect>
+    </Pickable>
+  </Item>
+  <Item identifier="mixutineasy_loot_abandonedreactorcab" name="Bonus loot" description="" category="Misc" tags="smallitem" hideinmenus="true" scale="0.5" maxstacksize="1">
+    <PreferredContainer secondary="abandonedreactorcab" amount="1" spawnprobability="1" />
+    <Sprite texture="Content/Items/InventoryIconAtlas2.png" sourcerect="576,128,64,64" origin="0.5,0.5" />
+    <Body width="30" height="30" density="15" />
+    <Pickable slots="Any">
+      <StatusEffect type="Always" target="This" oneshot="true" disabledeltatime="true">
+        <SpawnItem identifier="screwdriver" spawnposition="SameInventory" mincount="1" maxcount="1" probability="0.3" />
+        <SpawnItem identifier="fuelrod" spawnposition="SameInventory" mincount="1" maxcount="2" probability="0.3" />
+        <SpawnItem identifier="fulguriumfuelrod" spawnposition="SameInventory" mincount="1" maxcount="1" probability="0.12" />
+        <SpawnItem identifier="thoriumfuelrod" spawnposition="SameInventory" mincount="1" maxcount="1" probability="0.12" />
+        <Remove />
+      </StatusEffect>
+    </Pickable>
+  </Item>
+  <Item identifier="mixutineasy_loot_abandonedsecarmcab" name="Bonus loot" description="" category="Misc" tags="smallitem" hideinmenus="true" scale="0.5" maxstacksize="1">
+    <PreferredContainer secondary="abandonedsecarmcab" amount="1" spawnprobability="1" />
+    <Sprite texture="Content/Items/InventoryIconAtlas2.png" sourcerect="576,128,64,64" origin="0.5,0.5" />
+    <Body width="30" height="30" density="15" />
+    <Pickable slots="Any">
+      <StatusEffect type="Always" target="This" oneshot="true" disabledeltatime="true">
+        <SpawnItem identifier="scope" spawnposition="SameInventory" mincount="1" maxcount="1" probability="0.12" />
+        <SpawnItem identifier="flamer" spawnposition="SameInventory" mincount="1" maxcount="1" probability="0.12" />
+        <SpawnItem identifier="revolverround" spawnposition="SameInventory" mincount="1" maxcount="6" probability="0.12" />
+        <SpawnItem identifier="revolver" spawnposition="SameInventory" mincount="1" maxcount="1" probability="0.15" />
+        <SpawnItem identifier="smg" spawnposition="SameInventory" mincount="1" maxcount="1" probability="0.15" />
+        <SpawnItem identifier="grenadelauncher" spawnposition="SameInventory" mincount="1" maxcount="1" probability="0.12" />
+        <SpawnItem identifier="shotgun" spawnposition="SameInventory" mincount="1" maxcount="1" probability="0.12" />
+        <SpawnItem identifier="shotgunshell" spawnposition="SameInventory" mincount="1" maxcount="3" probability="0.12" />
+        <SpawnItem identifier="shotgunshellblunt" spawnposition="SameInventory" mincount="1" maxcount="3" probability="0.12" />
+        <SpawnItem identifier="shotgununique" spawnposition="SameInventory" mincount="1" maxcount="1" probability="0.06" />
+        <SpawnItem identifier="spearunique" spawnposition="SameInventory" mincount="6" maxcount="6" probability="0.06" />
+        <SpawnItem identifier="divingknifeunique" spawnposition="SameInventory" mincount="1" maxcount="1" probability="0.06" />
+        <SpawnItem identifier="smgunique" spawnposition="SameInventory" mincount="1" maxcount="1" probability="0.06" />
+        <SpawnItem identifier="rifle" spawnposition="SameInventory" mincount="1" maxcount="1" probability="0.12" />
+        <SpawnItem identifier="riflebullet" spawnposition="SameInventory" mincount="1" maxcount="3" probability="0.12" />
+        <SpawnItem identifier="machinepistol" spawnposition="SameInventory" mincount="1" maxcount="1" probability="0.15" />
+        <Remove />
+      </StatusEffect>
+    </Pickable>
+  </Item>
+  <Item identifier="mixutineasy_loot_abandonedstoragecab" name="Bonus loot" description="" category="Misc" tags="smallitem" hideinmenus="true" scale="0.5" maxstacksize="1">
+    <PreferredContainer secondary="abandonedstoragecab" amount="1" spawnprobability="1" />
+    <Sprite texture="Content/Items/InventoryIconAtlas2.png" sourcerect="576,128,64,64" origin="0.5,0.5" />
+    <Body width="30" height="30" density="15" />
+    <Pickable slots="Any">
+      <StatusEffect type="Always" target="This" oneshot="true" disabledeltatime="true">
+        <SpawnItem identifier="batterycell" spawnposition="SameInventory" mincount="1" maxcount="2" probability="0.06" />
+        <SpawnItem identifier="carbon" spawnposition="SameInventory" mincount="1" maxcount="2" probability="0.06" />
+        <SpawnItem identifier="iron" spawnposition="SameInventory" mincount="1" maxcount="2" probability="0.06" />
+        <SpawnItem identifier="tin" spawnposition="SameInventory" mincount="1" maxcount="2" probability="0.06" />
+        <SpawnItem identifier="lead" spawnposition="SameInventory" mincount="1" maxcount="2" probability="0.06" />
+        <SpawnItem identifier="phosphorus" spawnposition="SameInventory" mincount="1" maxcount="2" probability="0.06" />
+        <SpawnItem identifier="copper" spawnposition="SameInventory" mincount="1" maxcount="2" probability="0.06" />
+        <SpawnItem identifier="zinc" spawnposition="SameInventory" mincount="1" maxcount="2" probability="0.06" />
+        <SpawnItem identifier="sodium" spawnposition="SameInventory" mincount="1" maxcount="2" probability="0.06" />
+        <SpawnItem identifier="silicon" spawnposition="SameInventory" mincount="1" maxcount="2" probability="0.06" />
+        <SpawnItem identifier="calcium" spawnposition="SameInventory" mincount="1" maxcount="2" probability="0.06" />
+        <SpawnItem identifier="aluminium" spawnposition="SameInventory" mincount="1" maxcount="2" probability="0.06" />
+        <SpawnItem identifier="uranium" spawnposition="SameInventory" mincount="1" maxcount="2" probability="0.06" />
+        <SpawnItem identifier="titanium" spawnposition="SameInventory" mincount="1" maxcount="2" probability="0.024" />
+        <SpawnItem identifier="magnesium" spawnposition="SameInventory" mincount="1" maxcount="2" probability="0.06" />
+        <SpawnItem identifier="lithium" spawnposition="SameInventory" mincount="1" maxcount="2" probability="0.06" />
+        <SpawnItem identifier="chlorine" spawnposition="SameInventory" mincount="1" maxcount="2" probability="0.06" />
+        <SpawnItem identifier="thorium" spawnposition="SameInventory" mincount="1" maxcount="2" probability="0.024" />
+        <SpawnItem identifier="steel" spawnposition="SameInventory" mincount="1" maxcount="2" probability="0.06" />
+        <SpawnItem identifier="titaniumaluminiumalloy" spawnposition="SameInventory" mincount="1" maxcount="2" probability="0.024" />
+        <SpawnItem identifier="plastic" spawnposition="SameInventory" mincount="1" maxcount="2" probability="0.06" />
+        <SpawnItem identifier="ballisticfiber" spawnposition="SameInventory" mincount="1" maxcount="1" probability="0.06" />
+        <SpawnItem identifier="organicfiber" spawnposition="SameInventory" mincount="1" maxcount="2" probability="0.06" />
+        <SpawnItem identifier="rubber" spawnposition="SameInventory" mincount="1" maxcount="2" probability="0.12" />
+        <SpawnItem identifier="flashpowder" spawnposition="SameInventory" mincount="1" maxcount="2" probability="0.06" />
+        <SpawnItem identifier="scrap" spawnposition="SameInventory" mincount="1" maxcount="2" probability="0.3" />
+        <SpawnItem identifier="toolbelt" spawnposition="SameInventory" mincount="1" maxcount="1" probability="0.06" />
+        <SpawnItem identifier="weldingtool" spawnposition="SameInventory" mincount="1" maxcount="1" probability="0.06" />
+        <SpawnItem identifier="plasmacutter" spawnposition="SameInventory" mincount="1" maxcount="1" probability="0.06" />
+        <SpawnItem identifier="weldingfueltank" spawnposition="SameInventory" mincount="1" maxcount="1" probability="0.06" />
+        <SpawnItem identifier="incendiumfueltank" spawnposition="SameInventory" mincount="1" maxcount="1" probability="0.024" />
+        <SpawnItem identifier="sprayer" spawnposition="SameInventory" mincount="1" maxcount="1" probability="0.06" />
+        <SpawnItem identifier="screwdriver" spawnposition="SameInventory" mincount="1" maxcount="1" probability="0.12" />
+        <SpawnItem identifier="wrench" spawnposition="SameInventory" mincount="1" maxcount="1" probability="0.12" />
+        <SpawnItem identifier="crowbar" spawnposition="SameInventory" mincount="1" maxcount="1" probability="0.12" />
+        <SpawnItem identifier="flashlight" spawnposition="SameInventory" mincount="1" maxcount="1" probability="0.06" />
+        <SpawnItem identifier="flare" spawnposition="SameInventory" mincount="1" maxcount="1" probability="0.06" />
+        <SpawnItem identifier="alienflare" spawnposition="SameInventory" mincount="1" maxcount="1" probability="0.012" />
+        <SpawnItem identifier="oxygentank" spawnposition="SameInventory" mincount="1" maxcount="3" probability="0.12" />
+        <SpawnItem identifier="oxygenitetank" spawnposition="SameInventory" mincount="1" maxcount="1" probability="0.012" />
+        <SpawnItem identifier="redpaint" spawnposition="SameInventory" mincount="1" maxcount="1" probability="0.12" />
+        <SpawnItem identifier="greenpaint" spawnposition="SameInventory" mincount="1" maxcount="1" probability="0.12" />
+        <SpawnItem identifier="bluepaint" spawnposition="SameInventory" mincount="1" maxcount="1" probability="0.12" />
+        <SpawnItem identifier="blackpaint" spawnposition="SameInventory" mincount="1" maxcount="1" probability="0.12" />
+        <SpawnItem identifier="whitepaint" spawnposition="SameInventory" mincount="1" maxcount="1" probability="0.12" />
+        <SpawnItem identifier="flamerunique" spawnposition="SameInventory" mincount="1" maxcount="1" probability="0.024" />
+        <SpawnItem identifier="compoundn" spawnposition="SameInventory" mincount="1" maxcount="1" probability="0.012" />
+        <SpawnItem identifier="volatilecompoundn" spawnposition="SameInventory" mincount="1" maxcount="1" probability="0.012" />
+        <SpawnItem identifier="nitroglycerin" spawnposition="SameInventory" mincount="1" maxcount="1" probability="0.012" />
+        <SpawnItem identifier="divingknife" spawnposition="SameInventory" mincount="1" maxcount="1" probability="0.06" />
+        <SpawnItem identifier="peanutegg" spawnposition="SameInventory" mincount="1" maxcount="1" probability="0.06" />
+        <SpawnItem identifier="psilotoadegg" spawnposition="SameInventory" mincount="1" maxcount="1" probability="0.06" />
+        <SpawnItem identifier="orangeboyegg" spawnposition="SameInventory" mincount="1" maxcount="1" probability="0.06" />
+        <SpawnItem identifier="balloonegg" spawnposition="SameInventory" mincount="1" maxcount="1" probability="0.06" />
+        <SpawnItem identifier="creepingorangevineseed" spawnposition="SameInventory" mincount="1" maxcount="1" probability="0.12" />
+        <SpawnItem identifier="tobaccovineseed" spawnposition="SameInventory" mincount="1" maxcount="1" probability="0.12" />
+        <SpawnItem identifier="saltvineseed" spawnposition="SameInventory" mincount="1" maxcount="1" probability="0.12" />
+        <SpawnItem identifier="raptorbaneseed" spawnposition="SameInventory" mincount="1" maxcount="1" probability="0.12" />
+        <SpawnItem identifier="smallplanter" spawnposition="SameInventory" mincount="1" maxcount="1" probability="0.12" />
+        <SpawnItem identifier="largeplanter" spawnposition="SameInventory" mincount="1" maxcount="1" probability="0.12" />
+        <SpawnItem identifier="wateringcan" spawnposition="SameInventory" mincount="1" maxcount="1" probability="0.12" />
+        <SpawnItem identifier="fertilizer" spawnposition="SameInventory" mincount="1" maxcount="1" probability="0.12" />
+        <SpawnItem identifier="seedbag" spawnposition="SameInventory" mincount="1" maxcount="1" probability="0.12" />
+        <Remove />
+      </StatusEffect>
+    </Pickable>
+  </Item>
+  <Item identifier="mixutineasy_loot_abandonedtoxcab" name="Bonus loot" description="" category="Misc" tags="smallitem" hideinmenus="true" scale="0.5" maxstacksize="1">
+    <PreferredContainer secondary="abandonedtoxcab" amount="1" spawnprobability="1" />
+    <Sprite texture="Content/Items/InventoryIconAtlas2.png" sourcerect="576,128,64,64" origin="0.5,0.5" />
+    <Body width="30" height="30" density="15" />
+    <Pickable slots="Any">
+      <StatusEffect type="Always" target="This" oneshot="true" disabledeltatime="true">
+        <SpawnItem identifier="morbusine" spawnposition="SameInventory" mincount="1" maxcount="1" probability="0.024" />
+        <SpawnItem identifier="chloralhydrate" spawnposition="SameInventory" mincount="1" maxcount="1" probability="0.12" />
+        <SpawnItem identifier="cyanide" spawnposition="SameInventory" mincount="1" maxcount="1" probability="0.06" />
+        <SpawnItem identifier="radiotoxin" spawnposition="SameInventory" mincount="1" maxcount="1" probability="0.06" />
+        <SpawnItem identifier="sufforin" spawnposition="SameInventory" mincount="1" maxcount="1" probability="0.06" />
+        <SpawnItem identifier="deliriumine" spawnposition="SameInventory" mincount="1" maxcount="1" probability="0.06" />
+        <SpawnItem identifier="paralyzant" spawnposition="SameInventory" mincount="1" maxcount="1" probability="0.06" />
+        <SpawnItem identifier="raptorbaneextract" spawnposition="SameInventory" mincount="1" maxcount="1" probability="0.06" />
+        <SpawnItem identifier="hallucinogenicbufotoxin" spawnposition="SameInventory" mincount="1" maxcount="1" probability="0.06" />
+        <SpawnItem identifier="sulphuricacid" spawnposition="SameInventory" mincount="1" maxcount="1" probability="0.3" />
+        <SpawnItem identifier="europabrew" spawnposition="SameInventory" mincount="1" maxcount="1" probability="0.06" />
+        <Remove />
+      </StatusEffect>
+    </Pickable>
+  </Item>
+  <Item identifier="mixutineasy_loot_beaconengcab" name="Bonus loot" description="" category="Misc" tags="smallitem" hideinmenus="true" scale="0.5" maxstacksize="1">
+    <PreferredContainer secondary="beaconengcab" amount="1" spawnprobability="1" />
+    <Sprite texture="Content/Items/InventoryIconAtlas2.png" sourcerect="576,128,64,64" origin="0.5,0.5" />
+    <Body width="30" height="30" density="15" />
+    <Pickable slots="Any">
+      <StatusEffect type="Always" target="This" oneshot="true" disabledeltatime="true">
+        <SpawnItem identifier="wire" spawnposition="SameInventory" mincount="1" maxcount="1" probability="0.12" />
+        <SpawnItem identifier="redwire" spawnposition="SameInventory" mincount="1" maxcount="1" probability="0.12" />
+        <SpawnItem identifier="bluewire" spawnposition="SameInventory" mincount="1" maxcount="1" probability="0.12" />
+        <SpawnItem identifier="orangewire" spawnposition="SameInventory" mincount="1" maxcount="1" probability="0.12" />
+        <SpawnItem identifier="greenwire" spawnposition="SameInventory" mincount="1" maxcount="1" probability="0.12" />
+        <SpawnItem identifier="blackwire" spawnposition="SameInventory" mincount="1" maxcount="1" probability="0.12" />
+        <SpawnItem identifier="brownwire" spawnposition="SameInventory" mincount="1" maxcount="1" probability="0.12" />
+        <SpawnItem identifier="fpgacircuit" spawnposition="SameInventory" mincount="1" maxcount="1" probability="0.06" />
+        <SpawnItem identifier="andcomponent" spawnposition="SameInventory" mincount="1" maxcount="1" probability="0.06" />
+        <SpawnItem identifier="equalscomponent" spawnposition="SameInventory" mincount="1" maxcount="1" probability="0.06" />
+        <SpawnItem identifier="greatercomponent" spawnposition="SameInventory" mincount="1" maxcount="1" probability="0.06" />
+        <SpawnItem identifier="addercomponent" spawnposition="SameInventory" mincount="1" maxcount="1" probability="0.06" />
+        <SpawnItem identifier="colorcomponent" spawnposition="SameInventory" mincount="1" maxcount="1" probability="0.06" />
+        <SpawnItem identifier="subtractcomponent" spawnposition="SameInventory" mincount="1" maxcount="1" probability="0.06" />
+        <SpawnItem identifier="multiplycomponent" spawnposition="SameInventory" mincount="1" maxcount="1" probability="0.06" />
+        <SpawnItem identifier="dividecomponent" spawnposition="SameInventory" mincount="1" maxcount="1" probability="0.06" />
+        <SpawnItem identifier="powcomponent" spawnposition="SameInventory" mincount="1" maxcount="1" probability="0.06" />
+        <SpawnItem identifier="orcomponent" spawnposition="SameInventory" mincount="1" maxcount="1" probability="0.06" />
+        <SpawnItem identifier="xorcomponent" spawnposition="SameInventory" mincount="1" maxcount="1" probability="0.06" />
+        <SpawnItem identifier="notcomponent" spawnposition="SameInventory" mincount="1" maxcount="1" probability="0.06" />
+        <SpawnItem identifier="concatcomponent" spawnposition="SameInventory" mincount="1" maxcount="1" probability="0.06" />
+        <SpawnItem identifier="sincomponent" spawnposition="SameInventory" mincount="1" maxcount="1" probability="0.06" />
+        <SpawnItem identifier="coscomponent" spawnposition="SameInventory" mincount="1" maxcount="1" probability="0.06" />
+        <SpawnItem identifier="tancomponent" spawnposition="SameInventory" mincount="1" maxcount="1" probability="0.06" />
+        <SpawnItem identifier="asincomponent" spawnposition="SameInventory" mincount="1" maxcount="1" probability="0.06" />
+        <SpawnItem identifier="acoscomponent" spawnposition="SameInventory" mincount="1" maxcount="1" probability="0.06" />
+        <SpawnItem identifier="atancomponent" spawnposition="SameInventory" mincount="1" maxcount="1" probability="0.06" />
+        <SpawnItem identifier="roundcomponent" spawnposition="SameInventory" mincount="1" maxcount="1" probability="0.06" />
+        <SpawnItem identifier="ceilcomponent" spawnposition="SameInventory" mincount="1" maxcount="1" probability="0.06" />
+        <SpawnItem identifier="floorcomponent" spawnposition="SameInventory" mincount="1" maxcount="1" probability="0.06" />
+        <SpawnItem identifier="factorialcomponent" spawnposition="SameInventory" mincount="1" maxcount="1" probability="0.06" />
+        <SpawnItem identifier="abscomponent" spawnposition="SameInventory" mincount="1" maxcount="1" probability="0.06" />
+        <SpawnItem identifier="squarerootcomponent" spawnposition="SameInventory" mincount="1" maxcount="1" probability="0.06" />
+        <SpawnItem identifier="modulocomponent" spawnposition="SameInventory" mincount="1" maxcount="1" probability="0.06" />
+        <SpawnItem identifier="relaycomponent" spawnposition="SameInventory" mincount="1" maxcount="1" probability="0.06" />
+        <SpawnItem identifier="delaycomponent" spawnposition="SameInventory" mincount="1" maxcount="1" probability="0.06" />
+        <SpawnItem identifier="memorycomponent" spawnposition="SameInventory" mincount="1" maxcount="1" probability="0.06" />
+        <SpawnItem identifier="lightcomponent" spawnposition="SameInventory" mincount="1" maxcount="1" probability="0.06" />
+        <SpawnItem identifier="lightcomponent90" spawnposition="SameInventory" mincount="1" maxcount="1" probability="0.06" />
+        <SpawnItem identifier="lightcomponentround" spawnposition="SameInventory" mincount="1" maxcount="1" probability="0.06" />
+        <SpawnItem identifier="oxygendetector" spawnposition="SameInventory" mincount="1" maxcount="1" probability="0.06" />
+        <SpawnItem identifier="waterdetector" spawnposition="SameInventory" mincount="1" maxcount="1" probability="0.06" />
+        <SpawnItem identifier="smokedetector" spawnposition="SameInventory" mincount="1" maxcount="1" probability="0.06" />
+        <SpawnItem identifier="motiondetector" spawnposition="SameInventory" mincount="1" maxcount="1" probability="0.06" />
+        <SpawnItem identifier="signalcheckcomponent" spawnposition="SameInventory" mincount="1" maxcount="1" probability="0.06" />
+        <SpawnItem identifier="regexcomponent" spawnposition="SameInventory" mincount="1" maxcount="1" probability="0.06" />
+        <SpawnItem identifier="oscillator" spawnposition="SameInventory" mincount="1" maxcount="1" probability="0.06" />
+        <SpawnItem identifier="wificomponent" spawnposition="SameInventory" mincount="1" maxcount="1" probability="0.06" />
+        <SpawnItem identifier="multiplexercomponent" spawnposition="SameInventory" mincount="1" maxcount="1" probability="0.06" />
+        <SpawnItem identifier="demultiplexercomponent" spawnposition="SameInventory" mincount="1" maxcount="1" probability="0.06" />
+        <SpawnItem identifier="emergencysiren" spawnposition="SameInventory" mincount="1" maxcount="1" probability="0.06" />
+        <SpawnItem identifier="alarmbuzzer" spawnposition="SameInventory" mincount="1" maxcount="1" probability="0.06" />
+        <SpawnItem identifier="electriciansgoggles" spawnposition="SameInventory" mincount="1" maxcount="1" probability="0.036" />
+        <SpawnItem identifier="weldingtool" spawnposition="SameInventory" mincount="1" maxcount="1" probability="0.12" />
+        <SpawnItem identifier="weldingfueltank" spawnposition="SameInventory" mincount="1" maxcount="3" probability="0.12" />
+        <SpawnItem identifier="screwdriver" spawnposition="SameInventory" mincount="1" maxcount="1" probability="0.3" />
+        <SpawnItem identifier="wrench" spawnposition="SameInventory" mincount="1" maxcount="1" probability="0.3" />
+        <SpawnItem identifier="crowbar" spawnposition="SameInventory" mincount="1" maxcount="1" probability="0.12" />
+        <SpawnItem identifier="fuelrod" spawnposition="SameInventory" mincount="1" maxcount="1" probability="0.12" />
+        <SpawnItem identifier="fulguriumfuelrod" spawnposition="SameInventory" mincount="1" maxcount="1" probability="0.06" />
+        <SpawnItem identifier="thoriumfuelrod" spawnposition="SameInventory" mincount="1" maxcount="1" probability="0.024" />
+        <Remove />
+      </StatusEffect>
+    </Pickable>
+  </Item>
+  <Item identifier="mixutineasy_loot_beaconsupplycab" name="Bonus loot" description="" category="Misc" tags="smallitem" hideinmenus="true" scale="0.5" maxstacksize="1">
+    <PreferredContainer secondary="beaconsupplycab" amount="1" spawnprobability="1" />
+    <Sprite texture="Content/Items/InventoryIconAtlas2.png" sourcerect="576,128,64,64" origin="0.5,0.5" />
+    <Body width="30" height="30" density="15" />
+    <Pickable slots="Any">
+      <StatusEffect type="Always" target="This" oneshot="true" disabledeltatime="true">
+        <SpawnItem identifier="divingmask" spawnposition="SameInventory" mincount="1" maxcount="1" probability="0.12" />
+        <SpawnItem identifier="underwaterscooter" spawnposition="SameInventory" mincount="1" maxcount="1" probability="0.06" />
+        <SpawnItem identifier="antibleeding1" spawnposition="SameInventory" mincount="1" maxcount="1" probability="0.18" />
+        <SpawnItem identifier="antidama1" spawnposition="SameInventory" mincount="1" maxcount="1" probability="0.18" />
+        <SpawnItem identifier="pomegrenadeextract" spawnposition="SameInventory" mincount="1" maxcount="1" probability="0.12" />
+        <SpawnItem identifier="antibloodloss1" spawnposition="SameInventory" mincount="1" maxcount="1" probability="0.12" />
+        <SpawnItem identifier="weldingtool" spawnposition="SameInventory" mincount="1" maxcount="1" probability="0.06" />
+        <SpawnItem identifier="flashlight" spawnposition="SameInventory" mincount="1" maxcount="1" probability="0.06" />
+        <SpawnItem identifier="oxygentank" spawnposition="SameInventory" mincount="1" maxcount="1" probability="0.12" />
+        <SpawnItem identifier="divingknife" spawnposition="SameInventory" mincount="1" maxcount="1" probability="0.06" />
+        <Remove />
+      </StatusEffect>
+    </Pickable>
+  </Item>
+  <Item identifier="mixutineasy_loot_piratearmcab" name="Bonus loot" description="" category="Misc" tags="smallitem" hideinmenus="true" scale="0.5" maxstacksize="1">
+    <PreferredContainer secondary="piratearmcab" amount="1" spawnprobability="1" />
+    <Sprite texture="Content/Items/InventoryIconAtlas2.png" sourcerect="576,128,64,64" origin="0.5,0.5" />
+    <Body width="30" height="30" density="15" />
+    <Pickable slots="Any">
+      <StatusEffect type="Always" target="This" oneshot="true" disabledeltatime="true">
+        <SpawnItem identifier="bodyarmor" spawnposition="SameInventory" mincount="1" maxcount="1" probability="0.06" />
+        <SpawnItem identifier="ballistichelmet1" spawnposition="SameInventory" mincount="1" maxcount="1" probability="0.06" />
+        <SpawnItem identifier="ballistichelmet2" spawnposition="SameInventory" mincount="1" maxcount="1" probability="0.06" />
+        <SpawnItem identifier="ballistichelmet3" spawnposition="SameInventory" mincount="1" maxcount="1" probability="0.06" />
+        <SpawnItem identifier="handcuffs" spawnposition="SameInventory" mincount="1" maxcount="1" probability="0.06" />
+        <SpawnItem identifier="toyhammer" spawnposition="SameInventory" mincount="1" maxcount="1" probability="0.072" />
+        <SpawnItem identifier="syringegun" spawnposition="SameInventory" mincount="1" maxcount="1" probability="0.06" />
+        <SpawnItem identifier="uex" spawnposition="SameInventory" mincount="1" maxcount="1" probability="0.12" />
+        <SpawnItem identifier="c4block" spawnposition="SameInventory" mincount="1" maxcount="1" probability="0.06" />
+        <SpawnItem identifier="ic4block" spawnposition="SameInventory" mincount="1" maxcount="1" probability="0.024" />
+        <SpawnItem identifier="detonator" spawnposition="SameInventory" mincount="1" maxcount="1" probability="0.06" />
+        <SpawnItem identifier="timeddetonator" spawnposition="SameInventory" mincount="1" maxcount="1" probability="0.012" />
+        <SpawnItem identifier="spear" spawnposition="SameInventory" mincount="1" maxcount="3" probability="0.12" />
+        <SpawnItem identifier="explosivespear" spawnposition="SameInventory" mincount="1" maxcount="6" probability="0.12" />
+        <SpawnItem identifier="harpoongun" spawnposition="SameInventory" mincount="1" maxcount="1" probability="0.12" />
+        <SpawnItem identifier="revolverround" spawnposition="SameInventory" mincount="1" maxcount="3" probability="0.15" />
+        <SpawnItem identifier="stungrenade" spawnposition="SameInventory" mincount="1" maxcount="3" probability="0.12" />
+        <SpawnItem identifier="empgrenade" spawnposition="SameInventory" mincount="1" maxcount="2" probability="0.12" />
+        <SpawnItem identifier="fraggrenade" spawnposition="SameInventory" mincount="1" maxcount="2" probability="0.12" />
+        <SpawnItem identifier="incendiumgrenade" spawnposition="SameInventory" mincount="1" maxcount="2" probability="0.06" />
+        <SpawnItem identifier="stunbaton" spawnposition="SameInventory" mincount="1" maxcount="1" probability="0.12" />
+        <SpawnItem identifier="divingknife" spawnposition="SameInventory" mincount="1" maxcount="1" probability="0.15" />
+        <SpawnItem identifier="40mmgrenade" spawnposition="SameInventory" mincount="1" maxcount="2" probability="0.12" />
+        <SpawnItem identifier="40mmstungrenade" spawnposition="SameInventory" mincount="1" maxcount="3" probability="0.12" />
+        <SpawnItem identifier="shotgunshell" spawnposition="SameInventory" mincount="1" maxcount="3" probability="0.12" />
+        <SpawnItem identifier="shotgunshellblunt" spawnposition="SameInventory" mincount="1" maxcount="3" probability="0.12" />
+        <SpawnItem identifier="stungun" spawnposition="SameInventory" mincount="1" maxcount="1" probability="0.12" />
+        <SpawnItem identifier="stungundart" spawnposition="SameInventory" mincount="1" maxcount="3" probability="0.12" />
+        <SpawnItem identifier="spearunique" spawnposition="SameInventory" mincount="6" maxcount="6" probability="0.06" />
+        <SpawnItem identifier="riflebullet" spawnposition="SameInventory" mincount="1" maxcount="3" probability="0.12" />
+        <SpawnItem identifier="harpooncoilrifle" spawnposition="SameInventory" mincount="1" maxcount="1" probability="0.012" />
+        <SpawnItem identifier="makeshiftarmor" spawnposition="SameInventory" mincount="1" maxcount="1" probability="0.012" />
+        <SpawnItem identifier="ironhelmet" spawnposition="SameInventory" mincount="1" maxcount="1" probability="0.012" />
+        <SpawnItem identifier="chemgrenade" spawnposition="SameInventory" mincount="1" maxcount="2" probability="0.06" />
+        <Remove />
+      </StatusEffect>
+    </Pickable>
+  </Item>
+  <Item identifier="mixutineasy_loot_piratecrewcab" name="Bonus loot" description="" category="Misc" tags="smallitem" hideinmenus="true" scale="0.5" maxstacksize="1">
+    <PreferredContainer secondary="piratecrewcab" amount="1" spawnprobability="1" />
+    <Sprite texture="Content/Items/InventoryIconAtlas2.png" sourcerect="576,128,64,64" origin="0.5,0.5" />
+    <Body width="30" height="30" density="15" />
+    <Pickable slots="Any">
+      <StatusEffect type="Always" target="This" oneshot="true" disabledeltatime="true">
+        <SpawnItem identifier="banditclothes1" spawnposition="SameInventory" mincount="1" maxcount="1" probability="0.12" />
+        <SpawnItem identifier="banditclothes2" spawnposition="SameInventory" mincount="1" maxcount="1" probability="0.12" />
+        <SpawnItem identifier="cymbals" spawnposition="SameInventory" mincount="1" maxcount="1" probability="0.012" />
+        <SpawnItem identifier="bananapeel" spawnposition="SameInventory" mincount="1" maxcount="1" probability="0.012" />
+        <SpawnItem identifier="bananapeelprojectile" spawnposition="SameInventory" mincount="1" maxcount="1" probability="0.012" />
+        <SpawnItem identifier="bikehorn" spawnposition="SameInventory" mincount="1" maxcount="1" probability="0.06" />
+        <SpawnItem identifier="meth" spawnposition="SameInventory" mincount="1" maxcount="1" probability="0.06" />
+        <SpawnItem identifier="steroids" spawnposition="SameInventory" mincount="1" maxcount="1" probability="0.06" />
+        <SpawnItem identifier="hyperzine" spawnposition="SameInventory" mincount="1" maxcount="1" probability="0.06" />
+        <SpawnItem identifier="ethanol" spawnposition="SameInventory" mincount="1" maxcount="2" probability="0.18" />
+        <SpawnItem identifier="energydrink" spawnposition="SameInventory" mincount="1" maxcount="2" probability="0.09" />
+        <SpawnItem identifier="proteinbar" spawnposition="SameInventory" mincount="1" maxcount="2" probability="0.09" />
+        <SpawnItem identifier="mindsense" spawnposition="SameInventory" mincount="1" maxcount="1" probability="0.06" />
+        <SpawnItem identifier="beerbottle1" spawnposition="SameInventory" mincount="1" maxcount="1" probability="0.12" />
+        <SpawnItem identifier="beerbottle2" spawnposition="SameInventory" mincount="1" maxcount="1" probability="0.12" />
+        <SpawnItem identifier="harmonica" spawnposition="SameInventory" mincount="1" maxcount="1" probability="0.12" />
+        <SpawnItem identifier="accordion" spawnposition="SameInventory" mincount="1" maxcount="1" probability="0.12" />
+        <SpawnItem identifier="captainspipe" spawnposition="SameInventory" mincount="1" maxcount="1" probability="0.12" />
+        <SpawnItem identifier="pipetobacco" spawnposition="SameInventory" mincount="1" maxcount="1" probability="0.12" />
+        <SpawnItem identifier="wateringcan" spawnposition="SameInventory" mincount="1" maxcount="1" probability="0.12" />
+        <SpawnItem identifier="fertilizer" spawnposition="SameInventory" mincount="1" maxcount="1" probability="0.12" />
+        <SpawnItem identifier="seedbag" spawnposition="SameInventory" mincount="1" maxcount="1" probability="0.12" />
+        <SpawnItem identifier="rum" spawnposition="SameInventory" mincount="1" maxcount="1" probability="0.012" />
+        <Remove />
+      </StatusEffect>
+    </Pickable>
+  </Item>
+  <Item identifier="mixutineasy_loot_pirateengcab" name="Bonus loot" description="" category="Misc" tags="smallitem" hideinmenus="true" scale="0.5" maxstacksize="1">
+    <PreferredContainer secondary="pirateengcab" amount="1" spawnprobability="1" />
+    <Sprite texture="Content/Items/InventoryIconAtlas2.png" sourcerect="576,128,64,64" origin="0.5,0.5" />
+    <Body width="30" height="30" density="15" />
+    <Pickable slots="Any">
+      <StatusEffect type="Always" target="This" oneshot="true" disabledeltatime="true">
+        <SpawnItem identifier="batterycell" spawnposition="SameInventory" mincount="1" maxcount="2" probability="0.12" />
+        <SpawnItem identifier="fulguriumbatterycell" spawnposition="SameInventory" mincount="1" maxcount="1" probability="0.06" />
+        <SpawnItem identifier="wire" spawnposition="SameInventory" mincount="1" maxcount="1" probability="0.12" />
+        <SpawnItem identifier="redwire" spawnposition="SameInventory" mincount="1" maxcount="1" probability="0.12" />
+        <SpawnItem identifier="bluewire" spawnposition="SameInventory" mincount="1" maxcount="1" probability="0.12" />
+        <SpawnItem identifier="orangewire" spawnposition="SameInventory" mincount="1" maxcount="1" probability="0.12" />
+        <SpawnItem identifier="greenwire" spawnposition="SameInventory" mincount="1" maxcount="1" probability="0.12" />
+        <SpawnItem identifier="blackwire" spawnposition="SameInventory" mincount="1" maxcount="1" probability="0.12" />
+        <SpawnItem identifier="brownwire" spawnposition="SameInventory" mincount="1" maxcount="1" probability="0.12" />
+        <SpawnItem identifier="fpgacircuit" spawnposition="SameInventory" mincount="1" maxcount="1" probability="0.06" />
+        <SpawnItem identifier="andcomponent" spawnposition="SameInventory" mincount="1" maxcount="1" probability="0.06" />
+        <SpawnItem identifier="equalscomponent" spawnposition="SameInventory" mincount="1" maxcount="1" probability="0.06" />
+        <SpawnItem identifier="greatercomponent" spawnposition="SameInventory" mincount="1" maxcount="1" probability="0.06" />
+        <SpawnItem identifier="addercomponent" spawnposition="SameInventory" mincount="1" maxcount="1" probability="0.06" />
+        <SpawnItem identifier="colorcomponent" spawnposition="SameInventory" mincount="1" maxcount="1" probability="0.06" />
+        <SpawnItem identifier="subtractcomponent" spawnposition="SameInventory" mincount="1" maxcount="1" probability="0.06" />
+        <SpawnItem identifier="multiplycomponent" spawnposition="SameInventory" mincount="1" maxcount="1" probability="0.06" />
+        <SpawnItem identifier="dividecomponent" spawnposition="SameInventory" mincount="1" maxcount="1" probability="0.06" />
+        <SpawnItem identifier="powcomponent" spawnposition="SameInventory" mincount="1" maxcount="1" probability="0.06" />
+        <SpawnItem identifier="orcomponent" spawnposition="SameInventory" mincount="1" maxcount="1" probability="0.06" />
+        <SpawnItem identifier="xorcomponent" spawnposition="SameInventory" mincount="1" maxcount="1" probability="0.06" />
+        <SpawnItem identifier="notcomponent" spawnposition="SameInventory" mincount="1" maxcount="1" probability="0.06" />
+        <SpawnItem identifier="concatcomponent" spawnposition="SameInventory" mincount="1" maxcount="1" probability="0.06" />
+        <SpawnItem identifier="sincomponent" spawnposition="SameInventory" mincount="1" maxcount="1" probability="0.06" />
+        <SpawnItem identifier="coscomponent" spawnposition="SameInventory" mincount="1" maxcount="1" probability="0.06" />
+        <SpawnItem identifier="tancomponent" spawnposition="SameInventory" mincount="1" maxcount="1" probability="0.06" />
+        <SpawnItem identifier="asincomponent" spawnposition="SameInventory" mincount="1" maxcount="1" probability="0.06" />
+        <SpawnItem identifier="acoscomponent" spawnposition="SameInventory" mincount="1" maxcount="1" probability="0.06" />
+        <SpawnItem identifier="atancomponent" spawnposition="SameInventory" mincount="1" maxcount="1" probability="0.06" />
+        <SpawnItem identifier="roundcomponent" spawnposition="SameInventory" mincount="1" maxcount="1" probability="0.06" />
+        <SpawnItem identifier="ceilcomponent" spawnposition="SameInventory" mincount="1" maxcount="1" probability="0.06" />
+        <SpawnItem identifier="floorcomponent" spawnposition="SameInventory" mincount="1" maxcount="1" probability="0.06" />
+        <SpawnItem identifier="factorialcomponent" spawnposition="SameInventory" mincount="1" maxcount="1" probability="0.06" />
+        <SpawnItem identifier="abscomponent" spawnposition="SameInventory" mincount="1" maxcount="1" probability="0.06" />
+        <SpawnItem identifier="squarerootcomponent" spawnposition="SameInventory" mincount="1" maxcount="1" probability="0.06" />
+        <SpawnItem identifier="modulocomponent" spawnposition="SameInventory" mincount="1" maxcount="1" probability="0.06" />
+        <SpawnItem identifier="relaycomponent" spawnposition="SameInventory" mincount="1" maxcount="1" probability="0.06" />
+        <SpawnItem identifier="delaycomponent" spawnposition="SameInventory" mincount="1" maxcount="1" probability="0.06" />
+        <SpawnItem identifier="memorycomponent" spawnposition="SameInventory" mincount="1" maxcount="1" probability="0.06" />
+        <SpawnItem identifier="lightcomponent" spawnposition="SameInventory" mincount="1" maxcount="1" probability="0.06" />
+        <SpawnItem identifier="lightcomponent90" spawnposition="SameInventory" mincount="1" maxcount="1" probability="0.06" />
+        <SpawnItem identifier="lightcomponentround" spawnposition="SameInventory" mincount="1" maxcount="1" probability="0.06" />
+        <SpawnItem identifier="oxygendetector" spawnposition="SameInventory" mincount="1" maxcount="1" probability="0.06" />
+        <SpawnItem identifier="waterdetector" spawnposition="SameInventory" mincount="1" maxcount="1" probability="0.06" />
+        <SpawnItem identifier="smokedetector" spawnposition="SameInventory" mincount="1" maxcount="1" probability="0.06" />
+        <SpawnItem identifier="motiondetector" spawnposition="SameInventory" mincount="1" maxcount="1" probability="0.06" />
+        <SpawnItem identifier="signalcheckcomponent" spawnposition="SameInventory" mincount="1" maxcount="1" probability="0.06" />
+        <SpawnItem identifier="regexcomponent" spawnposition="SameInventory" mincount="1" maxcount="1" probability="0.06" />
+        <SpawnItem identifier="oscillator" spawnposition="SameInventory" mincount="1" maxcount="1" probability="0.06" />
+        <SpawnItem identifier="wificomponent" spawnposition="SameInventory" mincount="1" maxcount="1" probability="0.06" />
+        <SpawnItem identifier="multiplexercomponent" spawnposition="SameInventory" mincount="1" maxcount="1" probability="0.06" />
+        <SpawnItem identifier="demultiplexercomponent" spawnposition="SameInventory" mincount="1" maxcount="1" probability="0.06" />
+        <SpawnItem identifier="emergencysiren" spawnposition="SameInventory" mincount="1" maxcount="1" probability="0.06" />
+        <SpawnItem identifier="alarmbuzzer" spawnposition="SameInventory" mincount="1" maxcount="1" probability="0.06" />
+        <SpawnItem identifier="electriciansgoggles" spawnposition="SameInventory" mincount="1" maxcount="1" probability="0.036" />
+        <SpawnItem identifier="machinepistolblueprint" spawnposition="SameInventory" mincount="1" maxcount="1" probability="0.036" />
+        <SpawnItem identifier="rifleblueprint" spawnposition="SameInventory" mincount="1" maxcount="1" probability="0.036" />
+        <SpawnItem identifier="advancedsyringegunblueprint" spawnposition="SameInventory" mincount="1" maxcount="1" probability="0.012" />
+        <SpawnItem identifier="clowncrateblueprint" spawnposition="SameInventory" mincount="1" maxcount="1" probability="0.012" />
+        <SpawnItem identifier="weldingtool" spawnposition="SameInventory" mincount="1" maxcount="1" probability="0.12" />
+        <SpawnItem identifier="weldingfueltank" spawnposition="SameInventory" mincount="1" maxcount="3" probability="0.12" />
+        <SpawnItem identifier="incendiumfueltank" spawnposition="SameInventory" mincount="1" maxcount="1" probability="0.06" />
+        <SpawnItem identifier="sprayer" spawnposition="SameInventory" mincount="1" maxcount="1" probability="0.12" />
+        <SpawnItem identifier="screwdriver" spawnposition="SameInventory" mincount="1" maxcount="1" probability="0.3" />
+        <SpawnItem identifier="wrench" spawnposition="SameInventory" mincount="1" maxcount="1" probability="0.3" />
+        <SpawnItem identifier="crowbar" spawnposition="SameInventory" mincount="1" maxcount="1" probability="0.12" />
+        <SpawnItem identifier="fuelrod" spawnposition="SameInventory" mincount="1" maxcount="1" probability="0.06" />
+        <SpawnItem identifier="fulguriumfuelrod" spawnposition="SameInventory" mincount="1" maxcount="1" probability="0.012" />
+        <SpawnItem identifier="thoriumfuelrod" spawnposition="SameInventory" mincount="1" maxcount="1" probability="0.012" />
+        <Remove />
+      </StatusEffect>
+    </Pickable>
+  </Item>
+  <Item identifier="mixutineasy_loot_piratemedcab" name="Bonus loot" description="" category="Misc" tags="smallitem" hideinmenus="true" scale="0.5" maxstacksize="1">
+    <PreferredContainer secondary="piratemedcab" amount="1" spawnprobability="1" />
+    <Sprite texture="Content/Items/InventoryIconAtlas2.png" sourcerect="576,128,64,64" origin="0.5,0.5" />
+    <Body width="30" height="30" density="15" />
+    <Pickable slots="Any">
+      <StatusEffect type="Always" target="This" oneshot="true" disabledeltatime="true">
+        <SpawnItem identifier="healthscanner" spawnposition="SameInventory" mincount="1" maxcount="1" probability="0.036" />
+        <SpawnItem identifier="woodenleg" spawnposition="SameInventory" mincount="1" maxcount="1" probability="0.024" />
+        <SpawnItem identifier="hook" spawnposition="SameInventory" mincount="1" maxcount="1" probability="0.024" />
+        <SpawnItem identifier="prostheticbasicleg" spawnposition="SameInventory" mincount="1" maxcount="1" probability="0.024" />
+        <SpawnItem identifier="prostheticbasicarm" spawnposition="SameInventory" mincount="1" maxcount="1" probability="0.024" />
+        <SpawnItem identifier="prostheticbikehornarm" spawnposition="SameInventory" mincount="1" maxcount="1" probability="0.024" />
+        <SpawnItem identifier="bonesaw" spawnposition="SameInventory" mincount="0" maxcount="1" probability="0.12" />
+        <SpawnItem identifier="genesplicer" spawnposition="SameInventory" mincount="1" maxcount="1" probability="0.024" />
+        <SpawnItem identifier="geneticmaterial_unresearched" spawnposition="SameInventory" mincount="1" maxcount="1" probability="0.18" />
+        <SpawnItem identifier="antibleeding1" spawnposition="SameInventory" mincount="1" maxcount="2" probability="0.48" />
+        <SpawnItem identifier="antibleeding2" spawnposition="SameInventory" mincount="1" maxcount="2" probability="0.24" />
+        <SpawnItem identifier="antibleeding3" spawnposition="SameInventory" mincount="1" maxcount="1" probability="0.18" />
+        <SpawnItem identifier="antidama1" spawnposition="SameInventory" mincount="1" maxcount="2" probability="0.48" />
+        <SpawnItem identifier="antidama2" spawnposition="SameInventory" mincount="1" maxcount="2" probability="0.24" />
+        <SpawnItem identifier="pomegrenadeextract" spawnposition="SameInventory" mincount="1" maxcount="2" probability="0.12" />
+        <SpawnItem identifier="antibloodloss1" spawnposition="SameInventory" mincount="1" maxcount="3" probability="0.3" />
+        <SpawnItem identifier="antibloodloss2" spawnposition="SameInventory" mincount="1" maxcount="2" probability="0.12" />
+        <SpawnItem identifier="deusizine" spawnposition="SameInventory" mincount="1" maxcount="2" probability="0.12" />
+        <SpawnItem identifier="liquidoxygenite" spawnposition="SameInventory" mincount="1" maxcount="2" probability="0.12" />
+        <SpawnItem identifier="calyxanide" spawnposition="SameInventory" mincount="1" maxcount="1" probability="0.12" />
+        <SpawnItem identifier="antipsychosis" spawnposition="SameInventory" mincount="1" maxcount="1" probability="0.12" />
+        <SpawnItem identifier="antinarc" spawnposition="SameInventory" mincount="1" maxcount="1" probability="0.12" />
+        <SpawnItem identifier="morbusineantidote" spawnposition="SameInventory" mincount="1" maxcount="1" probability="0.12" />
+        <SpawnItem identifier="cyanideantidote" spawnposition="SameInventory" mincount="1" maxcount="1" probability="0.12" />
+        <SpawnItem identifier="sufforinantidote" spawnposition="SameInventory" mincount="1" maxcount="1" probability="0.12" />
+        <SpawnItem identifier="deliriumineantidote" spawnposition="SameInventory" mincount="1" maxcount="1" probability="0.12" />
+        <SpawnItem identifier="antirad" spawnposition="SameInventory" mincount="1" maxcount="1" probability="0.12" />
+        <SpawnItem identifier="antiparalysis" spawnposition="SameInventory" mincount="1" maxcount="2" probability="0.48" />
+        <SpawnItem identifier="elastin" spawnposition="SameInventory" mincount="1" maxcount="2" probability="0.3" />
+        <SpawnItem identifier="opium" spawnposition="SameInventory" mincount="1" maxcount="2" probability="0.3" />
+        <SpawnItem identifier="antibiotics" spawnposition="SameInventory" mincount="1" maxcount="2" probability="0.3" />
+        <SpawnItem identifier="stabilozine" spawnposition="SameInventory" mincount="1" maxcount="2" probability="0.3" />
+        <SpawnItem identifier="adrenaline" spawnposition="SameInventory" mincount="1" maxcount="2" probability="0.3" />
+        <SpawnItem identifier="tonicliquid" spawnposition="SameInventory" mincount="1" maxcount="2" probability="0.12" />
+        <SpawnItem identifier="meth" spawnposition="SameInventory" mincount="1" maxcount="1" probability="0.12" />
+        <SpawnItem identifier="steroids" spawnposition="SameInventory" mincount="1" maxcount="1" probability="0.12" />
+        <SpawnItem identifier="hyperzine" spawnposition="SameInventory" mincount="1" maxcount="1" probability="0.12" />
+        <SpawnItem identifier="ethanol" spawnposition="SameInventory" mincount="1" maxcount="1" probability="0.12" />
+        <SpawnItem identifier="energydrink" spawnposition="SameInventory" mincount="1" maxcount="1" probability="0.12" />
+        <SpawnItem identifier="proteinbar" spawnposition="SameInventory" mincount="1" maxcount="1" probability="0.12" />
+        <SpawnItem identifier="mindsense" spawnposition="SameInventory" mincount="1" maxcount="1" probability="0.12" />
+        <SpawnItem identifier="beerbottle1" spawnposition="SameInventory" mincount="1" maxcount="1" probability="0.06" />
+        <SpawnItem identifier="beerbottle2" spawnposition="SameInventory" mincount="1" maxcount="1" probability="0.06" />
+        <SpawnItem identifier="syringegun" spawnposition="SameInventory" mincount="1" maxcount="1" probability="0.06" />
+        <SpawnItem identifier="rum" spawnposition="SameInventory" mincount="1" maxcount="1" probability="0.012" />
+        <Remove />
+      </StatusEffect>
+    </Pickable>
+  </Item>
+  <Item identifier="mixutineasy_loot_piratereactorcab" name="Bonus loot" description="" category="Misc" tags="smallitem" hideinmenus="true" scale="0.5" maxstacksize="1">
+    <PreferredContainer secondary="piratereactorcab" amount="1" spawnprobability="1" />
+    <Sprite texture="Content/Items/InventoryIconAtlas2.png" sourcerect="576,128,64,64" origin="0.5,0.5" />
+    <Body width="30" height="30" density="15" />
+    <Pickable slots="Any">
+      <StatusEffect type="Always" target="This" oneshot="true" disabledeltatime="true">
+        <SpawnItem identifier="screwdriver" spawnposition="SameInventory" mincount="1" maxcount="1" probability="0.3" />
+        <SpawnItem identifier="fuelrod" spawnposition="SameInventory" mincount="1" maxcount="2" probability="0.3" />
+        <SpawnItem identifier="fulguriumfuelrod" spawnposition="SameInventory" mincount="1" maxcount="1" probability="0.12" />
+        <SpawnItem identifier="thoriumfuelrod" spawnposition="SameInventory" mincount="1" maxcount="1" probability="0.12" />
+        <Remove />
+      </StatusEffect>
+    </Pickable>
+  </Item>
+  <Item identifier="mixutineasy_loot_piratesecarmcab" name="Bonus loot" description="" category="Misc" tags="smallitem" hideinmenus="true" scale="0.5" maxstacksize="1">
+    <PreferredContainer secondary="piratesecarmcab" amount="1" spawnprobability="1" />
+    <Sprite texture="Content/Items/InventoryIconAtlas2.png" sourcerect="576,128,64,64" origin="0.5,0.5" />
+    <Body width="30" height="30" density="15" />
+    <Pickable slots="Any">
+      <StatusEffect type="Always" target="This" oneshot="true" disabledeltatime="true">
+        <SpawnItem identifier="scope" spawnposition="SameInventory" mincount="1" maxcount="1" probability="0.12" />
+        <SpawnItem identifier="flamer" spawnposition="SameInventory" mincount="1" maxcount="1" probability="0.12" />
+        <SpawnItem identifier="revolverround" spawnposition="SameInventory" mincount="1" maxcount="6" probability="0.12" />
+        <SpawnItem identifier="revolver" spawnposition="SameInventory" mincount="1" maxcount="1" probability="0.15" />
+        <SpawnItem identifier="smg" spawnposition="SameInventory" mincount="1" maxcount="1" probability="0.15" />
+        <SpawnItem identifier="grenadelauncher" spawnposition="SameInventory" mincount="1" maxcount="1" probability="0.12" />
+        <SpawnItem identifier="shotgun" spawnposition="SameInventory" mincount="1" maxcount="1" probability="0.12" />
+        <SpawnItem identifier="shotgunshell" spawnposition="SameInventory" mincount="1" maxcount="3" probability="0.12" />
+        <SpawnItem identifier="shotgunshellblunt" spawnposition="SameInventory" mincount="1" maxcount="3" probability="0.12" />
+        <SpawnItem identifier="shotgununique" spawnposition="SameInventory" mincount="1" maxcount="1" probability="0.06" />
+        <SpawnItem identifier="spearunique" spawnposition="SameInventory" mincount="6" maxcount="6" probability="0.06" />
+        <SpawnItem identifier="divingknifeunique" spawnposition="SameInventory" mincount="1" maxcount="1" probability="0.06" />
+        <SpawnItem identifier="smgunique" spawnposition="SameInventory" mincount="1" maxcount="1" probability="0.06" />
+        <SpawnItem identifier="rifle" spawnposition="SameInventory" mincount="1" maxcount="1" probability="0.12" />
+        <SpawnItem identifier="riflebullet" spawnposition="SameInventory" mincount="1" maxcount="3" probability="0.12" />
+        <SpawnItem identifier="machinepistol" spawnposition="SameInventory" mincount="1" maxcount="1" probability="0.15" />
+        <Remove />
+      </StatusEffect>
+    </Pickable>
+  </Item>
+  <Item identifier="mixutineasy_loot_piratestoragecab" name="Bonus loot" description="" category="Misc" tags="smallitem" hideinmenus="true" scale="0.5" maxstacksize="1">
+    <PreferredContainer secondary="piratestoragecab" amount="1" spawnprobability="1" />
+    <Sprite texture="Content/Items/InventoryIconAtlas2.png" sourcerect="576,128,64,64" origin="0.5,0.5" />
+    <Body width="30" height="30" density="15" />
+    <Pickable slots="Any">
+      <StatusEffect type="Always" target="This" oneshot="true" disabledeltatime="true">
+        <SpawnItem identifier="batterycell" spawnposition="SameInventory" mincount="1" maxcount="2" probability="0.06" />
+        <SpawnItem identifier="carbon" spawnposition="SameInventory" mincount="1" maxcount="2" probability="0.06" />
+        <SpawnItem identifier="iron" spawnposition="SameInventory" mincount="1" maxcount="2" probability="0.06" />
+        <SpawnItem identifier="tin" spawnposition="SameInventory" mincount="1" maxcount="2" probability="0.06" />
+        <SpawnItem identifier="lead" spawnposition="SameInventory" mincount="1" maxcount="2" probability="0.06" />
+        <SpawnItem identifier="phosphorus" spawnposition="SameInventory" mincount="1" maxcount="2" probability="0.06" />
+        <SpawnItem identifier="copper" spawnposition="SameInventory" mincount="1" maxcount="2" probability="0.06" />
+        <SpawnItem identifier="zinc" spawnposition="SameInventory" mincount="1" maxcount="2" probability="0.06" />
+        <SpawnItem identifier="sodium" spawnposition="SameInventory" mincount="1" maxcount="2" probability="0.06" />
+        <SpawnItem identifier="silicon" spawnposition="SameInventory" mincount="1" maxcount="2" probability="0.06" />
+        <SpawnItem identifier="calcium" spawnposition="SameInventory" mincount="1" maxcount="2" probability="0.06" />
+        <SpawnItem identifier="aluminium" spawnposition="SameInventory" mincount="1" maxcount="2" probability="0.06" />
+        <SpawnItem identifier="uranium" spawnposition="SameInventory" mincount="1" maxcount="2" probability="0.06" />
+        <SpawnItem identifier="titanium" spawnposition="SameInventory" mincount="1" maxcount="2" probability="0.024" />
+        <SpawnItem identifier="magnesium" spawnposition="SameInventory" mincount="1" maxcount="2" probability="0.06" />
+        <SpawnItem identifier="lithium" spawnposition="SameInventory" mincount="1" maxcount="2" probability="0.06" />
+        <SpawnItem identifier="chlorine" spawnposition="SameInventory" mincount="1" maxcount="2" probability="0.06" />
+        <SpawnItem identifier="thorium" spawnposition="SameInventory" mincount="1" maxcount="2" probability="0.024" />
+        <SpawnItem identifier="steel" spawnposition="SameInventory" mincount="1" maxcount="2" probability="0.06" />
+        <SpawnItem identifier="titaniumaluminiumalloy" spawnposition="SameInventory" mincount="1" maxcount="2" probability="0.024" />
+        <SpawnItem identifier="plastic" spawnposition="SameInventory" mincount="1" maxcount="2" probability="0.06" />
+        <SpawnItem identifier="ballisticfiber" spawnposition="SameInventory" mincount="1" maxcount="1" probability="0.06" />
+        <SpawnItem identifier="organicfiber" spawnposition="SameInventory" mincount="1" maxcount="2" probability="0.06" />
+        <SpawnItem identifier="rubber" spawnposition="SameInventory" mincount="1" maxcount="2" probability="0.12" />
+        <SpawnItem identifier="flashpowder" spawnposition="SameInventory" mincount="1" maxcount="2" probability="0.06" />
+        <SpawnItem identifier="scrap" spawnposition="SameInventory" mincount="1" maxcount="2" probability="0.3" />
+        <SpawnItem identifier="toolbelt" spawnposition="SameInventory" mincount="1" maxcount="1" probability="0.06" />
+        <SpawnItem identifier="weldingtool" spawnposition="SameInventory" mincount="1" maxcount="1" probability="0.06" />
+        <SpawnItem identifier="plasmacutter" spawnposition="SameInventory" mincount="1" maxcount="1" probability="0.06" />
+        <SpawnItem identifier="weldingfueltank" spawnposition="SameInventory" mincount="1" maxcount="1" probability="0.06" />
+        <SpawnItem identifier="incendiumfueltank" spawnposition="SameInventory" mincount="1" maxcount="1" probability="0.024" />
+        <SpawnItem identifier="sprayer" spawnposition="SameInventory" mincount="1" maxcount="1" probability="0.06" />
+        <SpawnItem identifier="screwdriver" spawnposition="SameInventory" mincount="1" maxcount="1" probability="0.12" />
+        <SpawnItem identifier="wrench" spawnposition="SameInventory" mincount="1" maxcount="1" probability="0.12" />
+        <SpawnItem identifier="crowbar" spawnposition="SameInventory" mincount="1" maxcount="1" probability="0.12" />
+        <SpawnItem identifier="flashlight" spawnposition="SameInventory" mincount="1" maxcount="1" probability="0.06" />
+        <SpawnItem identifier="flare" spawnposition="SameInventory" mincount="1" maxcount="1" probability="0.06" />
+        <SpawnItem identifier="alienflare" spawnposition="SameInventory" mincount="1" maxcount="1" probability="0.012" />
+        <SpawnItem identifier="oxygentank" spawnposition="SameInventory" mincount="1" maxcount="3" probability="0.12" />
+        <SpawnItem identifier="oxygenitetank" spawnposition="SameInventory" mincount="1" maxcount="1" probability="0.012" />
+        <SpawnItem identifier="redpaint" spawnposition="SameInventory" mincount="1" maxcount="1" probability="0.12" />
+        <SpawnItem identifier="greenpaint" spawnposition="SameInventory" mincount="1" maxcount="1" probability="0.12" />
+        <SpawnItem identifier="bluepaint" spawnposition="SameInventory" mincount="1" maxcount="1" probability="0.12" />
+        <SpawnItem identifier="blackpaint" spawnposition="SameInventory" mincount="1" maxcount="1" probability="0.12" />
+        <SpawnItem identifier="whitepaint" spawnposition="SameInventory" mincount="1" maxcount="1" probability="0.12" />
+        <SpawnItem identifier="flamerunique" spawnposition="SameInventory" mincount="1" maxcount="1" probability="0.024" />
+        <SpawnItem identifier="compoundn" spawnposition="SameInventory" mincount="1" maxcount="1" probability="0.012" />
+        <SpawnItem identifier="volatilecompoundn" spawnposition="SameInventory" mincount="1" maxcount="1" probability="0.012" />
+        <SpawnItem identifier="nitroglycerin" spawnposition="SameInventory" mincount="1" maxcount="1" probability="0.012" />
+        <SpawnItem identifier="divingknife" spawnposition="SameInventory" mincount="1" maxcount="1" probability="0.06" />
+        <SpawnItem identifier="peanutegg" spawnposition="SameInventory" mincount="1" maxcount="1" probability="0.06" />
+        <SpawnItem identifier="psilotoadegg" spawnposition="SameInventory" mincount="1" maxcount="1" probability="0.06" />
+        <SpawnItem identifier="orangeboyegg" spawnposition="SameInventory" mincount="1" maxcount="1" probability="0.06" />
+        <SpawnItem identifier="balloonegg" spawnposition="SameInventory" mincount="1" maxcount="1" probability="0.06" />
+        <SpawnItem identifier="creepingorangevineseed" spawnposition="SameInventory" mincount="1" maxcount="1" probability="0.12" />
+        <SpawnItem identifier="tobaccovineseed" spawnposition="SameInventory" mincount="1" maxcount="1" probability="0.12" />
+        <SpawnItem identifier="saltvineseed" spawnposition="SameInventory" mincount="1" maxcount="1" probability="0.12" />
+        <SpawnItem identifier="raptorbaneseed" spawnposition="SameInventory" mincount="1" maxcount="1" probability="0.12" />
+        <SpawnItem identifier="smallplanter" spawnposition="SameInventory" mincount="1" maxcount="1" probability="0.12" />
+        <SpawnItem identifier="largeplanter" spawnposition="SameInventory" mincount="1" maxcount="1" probability="0.12" />
+        <SpawnItem identifier="wateringcan" spawnposition="SameInventory" mincount="1" maxcount="1" probability="0.12" />
+        <SpawnItem identifier="fertilizer" spawnposition="SameInventory" mincount="1" maxcount="1" probability="0.12" />
+        <SpawnItem identifier="seedbag" spawnposition="SameInventory" mincount="1" maxcount="1" probability="0.12" />
+        <Remove />
+      </StatusEffect>
+    </Pickable>
+  </Item>
+  <Item identifier="mixutineasy_loot_piratetoxcab" name="Bonus loot" description="" category="Misc" tags="smallitem" hideinmenus="true" scale="0.5" maxstacksize="1">
+    <PreferredContainer secondary="piratetoxcab" amount="1" spawnprobability="1" />
+    <Sprite texture="Content/Items/InventoryIconAtlas2.png" sourcerect="576,128,64,64" origin="0.5,0.5" />
+    <Body width="30" height="30" density="15" />
+    <Pickable slots="Any">
+      <StatusEffect type="Always" target="This" oneshot="true" disabledeltatime="true">
+        <SpawnItem identifier="morbusine" spawnposition="SameInventory" mincount="1" maxcount="1" probability="0.024" />
+        <SpawnItem identifier="chloralhydrate" spawnposition="SameInventory" mincount="1" maxcount="1" probability="0.12" />
+        <SpawnItem identifier="cyanide" spawnposition="SameInventory" mincount="1" maxcount="1" probability="0.06" />
+        <SpawnItem identifier="radiotoxin" spawnposition="SameInventory" mincount="1" maxcount="1" probability="0.06" />
+        <SpawnItem identifier="sufforin" spawnposition="SameInventory" mincount="1" maxcount="1" probability="0.06" />
+        <SpawnItem identifier="deliriumine" spawnposition="SameInventory" mincount="1" maxcount="1" probability="0.06" />
+        <SpawnItem identifier="paralyzant" spawnposition="SameInventory" mincount="1" maxcount="1" probability="0.06" />
+        <SpawnItem identifier="raptorbaneextract" spawnposition="SameInventory" mincount="1" maxcount="1" probability="0.06" />
+        <SpawnItem identifier="hallucinogenicbufotoxin" spawnposition="SameInventory" mincount="1" maxcount="1" probability="0.06" />
+        <SpawnItem identifier="sulphuricacid" spawnposition="SameInventory" mincount="1" maxcount="1" probability="0.3" />
+        <SpawnItem identifier="europabrew" spawnposition="SameInventory" mincount="1" maxcount="1" probability="0.06" />
+        <Remove />
+      </StatusEffect>
+    </Pickable>
+  </Item>
+  <Item identifier="mixutineasy_loot_ruinstorage" name="Bonus loot" description="" category="Misc" tags="smallitem" hideinmenus="true" scale="0.5" maxstacksize="1">
+    <PreferredContainer secondary="ruinstorage" amount="1" spawnprobability="1" />
+    <Sprite texture="Content/Items/InventoryIconAtlas2.png" sourcerect="576,128,64,64" origin="0.5,0.5" />
+    <Body width="30" height="30" density="15" />
+    <Pickable slots="Any">
+      <StatusEffect type="Always" target="This" oneshot="true" disabledeltatime="true">
+        <SpawnItem identifier="alientrinket1" spawnposition="SameInventory" mincount="1" maxcount="1" probability="0.12" />
+        <SpawnItem identifier="alientrinket2" spawnposition="SameInventory" mincount="1" maxcount="1" probability="0.12" />
+        <SpawnItem identifier="alientrinket3" spawnposition="SameInventory" mincount="1" maxcount="1" probability="0.12" />
+        <SpawnItem identifier="oxygeniteshard" spawnposition="SameInventory" mincount="1" maxcount="1" probability="0.12" />
+        <SpawnItem identifier="sulphuriteshard" spawnposition="SameInventory" mincount="1" maxcount="1" probability="0.12" />
+        <SpawnItem identifier="alienpistol" spawnposition="SameInventory" mincount="1" maxcount="1" probability="0.024" />
+        <SpawnItem identifier="alienpowercell" spawnposition="SameInventory" mincount="1" maxcount="1" probability="0.12" />
+        <SpawnItem identifier="alientranslator" spawnposition="SameInventory" mincount="1" maxcount="1" probability="0.024" />
+        <SpawnItem identifier="incendium" spawnposition="SameInventory" mincount="1" maxcount="1" probability="0.12" />
+        <SpawnItem identifier="fulgurium" spawnposition="SameInventory" mincount="1" maxcount="1" probability="0.12" />
+        <SpawnItem identifier="physicorium" spawnposition="SameInventory" mincount="1" maxcount="1" probability="0.12" />
+        <SpawnItem identifier="dementonite" spawnposition="SameInventory" mincount="1" maxcount="1" probability="0.12" />
+        <SpawnItem identifier="alienblueprint" spawnposition="SameInventory" mincount="1" maxcount="1" probability="0.012" />
+        <SpawnItem identifier="alienphysicoriumammoblueprint" spawnposition="SameInventory" mincount="1" maxcount="1" probability="0.012" />
+        <SpawnItem identifier="aliengravityammoblueprint" spawnposition="SameInventory" mincount="1" maxcount="1" probability="0.012" />
+        <SpawnItem identifier="alienincendiumblueprint" spawnposition="SameInventory" mincount="1" maxcount="1" probability="0.012" />
+        <SpawnItem identifier="alienflare" spawnposition="SameInventory" mincount="1" maxcount="3" probability="0.12" />
+        <SpawnItem identifier="alienspear" spawnposition="SameInventory" mincount="1" maxcount="3" probability="0.12" />
+        <Remove />
+      </StatusEffect>
+    </Pickable>
+  </Item>
+  <Item identifier="mixutineasy_loot_ruinstoragelarge" name="Bonus loot" description="" category="Misc" tags="smallitem" hideinmenus="true" scale="0.5" maxstacksize="1">
+    <PreferredContainer secondary="ruinstoragelarge" amount="1" spawnprobability="1" />
+    <Sprite texture="Content/Items/InventoryIconAtlas2.png" sourcerect="576,128,64,64" origin="0.5,0.5" />
+    <Body width="30" height="30" density="15" />
+    <Pickable slots="Any">
+      <StatusEffect type="Always" target="This" oneshot="true" disabledeltatime="true">
+        <SpawnItem identifier="alientrinket1" spawnposition="SameInventory" mincount="2" maxcount="4" probability="0.48" />
+        <SpawnItem identifier="alientrinket2" spawnposition="SameInventory" mincount="2" maxcount="4" probability="0.48" />
+        <SpawnItem identifier="alientrinket3" spawnposition="SameInventory" mincount="2" maxcount="4" probability="0.48" />
+        <SpawnItem identifier="oxygeniteshard" spawnposition="SameInventory" mincount="1" maxcount="2" probability="0.24" />
+        <SpawnItem identifier="sulphuriteshard" spawnposition="SameInventory" mincount="1" maxcount="2" probability="0.24" />
+        <SpawnItem identifier="alienpistol" spawnposition="SameInventory" mincount="1" maxcount="1" probability="0.12" />
+        <SpawnItem identifier="ancientweapon" spawnposition="SameInventory" mincount="1" maxcount="1" probability="0.03" />
+        <SpawnItem identifier="alienpowercell" spawnposition="SameInventory" mincount="1" maxcount="2" probability="0.24" />
+        <SpawnItem identifier="alientranslator" spawnposition="SameInventory" mincount="1" maxcount="1" probability="0.06" />
+        <SpawnItem identifier="aliencircuitry" spawnposition="SameInventory" mincount="3" maxcount="4" probability="0.18" />
+        <SpawnItem identifier="geneticmaterial_unresearched" spawnposition="SameInventory" mincount="2" maxcount="3" probability="0.12" />
+        <SpawnItem identifier="incendium" spawnposition="SameInventory" mincount="1" maxcount="2" probability="0.12" />
+        <SpawnItem identifier="fulgurium" spawnposition="SameInventory" mincount="1" maxcount="2" probability="0.12" />
+        <SpawnItem identifier="physicorium" spawnposition="SameInventory" mincount="1" maxcount="2" probability="0.12" />
+        <SpawnItem identifier="dementonite" spawnposition="SameInventory" mincount="1" maxcount="2" probability="0.12" />
+        <SpawnItem identifier="titanite" spawnposition="SameInventory" mincount="1" maxcount="2" probability="0.18" />
+        <SpawnItem identifier="brockite" spawnposition="SameInventory" mincount="1" maxcount="2" probability="0.18" />
+        <SpawnItem identifier="amblygonite" spawnposition="SameInventory" mincount="1" maxcount="2" probability="0.18" />
+        <SpawnItem identifier="mindwipe" spawnposition="SameInventory" mincount="1" maxcount="1" probability="0.036" />
+        <SpawnItem identifier="alienblueprint" spawnposition="SameInventory" mincount="1" maxcount="1" probability="0.048" />
+        <SpawnItem identifier="alienphysicoriumammoblueprint" spawnposition="SameInventory" mincount="1" maxcount="1" probability="0.048" />
+        <SpawnItem identifier="aliengravityammoblueprint" spawnposition="SameInventory" mincount="1" maxcount="1" probability="0.048" />
+        <SpawnItem identifier="alienincendiumblueprint" spawnposition="SameInventory" mincount="1" maxcount="1" probability="0.048" />
+        <SpawnItem identifier="alienflare" spawnposition="SameInventory" mincount="1" maxcount="3" probability="0.18" />
+        <SpawnItem identifier="alienspear" spawnposition="SameInventory" mincount="6" maxcount="6" probability="0.12" />
+        <Remove />
+      </StatusEffect>
+    </Pickable>
+  </Item>
+  <Item identifier="mixutineasy_loot_ruinstoragesmall" name="Bonus loot" description="" category="Misc" tags="smallitem" hideinmenus="true" scale="0.5" maxstacksize="1">
+    <PreferredContainer secondary="ruinstoragesmall" amount="1" spawnprobability="1" />
+    <Sprite texture="Content/Items/InventoryIconAtlas2.png" sourcerect="576,128,64,64" origin="0.5,0.5" />
+    <Body width="30" height="30" density="15" />
+    <Pickable slots="Any">
+      <StatusEffect type="Always" target="This" oneshot="true" disabledeltatime="true">
+        <SpawnItem identifier="alientrinket1" spawnposition="SameInventory" mincount="1" maxcount="1" probability="0.12" />
+        <SpawnItem identifier="alientrinket2" spawnposition="SameInventory" mincount="1" maxcount="1" probability="0.12" />
+        <SpawnItem identifier="alientrinket3" spawnposition="SameInventory" mincount="1" maxcount="1" probability="0.12" />
+        <SpawnItem identifier="oxygeniteshard" spawnposition="SameInventory" mincount="1" maxcount="1" probability="0.12" />
+        <SpawnItem identifier="sulphuriteshard" spawnposition="SameInventory" mincount="1" maxcount="1" probability="0.12" />
+        <SpawnItem identifier="alienpistol" spawnposition="SameInventory" mincount="1" maxcount="1" probability="0.024" />
+        <SpawnItem identifier="alienpowercell" spawnposition="SameInventory" mincount="1" maxcount="1" probability="0.12" />
+        <SpawnItem identifier="alientranslator" spawnposition="SameInventory" mincount="1" maxcount="1" probability="0.024" />
+        <SpawnItem identifier="incendium" spawnposition="SameInventory" mincount="1" maxcount="1" probability="0.12" />
+        <SpawnItem identifier="fulgurium" spawnposition="SameInventory" mincount="1" maxcount="1" probability="0.12" />
+        <SpawnItem identifier="physicorium" spawnposition="SameInventory" mincount="1" maxcount="1" probability="0.12" />
+        <SpawnItem identifier="dementonite" spawnposition="SameInventory" mincount="1" maxcount="1" probability="0.12" />
+        <SpawnItem identifier="alienblueprint" spawnposition="SameInventory" mincount="1" maxcount="1" probability="0.012" />
+        <SpawnItem identifier="alienphysicoriumammoblueprint" spawnposition="SameInventory" mincount="1" maxcount="1" probability="0.012" />
+        <SpawnItem identifier="aliengravityammoblueprint" spawnposition="SameInventory" mincount="1" maxcount="1" probability="0.012" />
+        <SpawnItem identifier="alienincendiumblueprint" spawnposition="SameInventory" mincount="1" maxcount="1" probability="0.012" />
+        <SpawnItem identifier="alienflare" spawnposition="SameInventory" mincount="1" maxcount="3" probability="0.12" />
+        <SpawnItem identifier="alienspear" spawnposition="SameInventory" mincount="1" maxcount="3" probability="0.12" />
+        <Remove />
+      </StatusEffect>
+    </Pickable>
+  </Item>
+  <Item identifier="mixutineasy_loot_ruintreasure" name="Bonus loot" description="" category="Misc" tags="smallitem" hideinmenus="true" scale="0.5" maxstacksize="1">
+    <PreferredContainer secondary="ruintreasure" amount="1" spawnprobability="1" />
+    <Sprite texture="Content/Items/InventoryIconAtlas2.png" sourcerect="576,128,64,64" origin="0.5,0.5" />
+    <Body width="30" height="30" density="15" />
+    <Pickable slots="Any">
+      <StatusEffect type="Always" target="This" oneshot="true" disabledeltatime="true">
+        <SpawnItem identifier="oxygeniteshard" spawnposition="SameInventory" mincount="2" maxcount="3" probability="0.3" />
+        <SpawnItem identifier="sulphuriteshard" spawnposition="SameInventory" mincount="2" maxcount="3" probability="0.3" />
+        <SpawnItem identifier="alienpistol" spawnposition="SameInventory" mincount="1" maxcount="1" probability="0.18" />
+        <SpawnItem identifier="ancientweapon" spawnposition="SameInventory" mincount="1" maxcount="1" probability="0.03" />
+        <SpawnItem identifier="alienpowercell" spawnposition="SameInventory" mincount="2" maxcount="3" probability="0.3" />
+        <SpawnItem identifier="incendium" spawnposition="SameInventory" mincount="1" maxcount="3" probability="0.24" />
+        <SpawnItem identifier="fulgurium" spawnposition="SameInventory" mincount="1" maxcount="3" probability="0.24" />
+        <SpawnItem identifier="physicorium" spawnposition="SameInventory" mincount="1" maxcount="3" probability="0.24" />
+        <SpawnItem identifier="dementonite" spawnposition="SameInventory" mincount="1" maxcount="3" probability="0.24" />
+        <SpawnItem identifier="titanite" spawnposition="SameInventory" mincount="1" maxcount="3" probability="0.3" />
+        <SpawnItem identifier="brockite" spawnposition="SameInventory" mincount="1" maxcount="3" probability="0.3" />
+        <SpawnItem identifier="amblygonite" spawnposition="SameInventory" mincount="1" maxcount="3" probability="0.3" />
+        <SpawnItem identifier="mindwipe" spawnposition="SameInventory" mincount="1" maxcount="1" probability="0.12" />
+        <SpawnItem identifier="alienblueprint" spawnposition="SameInventory" mincount="1" maxcount="1" probability="0.12" />
+        <SpawnItem identifier="alienphysicoriumammoblueprint" spawnposition="SameInventory" mincount="1" maxcount="1" probability="0.12" />
+        <SpawnItem identifier="aliengravityammoblueprint" spawnposition="SameInventory" mincount="1" maxcount="1" probability="0.12" />
+        <SpawnItem identifier="alienincendiumblueprint" spawnposition="SameInventory" mincount="1" maxcount="1" probability="0.12" />
+        <SpawnItem identifier="alienspear" spawnposition="SameInventory" mincount="6" maxcount="6" probability="0.15" />
+        <Remove />
+      </StatusEffect>
+    </Pickable>
+  </Item>
+  <Item identifier="mixutineasy_loot_wreckarmcab" name="Bonus loot" description="" category="Misc" tags="smallitem" hideinmenus="true" scale="0.5" maxstacksize="1">
+    <PreferredContainer secondary="wreckarmcab" amount="1" spawnprobability="1" />
+    <Sprite texture="Content/Items/InventoryIconAtlas2.png" sourcerect="576,128,64,64" origin="0.5,0.5" />
+    <Body width="30" height="30" density="15" />
+    <Pickable slots="Any">
+      <StatusEffect type="Always" target="This" oneshot="true" disabledeltatime="true">
+        <SpawnItem identifier="bodyarmor" spawnposition="SameInventory" mincount="1" maxcount="1" probability="0.06" />
+        <SpawnItem identifier="ballistichelmet1" spawnposition="SameInventory" mincount="1" maxcount="1" probability="0.06" />
+        <SpawnItem identifier="ballistichelmet2" spawnposition="SameInventory" mincount="1" maxcount="1" probability="0.06" />
+        <SpawnItem identifier="ballistichelmet3" spawnposition="SameInventory" mincount="1" maxcount="1" probability="0.06" />
+        <SpawnItem identifier="handcuffs" spawnposition="SameInventory" mincount="1" maxcount="1" probability="0.06" />
+        <SpawnItem identifier="toyhammer" spawnposition="SameInventory" mincount="1" maxcount="1" probability="0.072" />
+        <SpawnItem identifier="syringegun" spawnposition="SameInventory" mincount="1" maxcount="1" probability="0.06" />
+        <SpawnItem identifier="flamerunique" spawnposition="SameInventory" mincount="1" maxcount="1" probability="0.06" />
+        <SpawnItem identifier="uex" spawnposition="SameInventory" mincount="1" maxcount="1" probability="0.12" />
+        <SpawnItem identifier="c4block" spawnposition="SameInventory" mincount="1" maxcount="1" probability="0.06" />
+        <SpawnItem identifier="ic4block" spawnposition="SameInventory" mincount="1" maxcount="1" probability="0.024" />
+        <SpawnItem identifier="detonator" spawnposition="SameInventory" mincount="1" maxcount="1" probability="0.06" />
+        <SpawnItem identifier="timeddetonator" spawnposition="SameInventory" mincount="1" maxcount="1" probability="0.012" />
+        <SpawnItem identifier="spear" spawnposition="SameInventory" mincount="1" maxcount="3" probability="0.12" />
+        <SpawnItem identifier="explosivespear" spawnposition="SameInventory" mincount="1" maxcount="6" probability="0.12" />
+        <SpawnItem identifier="harpoongun" spawnposition="SameInventory" mincount="1" maxcount="1" probability="0.12" />
+        <SpawnItem identifier="revolverround" spawnposition="SameInventory" mincount="1" maxcount="3" probability="0.15" />
+        <SpawnItem identifier="stungrenade" spawnposition="SameInventory" mincount="1" maxcount="3" probability="0.12" />
+        <SpawnItem identifier="empgrenade" spawnposition="SameInventory" mincount="1" maxcount="2" probability="0.12" />
+        <SpawnItem identifier="fraggrenade" spawnposition="SameInventory" mincount="1" maxcount="2" probability="0.12" />
+        <SpawnItem identifier="incendiumgrenade" spawnposition="SameInventory" mincount="1" maxcount="2" probability="0.06" />
+        <SpawnItem identifier="stunbaton" spawnposition="SameInventory" mincount="1" maxcount="1" probability="0.12" />
+        <SpawnItem identifier="divingknife" spawnposition="SameInventory" mincount="1" maxcount="1" probability="0.15" />
+        <SpawnItem identifier="40mmgrenade" spawnposition="SameInventory" mincount="1" maxcount="2" probability="0.12" />
+        <SpawnItem identifier="40mmstungrenade" spawnposition="SameInventory" mincount="1" maxcount="3" probability="0.12" />
+        <SpawnItem identifier="shotgunshell" spawnposition="SameInventory" mincount="1" maxcount="3" probability="0.12" />
+        <SpawnItem identifier="shotgunshellblunt" spawnposition="SameInventory" mincount="1" maxcount="3" probability="0.12" />
+        <SpawnItem identifier="stungun" spawnposition="SameInventory" mincount="1" maxcount="1" probability="0.12" />
+        <SpawnItem identifier="stungundart" spawnposition="SameInventory" mincount="1" maxcount="3" probability="0.12" />
+        <SpawnItem identifier="spearunique" spawnposition="SameInventory" mincount="6" maxcount="6" probability="0.06" />
+        <SpawnItem identifier="riflebullet" spawnposition="SameInventory" mincount="1" maxcount="3" probability="0.12" />
+        <SpawnItem identifier="harpooncoilrifle" spawnposition="SameInventory" mincount="1" maxcount="1" probability="0.012" />
+        <SpawnItem identifier="makeshiftarmor" spawnposition="SameInventory" mincount="1" maxcount="1" probability="0.012" />
+        <SpawnItem identifier="ironhelmet" spawnposition="SameInventory" mincount="1" maxcount="1" probability="0.012" />
+        <SpawnItem identifier="chemgrenade" spawnposition="SameInventory" mincount="1" maxcount="2" probability="0.06" />
+        <Remove />
+      </StatusEffect>
+    </Pickable>
+  </Item>
+  <Item identifier="mixutineasy_loot_wreckcrewcab" name="Bonus loot" description="" category="Misc" tags="smallitem" hideinmenus="true" scale="0.5" maxstacksize="1">
+    <PreferredContainer secondary="wreckcrewcab" amount="1" spawnprobability="1" />
+    <Sprite texture="Content/Items/InventoryIconAtlas2.png" sourcerect="576,128,64,64" origin="0.5,0.5" />
+    <Body width="30" height="30" density="15" />
+    <Pickable slots="Any">
+      <StatusEffect type="Always" target="This" oneshot="true" disabledeltatime="true">
+        <SpawnItem identifier="baseballcap" spawnposition="SameInventory" mincount="1" maxcount="1" probability="0.024" />
+        <SpawnItem identifier="commonerclothes1" spawnposition="SameInventory" mincount="1" maxcount="1" probability="0.024" />
+        <SpawnItem identifier="commonerclothes2" spawnposition="SameInventory" mincount="1" maxcount="1" probability="0.024" />
+        <SpawnItem identifier="commonerclothes3" spawnposition="SameInventory" mincount="1" maxcount="1" probability="0.024" />
+        <SpawnItem identifier="commonerclothes4" spawnposition="SameInventory" mincount="1" maxcount="1" probability="0.024" />
+        <SpawnItem identifier="commonerclothes5" spawnposition="SameInventory" mincount="1" maxcount="1" probability="0.024" />
+        <SpawnItem identifier="crewchiefclothes" spawnposition="SameInventory" mincount="1" maxcount="1" probability="0.024" />
+        <SpawnItem identifier="medicalofficerclothes" spawnposition="SameInventory" mincount="1" maxcount="1" probability="0.024" />
+        <SpawnItem identifier="minerclothes" spawnposition="SameInventory" mincount="1" maxcount="1" probability="0.024" />
+        <SpawnItem identifier="quartermasterclothes" spawnposition="SameInventory" mincount="1" maxcount="1" probability="0.024" />
+        <SpawnItem identifier="researcherclothes" spawnposition="SameInventory" mincount="1" maxcount="1" probability="0.024" />
+        <SpawnItem identifier="securitypatrolclothes" spawnposition="SameInventory" mincount="1" maxcount="1" probability="0.024" />
+        <SpawnItem identifier="administratorclothes" spawnposition="SameInventory" mincount="1" maxcount="1" probability="0.024" />
+        <SpawnItem identifier="cymbals" spawnposition="SameInventory" mincount="1" maxcount="1" probability="0.012" />
+        <SpawnItem identifier="bananapeel" spawnposition="SameInventory" mincount="1" maxcount="1" probability="0.012" />
+        <SpawnItem identifier="bananapeelprojectile" spawnposition="SameInventory" mincount="1" maxcount="1" probability="0.012" />
+        <SpawnItem identifier="bikehorn" spawnposition="SameInventory" mincount="1" maxcount="1" probability="0.06" />
+        <SpawnItem identifier="harmonica" spawnposition="SameInventory" mincount="1" maxcount="1" probability="0.12" />
+        <SpawnItem identifier="accordion" spawnposition="SameInventory" mincount="1" maxcount="1" probability="0.12" />
+        <SpawnItem identifier="captainspipe" spawnposition="SameInventory" mincount="1" maxcount="1" probability="0.12" />
+        <SpawnItem identifier="pipetobacco" spawnposition="SameInventory" mincount="1" maxcount="1" probability="0.12" />
+        <SpawnItem identifier="wateringcan" spawnposition="SameInventory" mincount="1" maxcount="1" probability="0.12" />
+        <SpawnItem identifier="fertilizer" spawnposition="SameInventory" mincount="1" maxcount="1" probability="0.12" />
+        <SpawnItem identifier="seedbag" spawnposition="SameInventory" mincount="1" maxcount="1" probability="0.12" />
+        <Remove />
+      </StatusEffect>
+    </Pickable>
+  </Item>
+  <Item identifier="mixutineasy_loot_wreckdivingcab" name="Bonus loot" description="" category="Misc" tags="smallitem" hideinmenus="true" scale="0.5" maxstacksize="1">
+    <PreferredContainer secondary="wreckdivingcab" amount="1" spawnprobability="1" />
+    <Sprite texture="Content/Items/InventoryIconAtlas2.png" sourcerect="576,128,64,64" origin="0.5,0.5" />
+    <Body width="30" height="30" density="15" />
+    <Pickable slots="Any">
+      <StatusEffect type="Always" target="This" oneshot="true" disabledeltatime="true">
+        <SpawnItem identifier="underwaterscooter" spawnposition="SameInventory" mincount="1" maxcount="1" probability="0.06" />
+        <SpawnItem identifier="plasmacutter" spawnposition="SameInventory" mincount="1" maxcount="1" probability="0.06" />
+        <SpawnItem identifier="handheldsonar" spawnposition="SameInventory" mincount="1" maxcount="1" probability="0.06" />
+        <SpawnItem identifier="sonarbeacon" spawnposition="SameInventory" mincount="1" maxcount="1" probability="0.06" />
+        <Remove />
+      </StatusEffect>
+    </Pickable>
+  </Item>
+  <Item identifier="mixutineasy_loot_wreckengcab" name="Bonus loot" description="" category="Misc" tags="smallitem" hideinmenus="true" scale="0.5" maxstacksize="1">
+    <PreferredContainer secondary="wreckengcab" amount="1" spawnprobability="1" />
+    <Sprite texture="Content/Items/InventoryIconAtlas2.png" sourcerect="576,128,64,64" origin="0.5,0.5" />
+    <Body width="30" height="30" density="15" />
+    <Pickable slots="Any">
+      <StatusEffect type="Always" target="This" oneshot="true" disabledeltatime="true">
+        <SpawnItem identifier="batterycell" spawnposition="SameInventory" mincount="1" maxcount="2" probability="0.12" />
+        <SpawnItem identifier="fulguriumbatterycell" spawnposition="SameInventory" mincount="1" maxcount="1" probability="0.06" />
+        <SpawnItem identifier="wire" spawnposition="SameInventory" mincount="1" maxcount="1" probability="0.12" />
+        <SpawnItem identifier="redwire" spawnposition="SameInventory" mincount="1" maxcount="1" probability="0.12" />
+        <SpawnItem identifier="bluewire" spawnposition="SameInventory" mincount="1" maxcount="1" probability="0.12" />
+        <SpawnItem identifier="orangewire" spawnposition="SameInventory" mincount="1" maxcount="1" probability="0.12" />
+        <SpawnItem identifier="greenwire" spawnposition="SameInventory" mincount="1" maxcount="1" probability="0.12" />
+        <SpawnItem identifier="blackwire" spawnposition="SameInventory" mincount="1" maxcount="1" probability="0.12" />
+        <SpawnItem identifier="brownwire" spawnposition="SameInventory" mincount="1" maxcount="1" probability="0.12" />
+        <SpawnItem identifier="fpgacircuit" spawnposition="SameInventory" mincount="1" maxcount="1" probability="0.06" />
+        <SpawnItem identifier="andcomponent" spawnposition="SameInventory" mincount="1" maxcount="1" probability="0.06" />
+        <SpawnItem identifier="equalscomponent" spawnposition="SameInventory" mincount="1" maxcount="1" probability="0.06" />
+        <SpawnItem identifier="greatercomponent" spawnposition="SameInventory" mincount="1" maxcount="1" probability="0.06" />
+        <SpawnItem identifier="addercomponent" spawnposition="SameInventory" mincount="1" maxcount="1" probability="0.06" />
+        <SpawnItem identifier="colorcomponent" spawnposition="SameInventory" mincount="1" maxcount="1" probability="0.06" />
+        <SpawnItem identifier="subtractcomponent" spawnposition="SameInventory" mincount="1" maxcount="1" probability="0.06" />
+        <SpawnItem identifier="multiplycomponent" spawnposition="SameInventory" mincount="1" maxcount="1" probability="0.06" />
+        <SpawnItem identifier="dividecomponent" spawnposition="SameInventory" mincount="1" maxcount="1" probability="0.06" />
+        <SpawnItem identifier="powcomponent" spawnposition="SameInventory" mincount="1" maxcount="1" probability="0.06" />
+        <SpawnItem identifier="orcomponent" spawnposition="SameInventory" mincount="1" maxcount="1" probability="0.06" />
+        <SpawnItem identifier="xorcomponent" spawnposition="SameInventory" mincount="1" maxcount="1" probability="0.06" />
+        <SpawnItem identifier="notcomponent" spawnposition="SameInventory" mincount="1" maxcount="1" probability="0.06" />
+        <SpawnItem identifier="concatcomponent" spawnposition="SameInventory" mincount="1" maxcount="1" probability="0.06" />
+        <SpawnItem identifier="sincomponent" spawnposition="SameInventory" mincount="1" maxcount="1" probability="0.06" />
+        <SpawnItem identifier="coscomponent" spawnposition="SameInventory" mincount="1" maxcount="1" probability="0.06" />
+        <SpawnItem identifier="tancomponent" spawnposition="SameInventory" mincount="1" maxcount="1" probability="0.06" />
+        <SpawnItem identifier="asincomponent" spawnposition="SameInventory" mincount="1" maxcount="1" probability="0.06" />
+        <SpawnItem identifier="acoscomponent" spawnposition="SameInventory" mincount="1" maxcount="1" probability="0.06" />
+        <SpawnItem identifier="atancomponent" spawnposition="SameInventory" mincount="1" maxcount="1" probability="0.06" />
+        <SpawnItem identifier="roundcomponent" spawnposition="SameInventory" mincount="1" maxcount="1" probability="0.06" />
+        <SpawnItem identifier="ceilcomponent" spawnposition="SameInventory" mincount="1" maxcount="1" probability="0.06" />
+        <SpawnItem identifier="floorcomponent" spawnposition="SameInventory" mincount="1" maxcount="1" probability="0.06" />
+        <SpawnItem identifier="factorialcomponent" spawnposition="SameInventory" mincount="1" maxcount="1" probability="0.06" />
+        <SpawnItem identifier="abscomponent" spawnposition="SameInventory" mincount="1" maxcount="1" probability="0.06" />
+        <SpawnItem identifier="squarerootcomponent" spawnposition="SameInventory" mincount="1" maxcount="1" probability="0.06" />
+        <SpawnItem identifier="modulocomponent" spawnposition="SameInventory" mincount="1" maxcount="1" probability="0.06" />
+        <SpawnItem identifier="relaycomponent" spawnposition="SameInventory" mincount="1" maxcount="1" probability="0.06" />
+        <SpawnItem identifier="delaycomponent" spawnposition="SameInventory" mincount="1" maxcount="1" probability="0.06" />
+        <SpawnItem identifier="memorycomponent" spawnposition="SameInventory" mincount="1" maxcount="1" probability="0.06" />
+        <SpawnItem identifier="lightcomponent" spawnposition="SameInventory" mincount="1" maxcount="1" probability="0.06" />
+        <SpawnItem identifier="lightcomponent90" spawnposition="SameInventory" mincount="1" maxcount="1" probability="0.06" />
+        <SpawnItem identifier="lightcomponentround" spawnposition="SameInventory" mincount="1" maxcount="1" probability="0.06" />
+        <SpawnItem identifier="oxygendetector" spawnposition="SameInventory" mincount="1" maxcount="1" probability="0.06" />
+        <SpawnItem identifier="waterdetector" spawnposition="SameInventory" mincount="1" maxcount="1" probability="0.06" />
+        <SpawnItem identifier="smokedetector" spawnposition="SameInventory" mincount="1" maxcount="1" probability="0.06" />
+        <SpawnItem identifier="motiondetector" spawnposition="SameInventory" mincount="1" maxcount="1" probability="0.06" />
+        <SpawnItem identifier="signalcheckcomponent" spawnposition="SameInventory" mincount="1" maxcount="1" probability="0.06" />
+        <SpawnItem identifier="regexcomponent" spawnposition="SameInventory" mincount="1" maxcount="1" probability="0.06" />
+        <SpawnItem identifier="oscillator" spawnposition="SameInventory" mincount="1" maxcount="1" probability="0.06" />
+        <SpawnItem identifier="wificomponent" spawnposition="SameInventory" mincount="1" maxcount="1" probability="0.06" />
+        <SpawnItem identifier="multiplexercomponent" spawnposition="SameInventory" mincount="1" maxcount="1" probability="0.06" />
+        <SpawnItem identifier="demultiplexercomponent" spawnposition="SameInventory" mincount="1" maxcount="1" probability="0.06" />
+        <SpawnItem identifier="emergencysiren" spawnposition="SameInventory" mincount="1" maxcount="1" probability="0.06" />
+        <SpawnItem identifier="alarmbuzzer" spawnposition="SameInventory" mincount="1" maxcount="1" probability="0.06" />
+        <SpawnItem identifier="electriciansgoggles" spawnposition="SameInventory" mincount="1" maxcount="1" probability="0.036" />
+        <SpawnItem identifier="machinepistolblueprint" spawnposition="SameInventory" mincount="1" maxcount="1" probability="0.036" />
+        <SpawnItem identifier="rifleblueprint" spawnposition="SameInventory" mincount="1" maxcount="1" probability="0.036" />
+        <SpawnItem identifier="advancedsyringegunblueprint" spawnposition="SameInventory" mincount="1" maxcount="1" probability="0.012" />
+        <SpawnItem identifier="clowncrateblueprint" spawnposition="SameInventory" mincount="1" maxcount="1" probability="0.012" />
+        <SpawnItem identifier="weldingtool" spawnposition="SameInventory" mincount="1" maxcount="1" probability="0.12" />
+        <SpawnItem identifier="weldingfueltank" spawnposition="SameInventory" mincount="1" maxcount="3" probability="0.12" />
+        <SpawnItem identifier="incendiumfueltank" spawnposition="SameInventory" mincount="1" maxcount="1" probability="0.06" />
+        <SpawnItem identifier="sprayer" spawnposition="SameInventory" mincount="1" maxcount="1" probability="0.12" />
+        <SpawnItem identifier="screwdriver" spawnposition="SameInventory" mincount="1" maxcount="1" probability="0.3" />
+        <SpawnItem identifier="wrench" spawnposition="SameInventory" mincount="1" maxcount="1" probability="0.3" />
+        <SpawnItem identifier="crowbar" spawnposition="SameInventory" mincount="1" maxcount="1" probability="0.12" />
+        <SpawnItem identifier="fuelrod" spawnposition="SameInventory" mincount="1" maxcount="1" probability="0.06" />
+        <SpawnItem identifier="fulguriumfuelrod" spawnposition="SameInventory" mincount="1" maxcount="1" probability="0.012" />
+        <SpawnItem identifier="thoriumfuelrod" spawnposition="SameInventory" mincount="1" maxcount="1" probability="0.012" />
+        <Remove />
+      </StatusEffect>
+    </Pickable>
+  </Item>
+  <Item identifier="mixutineasy_loot_wreckmedcab" name="Bonus loot" description="" category="Misc" tags="smallitem" hideinmenus="true" scale="0.5" maxstacksize="1">
+    <PreferredContainer secondary="wreckmedcab" amount="1" spawnprobability="1" />
+    <Sprite texture="Content/Items/InventoryIconAtlas2.png" sourcerect="576,128,64,64" origin="0.5,0.5" />
+    <Body width="30" height="30" density="15" />
+    <Pickable slots="Any">
+      <StatusEffect type="Always" target="This" oneshot="true" disabledeltatime="true">
+        <SpawnItem identifier="healthscanner" spawnposition="SameInventory" mincount="1" maxcount="1" probability="0.036" />
+        <SpawnItem identifier="woodenleg" spawnposition="SameInventory" mincount="1" maxcount="1" probability="0.024" />
+        <SpawnItem identifier="hook" spawnposition="SameInventory" mincount="1" maxcount="1" probability="0.024" />
+        <SpawnItem identifier="prostheticbasicleg" spawnposition="SameInventory" mincount="1" maxcount="1" probability="0.024" />
+        <SpawnItem identifier="prostheticbasicarm" spawnposition="SameInventory" mincount="1" maxcount="1" probability="0.024" />
+        <SpawnItem identifier="prostheticbikehornarm" spawnposition="SameInventory" mincount="1" maxcount="1" probability="0.024" />
+        <SpawnItem identifier="bonesaw" spawnposition="SameInventory" mincount="0" maxcount="1" probability="0.12" />
+        <SpawnItem identifier="genesplicer" spawnposition="SameInventory" mincount="1" maxcount="1" probability="0.024" />
+        <SpawnItem identifier="geneticmaterial_unresearched" spawnposition="SameInventory" mincount="1" maxcount="1" probability="0.18" />
+        <SpawnItem identifier="antibleeding1" spawnposition="SameInventory" mincount="1" maxcount="2" probability="0.48" />
+        <SpawnItem identifier="antibleeding2" spawnposition="SameInventory" mincount="1" maxcount="2" probability="0.24" />
+        <SpawnItem identifier="antibleeding3" spawnposition="SameInventory" mincount="1" maxcount="1" probability="0.18" />
+        <SpawnItem identifier="antidama1" spawnposition="SameInventory" mincount="1" maxcount="2" probability="0.48" />
+        <SpawnItem identifier="antidama2" spawnposition="SameInventory" mincount="1" maxcount="2" probability="0.24" />
+        <SpawnItem identifier="pomegrenadeextract" spawnposition="SameInventory" mincount="1" maxcount="2" probability="0.12" />
+        <SpawnItem identifier="antibloodloss1" spawnposition="SameInventory" mincount="1" maxcount="3" probability="0.3" />
+        <SpawnItem identifier="antibloodloss2" spawnposition="SameInventory" mincount="1" maxcount="2" probability="0.12" />
+        <SpawnItem identifier="deusizine" spawnposition="SameInventory" mincount="1" maxcount="2" probability="0.12" />
+        <SpawnItem identifier="liquidoxygenite" spawnposition="SameInventory" mincount="1" maxcount="2" probability="0.12" />
+        <SpawnItem identifier="calyxanide" spawnposition="SameInventory" mincount="1" maxcount="1" probability="0.12" />
+        <SpawnItem identifier="antipsychosis" spawnposition="SameInventory" mincount="1" maxcount="1" probability="0.12" />
+        <SpawnItem identifier="antinarc" spawnposition="SameInventory" mincount="1" maxcount="1" probability="0.12" />
+        <SpawnItem identifier="morbusineantidote" spawnposition="SameInventory" mincount="1" maxcount="1" probability="0.12" />
+        <SpawnItem identifier="cyanideantidote" spawnposition="SameInventory" mincount="1" maxcount="1" probability="0.12" />
+        <SpawnItem identifier="sufforinantidote" spawnposition="SameInventory" mincount="1" maxcount="1" probability="0.12" />
+        <SpawnItem identifier="deliriumineantidote" spawnposition="SameInventory" mincount="1" maxcount="1" probability="0.12" />
+        <SpawnItem identifier="antirad" spawnposition="SameInventory" mincount="1" maxcount="1" probability="0.12" />
+        <SpawnItem identifier="antiparalysis" spawnposition="SameInventory" mincount="1" maxcount="2" probability="0.48" />
+        <SpawnItem identifier="elastin" spawnposition="SameInventory" mincount="1" maxcount="2" probability="0.3" />
+        <SpawnItem identifier="opium" spawnposition="SameInventory" mincount="1" maxcount="2" probability="0.3" />
+        <SpawnItem identifier="antibiotics" spawnposition="SameInventory" mincount="1" maxcount="2" probability="0.3" />
+        <SpawnItem identifier="stabilozine" spawnposition="SameInventory" mincount="1" maxcount="2" probability="0.3" />
+        <SpawnItem identifier="adrenaline" spawnposition="SameInventory" mincount="1" maxcount="2" probability="0.3" />
+        <SpawnItem identifier="tonicliquid" spawnposition="SameInventory" mincount="1" maxcount="2" probability="0.12" />
+        <SpawnItem identifier="meth" spawnposition="SameInventory" mincount="1" maxcount="1" probability="0.12" />
+        <SpawnItem identifier="steroids" spawnposition="SameInventory" mincount="1" maxcount="1" probability="0.12" />
+        <SpawnItem identifier="hyperzine" spawnposition="SameInventory" mincount="1" maxcount="1" probability="0.12" />
+        <SpawnItem identifier="ethanol" spawnposition="SameInventory" mincount="1" maxcount="1" probability="0.12" />
+        <SpawnItem identifier="energydrink" spawnposition="SameInventory" mincount="1" maxcount="1" probability="0.12" />
+        <SpawnItem identifier="proteinbar" spawnposition="SameInventory" mincount="1" maxcount="1" probability="0.12" />
+        <SpawnItem identifier="mindsense" spawnposition="SameInventory" mincount="1" maxcount="1" probability="0.12" />
+        <SpawnItem identifier="beerbottle1" spawnposition="SameInventory" mincount="1" maxcount="1" probability="0.06" />
+        <SpawnItem identifier="beerbottle2" spawnposition="SameInventory" mincount="1" maxcount="1" probability="0.06" />
+        <SpawnItem identifier="syringegun" spawnposition="SameInventory" mincount="1" maxcount="1" probability="0.06" />
+        <SpawnItem identifier="rum" spawnposition="SameInventory" mincount="1" maxcount="1" probability="0.012" />
+        <Remove />
+      </StatusEffect>
+    </Pickable>
+  </Item>
+  <Item identifier="mixutineasy_loot_wreckreactorcab" name="Bonus loot" description="" category="Misc" tags="smallitem" hideinmenus="true" scale="0.5" maxstacksize="1">
+    <PreferredContainer secondary="wreckreactorcab" amount="1" spawnprobability="1" />
+    <Sprite texture="Content/Items/InventoryIconAtlas2.png" sourcerect="576,128,64,64" origin="0.5,0.5" />
+    <Body width="30" height="30" density="15" />
+    <Pickable slots="Any">
+      <StatusEffect type="Always" target="This" oneshot="true" disabledeltatime="true">
+        <SpawnItem identifier="scrap" spawnposition="SameInventory" mincount="1" maxcount="2" probability="0.3" />
+        <SpawnItem identifier="screwdriver" spawnposition="SameInventory" mincount="1" maxcount="1" probability="0.3" />
+        <SpawnItem identifier="fuelrod" spawnposition="SameInventory" mincount="1" maxcount="2" probability="0.3" />
+        <SpawnItem identifier="fulguriumfuelrod" spawnposition="SameInventory" mincount="1" maxcount="1" probability="0.12" />
+        <SpawnItem identifier="thoriumfuelrod" spawnposition="SameInventory" mincount="1" maxcount="1" probability="0.12" />
+        <Remove />
+      </StatusEffect>
+    </Pickable>
+  </Item>
+  <Item identifier="mixutineasy_loot_wrecksecarmcab" name="Bonus loot" description="" category="Misc" tags="smallitem" hideinmenus="true" scale="0.5" maxstacksize="1">
+    <PreferredContainer secondary="wrecksecarmcab" amount="1" spawnprobability="1" />
+    <Sprite texture="Content/Items/InventoryIconAtlas2.png" sourcerect="576,128,64,64" origin="0.5,0.5" />
+    <Body width="30" height="30" density="15" />
+    <Pickable slots="Any">
+      <StatusEffect type="Always" target="This" oneshot="true" disabledeltatime="true">
+        <SpawnItem identifier="alienpowercell" spawnposition="SameInventory" mincount="1" maxcount="1" probability="0.06" />
+        <SpawnItem identifier="scope" spawnposition="SameInventory" mincount="1" maxcount="1" probability="0.12" />
+        <SpawnItem identifier="flamer" spawnposition="SameInventory" mincount="1" maxcount="1" probability="0.12" />
+        <SpawnItem identifier="revolverround" spawnposition="SameInventory" mincount="1" maxcount="6" probability="0.12" />
+        <SpawnItem identifier="revolver" spawnposition="SameInventory" mincount="1" maxcount="1" probability="0.15" />
+        <SpawnItem identifier="smgmagazine" spawnposition="SameInventory" mincount="1" maxcount="2" probability="0.12" />
+        <SpawnItem identifier="smg" spawnposition="SameInventory" mincount="1" maxcount="1" probability="0.15" />
+        <SpawnItem identifier="grenadelauncher" spawnposition="SameInventory" mincount="1" maxcount="1" probability="0.12" />
+        <SpawnItem identifier="shotgun" spawnposition="SameInventory" mincount="1" maxcount="1" probability="0.12" />
+        <SpawnItem identifier="shotgunshell" spawnposition="SameInventory" mincount="1" maxcount="3" probability="0.12" />
+        <SpawnItem identifier="shotgunshellblunt" spawnposition="SameInventory" mincount="1" maxcount="3" probability="0.12" />
+        <SpawnItem identifier="shotgununique" spawnposition="SameInventory" mincount="1" maxcount="1" probability="0.06" />
+        <SpawnItem identifier="spearunique" spawnposition="SameInventory" mincount="6" maxcount="6" probability="0.06" />
+        <SpawnItem identifier="divingknifeunique" spawnposition="SameInventory" mincount="1" maxcount="1" probability="0.06" />
+        <SpawnItem identifier="smgunique" spawnposition="SameInventory" mincount="1" maxcount="1" probability="0.06" />
+        <SpawnItem identifier="rifle" spawnposition="SameInventory" mincount="1" maxcount="1" probability="0.12" />
+        <SpawnItem identifier="riflebullet" spawnposition="SameInventory" mincount="1" maxcount="3" probability="0.12" />
+        <SpawnItem identifier="machinepistol" spawnposition="SameInventory" mincount="1" maxcount="1" probability="0.15" />
+        <SpawnItem identifier="handcannonround" spawnposition="SameInventory" mincount="1" maxcount="6" probability="0.024" />
+        <Remove />
+      </StatusEffect>
+    </Pickable>
+  </Item>
+  <Item identifier="mixutineasy_loot_wreckstoragecab" name="Bonus loot" description="" category="Misc" tags="smallitem" hideinmenus="true" scale="0.5" maxstacksize="1">
+    <PreferredContainer secondary="wreckstoragecab" amount="1" spawnprobability="1" />
+    <Sprite texture="Content/Items/InventoryIconAtlas2.png" sourcerect="576,128,64,64" origin="0.5,0.5" />
+    <Body width="30" height="30" density="15" />
+    <Pickable slots="Any">
+      <StatusEffect type="Always" target="This" oneshot="true" disabledeltatime="true">
+        <SpawnItem identifier="sealedsupplycrate" spawnposition="SameInventory" mincount="1" maxcount="1" probability="0.024" />
+        <SpawnItem identifier="clownmaskunique" spawnposition="SameInventory" mincount="1" maxcount="1" probability="0.012" />
+        <SpawnItem identifier="clownsuitunique" spawnposition="SameInventory" mincount="1" maxcount="1" probability="0.012" />
+        <SpawnItem identifier="batterycell" spawnposition="SameInventory" mincount="1" maxcount="2" probability="0.06" />
+        <SpawnItem identifier="carbon" spawnposition="SameInventory" mincount="1" maxcount="2" probability="0.06" />
+        <SpawnItem identifier="iron" spawnposition="SameInventory" mincount="1" maxcount="2" probability="0.06" />
+        <SpawnItem identifier="tin" spawnposition="SameInventory" mincount="1" maxcount="2" probability="0.06" />
+        <SpawnItem identifier="lead" spawnposition="SameInventory" mincount="1" maxcount="2" probability="0.06" />
+        <SpawnItem identifier="phosphorus" spawnposition="SameInventory" mincount="1" maxcount="2" probability="0.06" />
+        <SpawnItem identifier="copper" spawnposition="SameInventory" mincount="1" maxcount="2" probability="0.06" />
+        <SpawnItem identifier="zinc" spawnposition="SameInventory" mincount="1" maxcount="2" probability="0.06" />
+        <SpawnItem identifier="silicon" spawnposition="SameInventory" mincount="1" maxcount="2" probability="0.06" />
+        <SpawnItem identifier="calcium" spawnposition="SameInventory" mincount="1" maxcount="2" probability="0.06" />
+        <SpawnItem identifier="aluminium" spawnposition="SameInventory" mincount="1" maxcount="2" probability="0.06" />
+        <SpawnItem identifier="uranium" spawnposition="SameInventory" mincount="1" maxcount="2" probability="0.06" />
+        <SpawnItem identifier="titanium" spawnposition="SameInventory" mincount="1" maxcount="2" probability="0.024" />
+        <SpawnItem identifier="magnesium" spawnposition="SameInventory" mincount="1" maxcount="2" probability="0.06" />
+        <SpawnItem identifier="chlorine" spawnposition="SameInventory" mincount="1" maxcount="2" probability="0.06" />
+        <SpawnItem identifier="thorium" spawnposition="SameInventory" mincount="1" maxcount="2" probability="0.024" />
+        <SpawnItem identifier="steel" spawnposition="SameInventory" mincount="1" maxcount="2" probability="0.06" />
+        <SpawnItem identifier="titaniumaluminiumalloy" spawnposition="SameInventory" mincount="1" maxcount="2" probability="0.024" />
+        <SpawnItem identifier="plastic" spawnposition="SameInventory" mincount="1" maxcount="2" probability="0.06" />
+        <SpawnItem identifier="ballisticfiber" spawnposition="SameInventory" mincount="1" maxcount="1" probability="0.06" />
+        <SpawnItem identifier="organicfiber" spawnposition="SameInventory" mincount="1" maxcount="2" probability="0.06" />
+        <SpawnItem identifier="rubber" spawnposition="SameInventory" mincount="1" maxcount="2" probability="0.12" />
+        <SpawnItem identifier="flashpowder" spawnposition="SameInventory" mincount="1" maxcount="2" probability="0.06" />
+        <SpawnItem identifier="scrap" spawnposition="SameInventory" mincount="1" maxcount="2" probability="0.3" />
+        <SpawnItem identifier="incendium" spawnposition="SameInventory" mincount="1" maxcount="1" probability="0.024" />
+        <SpawnItem identifier="fulgurium" spawnposition="SameInventory" mincount="1" maxcount="1" probability="0.024" />
+        <SpawnItem identifier="physicorium" spawnposition="SameInventory" mincount="1" maxcount="1" probability="0.024" />
+        <SpawnItem identifier="dementonite" spawnposition="SameInventory" mincount="1" maxcount="1" probability="0.024" />
+        <SpawnItem identifier="fiberplant" spawnposition="SameInventory" mincount="1" maxcount="2" probability="0.06" />
+        <SpawnItem identifier="elastinplant" spawnposition="SameInventory" mincount="1" maxcount="2" probability="0.06" />
+        <SpawnItem identifier="aquaticpoppy" spawnposition="SameInventory" mincount="1" maxcount="2" probability="0.06" />
+        <SpawnItem identifier="yeastshroom" spawnposition="SameInventory" mincount="1" maxcount="2" probability="0.06" />
+        <SpawnItem identifier="slimebacteria" spawnposition="SameInventory" mincount="1" maxcount="2" probability="0.06" />
+        <SpawnItem identifier="paralyxis" spawnposition="SameInventory" mincount="1" maxcount="1" probability="0.06" />
+        <SpawnItem identifier="toolbelt" spawnposition="SameInventory" mincount="1" maxcount="1" probability="0.06" />
+        <SpawnItem identifier="weldingtool" spawnposition="SameInventory" mincount="1" maxcount="1" probability="0.06" />
+        <SpawnItem identifier="plasmacutter" spawnposition="SameInventory" mincount="1" maxcount="1" probability="0.06" />
+        <SpawnItem identifier="weldingfueltank" spawnposition="SameInventory" mincount="1" maxcount="1" probability="0.06" />
+        <SpawnItem identifier="incendiumfueltank" spawnposition="SameInventory" mincount="1" maxcount="1" probability="0.024" />
+        <SpawnItem identifier="sprayer" spawnposition="SameInventory" mincount="1" maxcount="1" probability="0.06" />
+        <SpawnItem identifier="screwdriver" spawnposition="SameInventory" mincount="1" maxcount="1" probability="0.12" />
+        <SpawnItem identifier="wrench" spawnposition="SameInventory" mincount="1" maxcount="1" probability="0.12" />
+        <SpawnItem identifier="crowbar" spawnposition="SameInventory" mincount="1" maxcount="1" probability="0.12" />
+        <SpawnItem identifier="handheldsonar" spawnposition="SameInventory" mincount="1" maxcount="1" probability="0.06" />
+        <SpawnItem identifier="sonarbeacon" spawnposition="SameInventory" mincount="1" maxcount="1" probability="0.06" />
+        <SpawnItem identifier="flashlight" spawnposition="SameInventory" mincount="1" maxcount="1" probability="0.06" />
+        <SpawnItem identifier="flare" spawnposition="SameInventory" mincount="1" maxcount="1" probability="0.06" />
+        <SpawnItem identifier="alienflare" spawnposition="SameInventory" mincount="1" maxcount="1" probability="0.012" />
+        <SpawnItem identifier="oxygentank" spawnposition="SameInventory" mincount="1" maxcount="3" probability="0.12" />
+        <SpawnItem identifier="oxygenitetank" spawnposition="SameInventory" mincount="1" maxcount="1" probability="0.012" />
+        <SpawnItem identifier="redpaint" spawnposition="SameInventory" mincount="1" maxcount="1" probability="0.12" />
+        <SpawnItem identifier="greenpaint" spawnposition="SameInventory" mincount="1" maxcount="1" probability="0.12" />
+        <SpawnItem identifier="bluepaint" spawnposition="SameInventory" mincount="1" maxcount="1" probability="0.12" />
+        <SpawnItem identifier="blackpaint" spawnposition="SameInventory" mincount="1" maxcount="1" probability="0.12" />
+        <SpawnItem identifier="whitepaint" spawnposition="SameInventory" mincount="1" maxcount="1" probability="0.12" />
+        <SpawnItem identifier="flamerunique" spawnposition="SameInventory" mincount="1" maxcount="1" probability="0.024" />
+        <SpawnItem identifier="compoundn" spawnposition="SameInventory" mincount="1" maxcount="1" probability="0.012" />
+        <SpawnItem identifier="volatilecompoundn" spawnposition="SameInventory" mincount="1" maxcount="1" probability="0.012" />
+        <SpawnItem identifier="nitroglycerin" spawnposition="SameInventory" mincount="1" maxcount="1" probability="0.012" />
+        <SpawnItem identifier="peanutegg" spawnposition="SameInventory" mincount="1" maxcount="1" probability="0.06" />
+        <SpawnItem identifier="psilotoadegg" spawnposition="SameInventory" mincount="1" maxcount="1" probability="0.06" />
+        <SpawnItem identifier="orangeboyegg" spawnposition="SameInventory" mincount="1" maxcount="1" probability="0.06" />
+        <SpawnItem identifier="balloonegg" spawnposition="SameInventory" mincount="1" maxcount="1" probability="0.06" />
+        <SpawnItem identifier="creepingorangevineseed" spawnposition="SameInventory" mincount="1" maxcount="1" probability="0.12" />
+        <SpawnItem identifier="tobaccovineseed" spawnposition="SameInventory" mincount="1" maxcount="1" probability="0.12" />
+        <SpawnItem identifier="saltvineseed" spawnposition="SameInventory" mincount="1" maxcount="1" probability="0.12" />
+        <SpawnItem identifier="raptorbaneseed" spawnposition="SameInventory" mincount="1" maxcount="1" probability="0.12" />
+        <SpawnItem identifier="smallplanter" spawnposition="SameInventory" mincount="1" maxcount="1" probability="0.12" />
+        <SpawnItem identifier="largeplanter" spawnposition="SameInventory" mincount="1" maxcount="1" probability="0.12" />
+        <SpawnItem identifier="wateringcan" spawnposition="SameInventory" mincount="1" maxcount="1" probability="0.12" />
+        <SpawnItem identifier="fertilizer" spawnposition="SameInventory" mincount="1" maxcount="1" probability="0.12" />
+        <SpawnItem identifier="seedbag" spawnposition="SameInventory" mincount="1" maxcount="1" probability="0.12" />
+        <Remove />
+      </StatusEffect>
+    </Pickable>
+  </Item>
+  <Item identifier="mixutineasy_loot_wrecksupplycab" name="Bonus loot" description="" category="Misc" tags="smallitem" hideinmenus="true" scale="0.5" maxstacksize="1">
+    <PreferredContainer secondary="wrecksupplycab" amount="1" spawnprobability="1" />
+    <Sprite texture="Content/Items/InventoryIconAtlas2.png" sourcerect="576,128,64,64" origin="0.5,0.5" />
+    <Body width="30" height="30" density="15" />
+    <Pickable slots="Any">
+      <StatusEffect type="Always" target="This" oneshot="true" disabledeltatime="true">
+        <SpawnItem identifier="divingmask" spawnposition="SameInventory" mincount="1" maxcount="1" probability="0.12" />
+        <SpawnItem identifier="antibleeding1" spawnposition="SameInventory" mincount="1" maxcount="1" probability="0.18" />
+        <SpawnItem identifier="antidama1" spawnposition="SameInventory" mincount="1" maxcount="1" probability="0.18" />
+        <SpawnItem identifier="pomegrenadeextract" spawnposition="SameInventory" mincount="1" maxcount="1" probability="0.12" />
+        <SpawnItem identifier="antibloodloss1" spawnposition="SameInventory" mincount="1" maxcount="1" probability="0.12" />
+        <SpawnItem identifier="antiparalysis" spawnposition="SameInventory" mincount="1" maxcount="1" probability="0.18" />
+        <SpawnItem identifier="weldingtool" spawnposition="SameInventory" mincount="1" maxcount="1" probability="0.06" />
+        <SpawnItem identifier="flashlight" spawnposition="SameInventory" mincount="1" maxcount="1" probability="0.06" />
+        <SpawnItem identifier="oxygentank" spawnposition="SameInventory" mincount="1" maxcount="1" probability="0.12" />
+        <SpawnItem identifier="oxygenitetank" spawnposition="SameInventory" mincount="1" maxcount="1" probability="0.024" />
+        <Remove />
+      </StatusEffect>
+    </Pickable>
+  </Item>
+  <Item identifier="mixutineasy_loot_wrecktoxcab" name="Bonus loot" description="" category="Misc" tags="smallitem" hideinmenus="true" scale="0.5" maxstacksize="1">
+    <PreferredContainer secondary="wrecktoxcab" amount="1" spawnprobability="1" />
+    <Sprite texture="Content/Items/InventoryIconAtlas2.png" sourcerect="576,128,64,64" origin="0.5,0.5" />
+    <Body width="30" height="30" density="15" />
+    <Pickable slots="Any">
+      <StatusEffect type="Always" target="This" oneshot="true" disabledeltatime="true">
+        <SpawnItem identifier="morbusine" spawnposition="SameInventory" mincount="1" maxcount="1" probability="0.024" />
+        <SpawnItem identifier="chloralhydrate" spawnposition="SameInventory" mincount="1" maxcount="1" probability="0.12" />
+        <SpawnItem identifier="cyanide" spawnposition="SameInventory" mincount="1" maxcount="1" probability="0.06" />
+        <SpawnItem identifier="radiotoxin" spawnposition="SameInventory" mincount="1" maxcount="1" probability="0.06" />
+        <SpawnItem identifier="sufforin" spawnposition="SameInventory" mincount="1" maxcount="1" probability="0.06" />
+        <SpawnItem identifier="deliriumine" spawnposition="SameInventory" mincount="1" maxcount="1" probability="0.06" />
+        <SpawnItem identifier="paralyzant" spawnposition="SameInventory" mincount="1" maxcount="1" probability="0.06" />
+        <SpawnItem identifier="raptorbaneextract" spawnposition="SameInventory" mincount="1" maxcount="1" probability="0.06" />
+        <SpawnItem identifier="hallucinogenicbufotoxin" spawnposition="SameInventory" mincount="1" maxcount="1" probability="0.06" />
+        <SpawnItem identifier="sulphuricacid" spawnposition="SameInventory" mincount="1" maxcount="1" probability="0.3" />
+        <SpawnItem identifier="europabrew" spawnposition="SameInventory" mincount="1" maxcount="1" probability="0.06" />
+        <Remove />
+      </StatusEffect>
+    </Pickable>
+  </Item>
+</Items>

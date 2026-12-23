@@ -10,6 +10,8 @@
   "assets": { "directory": "public", "binding": "ASSETS" },
   "d1_databases": [{ "binding": "DB", "database_name": "mixutin-workshop", "database_id": "43c18291-702a-4483-a232-fcc50a340f75", "migrations_dir": "migrations" }],
   "r2_buckets": [{ "binding": "FILES", "bucket_name": "mixutin-workshop" }],
+  // At most 5 forum posts or reports a minute from one address. Cloudflare counts these; nothing is saved.
+  "ratelimits": [{ "name": "POSTING", "namespace_id": "1101", "simple": { "limit": 5, "period": 60 } }],
   "ai": { "binding": "AI" },
   // The daily AI news (UTC). Claude writes it before 4. If that didn't work, the free AI writes it at 5, and at 8 it settles for plain headlines.
   "triggers": { "crons": ["15 4,5,6,8 * * *"] },

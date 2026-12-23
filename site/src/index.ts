@@ -1,5 +1,6 @@
 import { allMods, countDownload, cover, history, latest, oneMod, release } from "./data";
 import { type BotKeys, deliver, interact } from "./bot";
+import { forum, tidyForum } from "./forum";
 import { makeNews } from "./gather";
 import { Html } from "./html";
 import { edition, editions, newsFeed } from "./news";
@@ -15,6 +16,11 @@ const HEADERS: Record<string, string> = {
 };
 const page = (body: Html, status = 200) =>
   new Response(body.text, { status, headers: { ...HEADERS, "content-type": "text/html; charset=utf-8", "cache-control": status === 200 ? "public, max-age=60" : "no-store" } });
+/** Forum pages are never kept, so people see their own post, and they are the only ones with forms. */
+const forumPage = (a: Awaited<ReturnType<typeof forum>>) => {
+  const r = page(a?.body ?? notFoundPage(), a?.status ?? 404); r.headers.set("cache-control", "no-store");
+  r.headers.set("content-security-policy", HEADERS["content-security-policy"].replace("form-action 'none'", "form-action 'self'")); return r;
+};
 const json = (body: unknown, status = 200) =>
   Response.json(body, { status, headers: { ...HEADERS, "cache-control": status === 200 ? "public, max-age=60" : "no-store" } });
 
@@ -67,14 +73,15 @@ async function catalog(env: Env): Promise<Response> {
 export default {
   async fetch(req, env, ctx): Promise<Response> {
     if (req.method === "POST" && new URL(req.url).pathname === "/discord") return interact(req, env, async () => (await editions(env.DB, 1))[0]);
-    if (req.method !== "GET" && req.method !== "HEAD") return new Response("Method not allowed", { status: 405, headers: { ...HEADERS, allow: "GET, HEAD" } });
-    const url = new URL(req.url), { pathname } = url;
+    const url = new URL(req.url), { pathname } = url, onForum = /^\/forum(\/|$)/.test(pathname);
+    if (req.method !== "GET" && req.method !== "HEAD" && !(onForum && req.method === "POST")) return new Response("Method not allowed", { status: 405, headers: { ...HEADERS, allow: "GET, HEAD" } });
     if (req.headers.get("cf-visitor")?.includes('"http"')) // set by Cloudflare, so not when running locally
       { url.protocol = "https:"; return Response.redirect(url.href, 301); }
     try {
       if (pathname === "/") {
         const [mods, news] = await Promise.all([allMods(env.DB), editions(env.DB, 1)]); return page(homePage(mods, news[0]));
       }
+      if (onForum && !(pathname.endsWith("/") && req.method !== "POST")) return forumPage(await forum(req, env, url));
       if (pathname === "/mods") return page(modsPage(await allMods(env.DB)));
       if (pathname === "/projects") return page(projectsPage());
       if (pathname === "/skills") return page(skillsPage());
@@ -104,13 +111,14 @@ export default {
       if (m) return await download(req, env, ctx, m[1], m[2]);
       return page(notFoundPage(), 404);
     } catch (e) {
-      console.error(JSON.stringify({ message: "request failed", path: pathname, error: e instanceof Error ? e.message : String(e) }));
+      console.error(JSON.stringify({ message: "request failed", path: pathname.replace(/^\/forum\/delete\/.*/, "/forum/delete/"), error: e instanceof Error ? e.message : String(e) }));
       return new Response("Something went wrong on the server. Try again in a minute.", { status: 500, headers: { ...HEADERS, "content-type": "text/plain; charset=utf-8", "cache-control": "no-store" } });
     }
   },
   /** Puts the daily AI news on the site and sends it to Discord. The times are in wrangler.jsonc. The first one only takes Claude's news, and the last one settles for plain headlines. */
   async scheduled(event, env): Promise<void> {
     const when = new Date(event.scheduledTime); const hour = when.getUTCHours(); let failed: unknown;
+    try { await tidyForum(env.DB, when); } catch (e) { failed = e; }
     try { await makeNews(env, when, hour >= 5, hour >= 8); } catch (e) { failed = e; }
     const today = await edition(env.DB, when.toISOString().slice(0, 10)); if (today) await deliver(env, today); if (failed) throw failed;
   },
