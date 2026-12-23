@@ -56,7 +56,7 @@
     }
   ],
   "limits": [
-    "The Workshop app can't install this one yet. You copy the files yourself.",
+    "The app can't install this one yet. You copy the files yourself.",
     "Needs the 2018 version of the game, which you download through your own Steam account (about 13 GB), and files from DMC3 Crimson's own download. The readme has the steps.",
     "Devil May Cry 3 only, not 1 or 2.",
     "Mostly tested with simulated controllers, and with six of the bosses. 1.1.0 got a short try with two real PS5 controllers, 1.1.1 hasn't yet. If something acts up with yours, please open an issue on GitHub.",

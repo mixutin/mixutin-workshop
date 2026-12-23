@@ -17,7 +17,7 @@ const SKILLS: { id: string; name: string; text: string; icons: Icon[] }[] = [
 const logo = (i: Icon) => html`<svg viewBox="0 0 24 24" width="40" height="40" fill="${ICONS[i].color}" aria-hidden="true"><path d="${ICONS[i].path}"/></svg>`;
 
 export const skillsBody = (): Html => html`
-<section class="wrap page-head"><h1>What I can do</h1><p class="lead">Games, mods, websites, servers and apps. These are the tools I've built things with.</p></section>
+<section class="wrap page-head"><h1>What we can do</h1><p class="lead">Games, mods, websites, servers and apps. These are the tools we've built things with.</p></section>
 <section class="wrap skills">${SKILLS.map((s) => html`<section class="skill" id="${s.id}"><div><h2>${s.name}</h2><p>${s.text}</p></div><ul>${s.icons.map((i) => html`<li>${logo(i)}${ICONS[i].name}</li>`)}</ul></section>`)}
 <p class="facts">The logos belong to their owners.</p></section>`;
 

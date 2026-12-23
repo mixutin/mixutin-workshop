@@ -372,7 +372,7 @@ if __name__ == "__main__":
     for key, s in json.loads((HERE / "strengths.json").read_text("utf-8")).items():
         build(game, key, s)
         print("built", key)
-    # The Mixutin Workshop app installs the normal strength, at the path it has in the game folder.
+    # The app installs the normal strength, at the path it has in the game folder.
     app = HERE / "build" / "LocalMods" / NAME
     if app.exists():
         shutil.rmtree(app)
