@@ -1,6 +1,7 @@
 ---
 title: Why split screen made everyone shake
 date: 2026-12-23
+author: michael
 summary: The first try with real controllers turned up four bugs in my Devil May Cry 3 mod. All four are fixed in 1.1.1.
 image: /shots/dmc3-split-two.webp
 alt: Split screen with two players fighting Cerberus, each half following its own player.

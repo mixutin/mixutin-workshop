@@ -5,7 +5,7 @@ import { test } from "node:test";
 const site = process.env.SITE ?? "http://127.0.0.1:8787", get = (p, o) => fetch(site + p, { redirect: "manual", ...o });
 
 test("pages load, are escaped and have the security headers", async () => {
-  for (const p of ["/", "/mods", "/projects", "/skills", "/blog", "/blog/four-players", "/blog/black-hole", "/blog/split-screen-shake", "/blog/learning-unreal", "/app", "/mods/lsw-4-players", "/projects/dauntless-revived", "/news", "/news/2001-01-01", "/discord", "/about", "/privacy", "/terms", "/ds4windows", "/pulsar", "/forum", "/forum/new?kind=bug", "/forum/new?kind=help&about=lsw-4-players"]) {
+  for (const p of ["/", "/mods", "/projects", "/skills", "/blog", "/blog/four-players", "/blog/black-hole", "/blog/split-screen-shake", "/blog/learning-unreal", "/app", "/mods/lsw-4-players", "/projects/dauntless-revived", "/news", "/news/2001-01-01", "/discord", "/about", "/members/michael", "/members/michael/blog", "/privacy", "/terms", "/ds4windows", "/pulsar", "/forum", "/forum/new?kind=bug", "/forum/new?kind=help&about=lsw-4-players"]) {
     const r = await get(p), t = await r.text();
     assert.equal(r.status, 200, p); assert.match(r.headers.get("content-security-policy"), /default-src 'none'/); assert.ok(!/undefined|\[object/.test(t), p);
   }
@@ -41,6 +41,12 @@ test("AI news is escaped, linked by day and in its feed", async () => {
   const t = await (await get("/news/2001-01-02")).text(); assert.ok(!/<script>alert|<img src=x/.test(t)); assert.match(t, /Lab &lt;script&gt;/); assert.match(t, /href="https:\/\/example\.org\/b"/); assert.match(t, /href="\/news\/2001-01-01"/);
   const r = await get("/news/feed.xml"), feed = await r.text(); assert.match(r.headers.get("content-type"), /rss/); assert.ok(!/<script|<img/.test(feed)); assert.match(feed, /&amp;lt;script|<item>/);
   for (const p of ["/news/2001-01-03", "/news/nope", "/news/2001-1-1", "/news/2001-01-01/x"]) assert.equal((await get(p)).status, 404, p);
+});
+test("members have a portfolio, a blog and a feed", async () => {
+  const t = await (await get("/members/michael")).text(); for (const x of ["4 Players", "Dauntless Revived", "/blog/learning-unreal", "/members/michael/blog"]) assert.ok(t.includes(x), x);
+  assert.match(await (await get("/members/michael/blog")).text(), /\/blog\/four-players/); const f = await get("/members/michael/feed.xml"); assert.match(f.headers.get("content-type"), /rss/); assert.equal((await f.text()).match(/<item>/g).length, 4);
+  assert.match(await (await get("/blog/four-players")).text(), /by <a href="\/members\/michael">Michael<\/a>/); assert.equal((await get("/members")).status, 302);
+  for (const p of ["/members/nope", "/members/nope/blog", "/members/michael/x"]) assert.equal((await get(p)).status, 404, p);
 });
 test("wrong addresses and methods are refused", async () => {
   for (const p of ["/nope", "/mods/nope", "/blog/nope", "/download/nope", "/download/lsw-4-players/9.9.9", "/download/..%2f..%2fx", "/mods/' OR 1=1", "/download/lsw-4-players/1.0.0/x"]) assert.equal((await get(p)).status, 404, p);

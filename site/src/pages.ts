@@ -7,7 +7,8 @@ import { dauntlessBody } from "./dauntless";
 import { discordBody } from "./discord";
 import { LEGAL, legalBody } from "./legal";
 import { LOGO } from "./logo";
-import { POSTS, blogBody, day, postBody, postCards, type Post } from "./blog";
+import { POSTS, blogBody, by, day, memberBlogBody, postBody, postCards, type Post } from "./blog";
+import type { Member } from "./members";
 import { ds4Body } from "./mirror";
 import { dayBody, newsBody, newsRow, type Edition } from "./news";
 import { PROJECTS, PULSAR, REPO, type Project } from "./projects";
@@ -17,7 +18,7 @@ const size = (n: number) => (n < 1e6 ? `${Math.max(1, Math.round(n / 1e3))} KB` 
 const date = (iso: string) => new Date(iso).toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" });
 const times = (n: number) => (n === 1 ? "1 download" : `${n.toLocaleString("en-US")} downloads`);
 
-const NAV = ["Mods", "Projects", "Skills", "Blog", "News", "Forum", "App"];
+const NAV = ["Mods", "Projects", "Skills", "Blog", "News", "Forum", "App", "About"];
 /** The name is added to every title that doesn't have it yet. */
 export function layout(heading: string, description: string, body: Html, image = "/shots/hole.webp", name = ""): Html {
   const title = heading.includes(NAME) ? heading : `${heading}: ${NAME}`;
@@ -82,7 +83,7 @@ export function homePage(mods: Mod[], news?: Edition): Html {
 <section id="mods" class="wrap"><div class="row"><h2>Newest mod</h2><a href="/mods">See all mods</a></div>${modCards(mods.slice(0, 1))}</section>
 <section id="work" class="wrap"><div class="row"><h2>Biggest project</h2><a href="/projects">See all projects</a></div>${projectCards(PROJECTS.slice(0, 1))}</section>
 <section class="wrap"><div class="row"><h2>From the blog</h2><a href="/blog">See all posts</a></div>${postCards(POSTS.slice(0, 2))}</section>
-<section class="wrap"><div class="row"><h2>Who we are</h2><a href="/about">More about us</a></div><p>A small studio run by Michael, with friends helping out. Most of what we make is free, with the code on GitHub, so you can see how it works or help out.</p></section>
+<section class="wrap"><div class="row"><h2>Who we are</h2><a href="/about">More about us</a></div><p>A small studio run by <a href="/members/michael">Michael</a>, with friends helping out. Most of what we make is free, with the code on GitHub, so you can see how it works or help out.</p></section>
 ${news && html`<section class="wrap"><div class="row"><h2>AI news, <time datetime="${news.day}">${day(news.day)}</time></h2><a href="/news">See all AI news</a></div>${newsRow(news)}</section>`}`, undefined, "home");
 }
 export const modsPage = (mods: Mod[]): Html => layout("Mods", "Every game mod we've made, free and open source.", html`
@@ -95,7 +96,19 @@ export const projectsPage = (): Html => layout("Projects", "Revived games, websi
 export const ds4Page = (): Html => layout("DS4Windows 3.9.9 download mirror", "An unchanged copy of DS4Windows 3.9.9, for using PlayStation and Switch controllers on a PC, with its source code.", ds4Body(), undefined, "projects");
 export const skillsPage = (): Html => layout("Skills", "What we build with: Unity, Roblox Studio, full stack web, Cloudflare, desktop apps, cyber security and more.", skillsBody(), undefined, "skills");
 export const blogPage = (): Html => layout("Blog", "How the things we make work, and what went wrong on the way.", blogBody(), undefined, "blog");
-export const aboutPage = (): Html => layout(`About ${NAME}`, "An AI accelerated indie studio making games, mods and open source apps.", aboutBody());
+export const aboutPage = (): Html => layout(`About ${NAME}`, "An AI accelerated indie studio making games, mods and open source apps.", aboutBody(), undefined, "about");
+export const memberPage = (m: Member, mods: Mod[]): Html => {
+  const theirs = mods.filter((x) => x.manifest.author === m.handle), work = PROJECTS.filter((p) => p.by.includes(m.id)), posts = by(m);
+  return layout(`${m.name}, ${m.role.toLowerCase()}`, m.intro, html`
+<section class="wrap page-head"><p class="facts"><a href="/about#members">Members</a></p><h1>I'm ${m.name}</h1><p class="lead">${m.intro}</p>
+<p class="actions"><a class="button" href="/members/${m.id}/blog">Read my blog</a><a class="button quiet" href="${m.github}">${m.handle} on GitHub</a></p></section>
+<section class="wrap prose">${m.about.map((p) => html`<p>${p}</p>`)}</section>
+${work.length > 0 && html`<section class="wrap"><h2>Projects</h2>${projectCards(work)}</section>`}
+${theirs.length > 0 && html`<section class="wrap"><h2>Mods</h2>${modCards(theirs)}</section>`}
+<section class="wrap"><h2>What I work with</h2>${skillsRow(m.skills)}</section>
+${posts.length > 0 && html`<section class="wrap"><div class="row"><h2>From my blog</h2><a href="/members/${m.id}/blog">See all posts</a></div>${postCards(posts.slice(0, 2))}</section>`}`, undefined, "about");
+};
+export const memberBlogPage = (m: Member): Html => layout(`${m.name}'s blog`, m.blog, memberBlogBody(m), undefined, "blog");
 export const legalPage = (path: string): Html => layout(`${LEGAL[path].title}`, LEGAL[path].summary, legalBody(LEGAL[path]));
 export const discordPage = (app?: string): Html => layout("Horizon for Discord: AI news every morning", "A free Discord bot that posts the biggest AI stories of the day in your server, every morning.", discordBody(app), "/bot.png", "news");
 export const newsPage = (list: Edition[], bot: boolean): Html => layout("AI news", "The biggest AI stories of the day, new every morning, with links to the real articles.", newsBody(list, bot), undefined, "news");

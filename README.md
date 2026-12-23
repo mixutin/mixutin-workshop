@@ -48,7 +48,7 @@ Load the test news with `npx wrangler d1 execute DB --local --file test/news.sql
 
 Make a folder in `mods/` with a `mod.json` (what the app needs), a `page.json` (what the site shows) and the files. The card gets the game's own art from Steam, unless `page.json` names a `cover` in `site/public/shots`. Then run `node tools\publish.mjs <id>`. A published version can't be changed, so raise the version number for every release.
 
-Blog posts are Markdown files in `site/posts`, listed in `site/src/blog.ts`. Projects are in `site/src/projects.ts` and skills in `site/src/skills.ts`. After a change there, run `npx wrangler deploy` in `site`.
+Members are in `site/src/members.ts`. Each one gets a portfolio and a blog of their own on the site: their projects, mods and posts show up there by themselves. Blog posts are Markdown files in `site/posts`, listed in `site/src/blog.ts`, with the member who wrote them as `author`. Members without access here can send a post as a pull request. Projects are in `site/src/projects.ts` and skills in `site/src/skills.ts`. After a change there, run `npx wrangler deploy` in `site`.
 
 The [privacy policy](https://0x11a.org/privacy) and [terms](https://0x11a.org/terms) are in `site/legal`. If the site, the app or the bot starts to store something new, change them too, with a new date in `site/src/legal.ts`.
 

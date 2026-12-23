@@ -23,4 +23,4 @@ export const skillsBody = (): Html => html`
 
 const FEW: Icon[] = ["unity", "robloxstudio", "lua", "csharp", "cplusplus", "rust", "typescript", "react", "nodedotjs", "python", "cloudflare", "linux"];
 /** The short row on the front page. */
-export const skillsRow = (): Html => html`<ul class="logos">${FEW.map((i) => html`<li>${logo(i)}${ICONS[i].name}</li>`)}</ul>`;
+export const skillsRow = (icons = FEW): Html => html`<ul class="logos">${icons.map((i) => html`<li>${logo(i)}${ICONS[i].name}</li>`)}</ul>`;
