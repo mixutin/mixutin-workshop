@@ -63,7 +63,7 @@ A mod that needs something first uses `"format": 2` in `mod.json`. App 1.0 doesn
 |---|---|
 | `game.copy` | Asks for an older copy of the game through Steam's console: its `depot` and `manifest`, how many `files` and bytes, and the hashes in `check` that prove it's complete and the right one |
 | `pack` | Gets an archive from another mod's GitHub release, or takes the one you downloaded. `url`, `size` and `sha256` must match. `take` lists the files to use, and `files`, `room` and `contents` say what comes out |
-| `made` | Files the mod writes while you play. They're put aside while it's off, and deleted when it's removed |
+| `made` | Files the mod writes while you play. They're put aside while it's off. When it's removed, they go to `copies` in the app's folder, with any other file that didn't come with the mod |
 | `saves` | Offers to copy the game's saves first |
 | `controllers` | Shows the connected controllers in player order, and DS4Windows for PlayStation ones |
 | `guide` | Short tips after the setup and on the mod's page. Works in format 1 too |

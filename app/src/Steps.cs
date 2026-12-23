@@ -47,6 +47,8 @@ namespace MixutinWorkshop {
     public static string Size(long b) { return b >= 1000000000 ? (b / 1e9).ToString(b >= 10000000000 ? "0" : "0.0", System.Globalization.CultureInfo.InvariantCulture) + " GB" : Math.Max(1, (long)Math.Round(b / 1e6)) + " MB"; }
     public static void Room(string dir, long need) { long free = Free(dir); if (free >= 0 && free < need + (50 << 20)) throw new Problem("There isn't enough space on " + Drive(dir) + ". This needs " + Size(need + (50 << 20)) + ", and " + Size(free) + " is free. Make some room, then try again."); }
     /// <summary>Every file under a folder with its path inside it. Links to other places are not followed.</summary>
+    /// <summary>Called before each change on the disk. The tests stop the app here, as a power cut would.</summary>
+    public static Action<string> Touch = f => { };
     public static IEnumerable<KeyValuePair<string, FileInfo>> Files(string dir) {
       var todo = new Stack<KeyValuePair<string, DirectoryInfo>>(); todo.Push(new KeyValuePair<string, DirectoryInfo>("", new DirectoryInfo(dir)));
       while (todo.Count > 0) { var d = todo.Pop(); if (!d.Value.Exists) continue; foreach (var x in d.Value.EnumerateFileSystemInfos()) { var sub = x as DirectoryInfo; if (sub == null) yield return new KeyValuePair<string, FileInfo>(d.Key + x.Name, (FileInfo)x); else if ((x.Attributes & FileAttributes.ReparsePoint) == 0) todo.Push(new KeyValuePair<string, DirectoryInfo>(d.Key + x.Name + "/", sub)); } }
@@ -232,7 +234,7 @@ namespace MixutinWorkshop {
       if (m.game.madeFor == null) return null; string dir = GameDir(m.game); if (dir == null) return null; Version want; Func<int, int> n = x => Math.Max(0, x);
       try { var f = FileVersionInfo.GetVersionInfo(Path.Combine(dir, m.game.exe)); var have = new Version(f.FileMajorPart, f.FileMinorPart, f.FileBuildPart, f.FilePrivatePart); return Version.TryParse(m.game.madeFor, out want) && have.ToString() != "0.0.0.0" && have != new Version(want.Major, want.Minor, n(want.Build), n(want.Revision)) ? have.ToString() : null; } catch (IOException) { return null; }
     }
-    static void Wipe(string dir) { for (int i = 0; ; i++) try { if (Directory.Exists(dir)) Directory.Delete(dir, true); return; } catch (Exception e) when (e is IOException || e is UnauthorizedAccessException) { if (i == 4) return; System.Threading.Thread.Sleep(100); } }
+    static void Wipe(string dir) { Disk.Touch(dir); for (int i = 0; ; i++) try { if (Directory.Exists(dir)) Directory.Delete(dir, true); return; } catch (Exception e) when (e is IOException || e is UnauthorizedAccessException) { if (i == 4) return; System.Threading.Thread.Sleep(100); } }
     /// <summary>Throws away downloads that no installed or listed mod needs.</summary>
     void CleanPacks() {
       try { string d = Path.Combine(Data, "packs"); if (!Directory.Exists(d)) return; var need = State.installs.Select(i => i.manifest).Concat(Catalog == null ? new List<Manifest>() : Catalog.mods.Select(e => e.manifest)).Where(m => m.pack != null).Select(m => m.pack.sha256.Substring(0, 16)).ToList(); foreach (string x in Directory.GetDirectories(d)) if (!need.Any(n => Path.GetFileName(x).StartsWith(n))) Wipe(x); foreach (string x in Directory.GetFiles(d, "*.arc")) File.Delete(x); }

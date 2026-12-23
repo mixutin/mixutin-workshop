@@ -36,9 +36,9 @@ static partial class Tests {
   }
 
   static int Main() {
-    root = Path.Combine(Path.GetTempPath(), "mixutin-tests-" + Guid.NewGuid().ToString("N")); Directory.CreateDirectory(root); var http = new HttpListener(); server = "http://127.0.0.1:" + new Random().Next(20000, 60000); http.Prefixes.Add(server + "/"); http.Start();
+    root = Path.Combine(Path.GetTempPath(), "mixutin-tests-" + Guid.NewGuid().ToString("N")); Directory.CreateDirectory(root); HttpListener http; for (int k = 0; ; k++) try { http = new HttpListener(); server = "http://127.0.0.1:" + new Random(Guid.NewGuid().GetHashCode()).Next(20000, 60000); http.Prefixes.Add(server + "/"); http.Start(); break; } catch (HttpListenerException) { if (k == 9) throw; }
     new Thread(() => { while (http.IsListening) try { var c = http.GetContext(); byte[] b; Func<HttpListenerContext, bool> own; if (special.TryGetValue(c.Request.Url.AbsolutePath, out own) && own(c)) continue; if (web.TryGetValue(c.Request.Url.AbsolutePath, out b) && b == null) { c.Response.ContentLength64 = 1000; c.Response.OutputStream.Write(new byte[10], 0, 10); c.Response.OutputStream.Flush(); continue; } if (b != null) c.Response.OutputStream.Write(b, 0, b.Length); else c.Response.StatusCode = 404; c.Response.Close(); } catch (Exception) { } }) { IsBackground = true }.Start();
-    try { All(); Guided(); Undo(); Yours(); } finally { http.Stop(); Directory.Delete(root, true); }
+    try { if (Environment.GetEnvironmentVariable("MIXUTIN_SEED") == null) { All(); Guided(); Undo(); Yours(); } Chance(); } finally { http.Stop(); Directory.Delete(root, true); }
     Console.WriteLine(n - bad + " of " + n + " passed"); return bad;
   }
   static void All() {

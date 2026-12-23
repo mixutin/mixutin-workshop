@@ -53,8 +53,37 @@ static partial class Tests {
     Test("again: a 1.0.1 state file loads, turns off, on, updates, removes", () => { var c = new Case(); c.Add(c.Publish(c.Man("1.0.0"), "OURS 1")); c.m.Change(c.id, c.F("p1"), "Vy"); string f = Path.Combine(c.data, "state.json"); var s = json.Deserialize<Dictionary<string, object>>(File.ReadAllText(f)); foreach (Dictionary<string, object> i in (System.Collections.ArrayList)s["installs"]) foreach (string k in new[] { "taken", "sha256", "dirs", "already", "folders", "made", "variant" }) i.Remove(k); s.Remove("done"); File.WriteAllText(f, json.Serialize(s)); c.Fresh(); Ok(c.m.Recover().Count == 0, "said"); c.m.TurnOff(c.id); c.m.TurnOn(c.id); c.Add(c.Publish(c.Man("1.1.0"), "OURS 2")); Ok(c.Read("mod.ini").Contains("Vy"), "lost"); c.m.Remove(c.id); Ok(c.List() == "" && Saved(c.m, c.id).Contains("Vy"), c.List()); });
   }
 
+  /// <summary>Remove never deletes the last copy of a file that isn't ours.</summary>
+  static void LastCopy() {
+    Test("last copy: a skin that Off put back stays the player's when Off is repeated", () => {
+      foreach (string way in new[] { "off", "remove", "restart" }) {
+        var c = new Old(); Directory.CreateDirectory(c.P("data\\x")); File.WriteAllText(c.P("data\\x\\new1.pac"), "my skin"); c.Install(force: true); Ok(c.Read("data\\x\\new1.pac") == "new", "not replaced");
+        // locked: the last file on the list, so the skin is back already
+        var i = c.m.Get(c.man.id); var l = i.files.First(f => f.path == "hook.dll"); i.files.Remove(l); i.files.Add(l); using (new FileStream(c.P("hook.dll"), FileMode.Open, FileAccess.Read, FileShare.Read)) Throws<Problem>(() => c.m.TurnOff(c.man.id)); Ok(c.Read("data\\x\\new1.pac") == "my skin", "not back");
+        if (way == "restart") { c.Fresh(); c.m.Recover(); } else if (way == "off") c.m.TurnOff(c.man.id); Ok(way == "remove" || c.Has("data\\x\\new1.pac"), way + ": taken out"); c.m.Remove(c.man.id); Ok(c.Has("data\\x\\new1.pac") && c.Read("data\\x\\new1.pac") == "my skin", way + ": gone");
+      }
+    });
+    Test("last copy: a skin added while the mod was on is copied by Remove", () => {
+      foreach (bool off in new[] { true, false }) { var c = new Old(); c.Install(); File.WriteAllText(c.P("data\\x\\skin.pac"), "my skin"); if (off) c.m.TurnOff(c.man.id); var i = c.m.Get(c.man.id); string q = c.m.RemoveQuestion(i); c.m.Copied = false; c.m.Remove(c.man.id); Ok(Saved(c.m, c.man.id).Contains("data/x/skin.pac=my skin"), "off " + off + ": " + Saved(c.m, c.man.id)); Ok(q.Contains("other files that were added or changed") && c.m.RemoveNote(i).Contains("other files that were added or changed") && c.m.RemoveNote(i).Contains("copies\\" + c.man.id), q + c.m.RemoveNote(i)); }
+    });
+    Test("last copy: saved settings that a retry didn't use are copied", () => {
+      var c = new Old(); c.Install(); File.WriteAllText(c.P("mod.ini"), Ini0.Replace("p1=P1", "p1=Newer")); c.m.TurnOff(c.man.id); Ok(File.ReadAllText(Path.Combine(c.data, "saved\\old-mod\\mod.ini")).Contains("p1=Newer"), "not saved");
+      // as after a turn-on that failed and couldn't be undone: on the list, with an older file in the game
+      var i = c.m.Get(c.man.id); i.on = i.busy = true; i.already = new List<string>(); i.files.Add(new Placed { path = "mod.ini", keep = true, sha256 = "x" }); File.WriteAllText(c.P("mod.ini"), Ini0.Replace("p1=P1", "p1=Older")); c.m.SaveOptions(); c.m.TurnOn(c.man.id, true); c.m.Remove(c.man.id); Ok(Saved(c.m, c.man.id).Contains("p1=Newer"), Saved(c.m, c.man.id));
+    });
+    Test("last copy: a setting changed after a half-finished Off doesn't touch the player's own file", () => {
+      var c = new Case(); File.WriteAllText(c.P("mod.ini"), "[names]\r\np1=Mine\r\n"); c.Add(c.Publish(c.Man("1.0.0", "z.bin"), "OURS 1"), true); using (new FileStream(c.P("z.bin"), FileMode.Open, FileAccess.Read, FileShare.Read)) Throws<Problem>(() => c.m.TurnOff(c.id)); Ok(c.Read("mod.ini").Contains("p1=Mine"), "not back");
+      c.m.Change(c.id, c.F("p1"), "Vy"); Ok(c.Read("mod.ini") == "[names]\r\np1=Mine\r\n", "changed: " + c.Read("mod.ini")); Ok(c.m.Read(c.id)[c.F("p1")] == "Vy", "not saved"); c.m.TurnOff(c.id); c.m.TurnOn(c.id, true); Ok(c.m.Read(c.id)[c.F("p1")] == "Vy" && c.Read("mod.ini").Contains("p1=Vy"), "not used"); c.m.Remove(c.id); Ok(c.Read("mod.ini") == "[names]\r\np1=Mine\r\n", "removed");
+    });
+    Test("last copy: originals that couldn't go back are moved to the copies", () => {
+      var c = new Old(); File.WriteAllText(c.P("lib.dll"), "my own lib"); c.Install(force: true); File.WriteAllText(c.P("lib.dll"), "another mod's"); c.m.Copied = false; var left = c.m.Remove(c.man.id); Ok(left.Contains("lib.dll") && c.Read("lib.dll") == "another mod's", "changed file"); Ok(Saved(c.m, c.man.id).Contains("lib.dll=my own lib") && c.m.Copied, Saved(c.m, c.man.id)); string o = Path.Combine(c.data, "originals"); Ok(!Directory.Exists(o) || Directory.GetFiles(o, "*", SearchOption.AllDirectories).Length == 0, "still in originals");
+    });
+    Test("last copy: a file whose saving was cut short is copied too", () => { var c = new Old(); c.Install(); File.WriteAllText(c.P("data\\x\\skin.pac"), "my skin"); c.m.TurnOff(c.man.id); string s = Path.Combine(c.data, "saved\\old-mod\\data\\x\\skin.pac"); File.Move(s, s + ".mixold"); File.WriteAllText(s + ".mixtmp", "half"); c.m.Remove(c.man.id); Ok(Saved(c.m, c.man.id).Contains("skin.pac=my skin") && !Saved(c.m, c.man.id).Contains("half"), Saved(c.m, c.man.id)); });
+  }
+
   static void Yours() {
     Again();
+    LastCopy();
     Test("yours: adding a hand-made install copies settings, progress and a self-built file first", () => {
       var c = new Old(); HandMade(c); c.m.TakePack(c.man, c.m.PackByHand(c.man)); c.m.Add(c.Publish()).Wait(); Ok(c.m.Get(c.man.id).taken == true && c.m.Copied, "not remembered"); Ok(Saved(c.m, c.man.id) == "Extra/progress.json=level 3,hook.dll=OURS self-built,mod.ini=[names]|p1=Vy|", Saved(c.m, c.man.id));
       c.Fresh(); Ok(c.m.Get(c.man.id).taken == true, "forgotten"); c.Install("1.1.0", "OURS 2"); c.m.TurnOff(c.man.id); c.m.TurnOn(c.man.id); Ok(c.m.Get(c.man.id).taken == true, "forgotten by an update"); Ok(!Saved(c.m, c.man.id).Contains("OURS 1") && !Saved(c.m, c.man.id).Contains("OURS 2"), "our own files copied: " + Saved(c.m, c.man.id));

@@ -66,7 +66,7 @@ What changed in each version is in [the changelog](https://github.com/mixutin/mi
 
 ## Uninstall
 
-Press Remove in the app. A copy of your settings and progress stays in the app's folder. If you did it by hand, delete the files you copied in steps 2 and 3. You can also delete the older game's whole folder. No original game file is changed. Saves are kept by Steam and shared with your normal game.
+Press Remove in the app. A copy of your settings, your progress and any files you added stays in the app's folder. If you did it by hand, delete the files you copied in steps 2 and 3. You can also delete the older game's whole folder. No original game file is changed. Saves are kept by Steam and shared with your normal game.
 
 ## Credits
 

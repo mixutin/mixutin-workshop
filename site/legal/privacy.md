@@ -29,7 +29,7 @@ Some mods need files from someone else's mod. When you press Download on that st
 
 To find a game, the app reads Steam's list of installed games on your PC. For an older copy of a game it also reads what Steam's console wrote about that download. It never sees your Steam sign-in, and none of this leaves your PC.
 
-Your settings, game folders and installed mods are kept on your PC, in `%LOCALAPPDATA%\MixutinWorkshop`. So are copies of your saves, if you ask the app to make them, and copies of your settings and progress in a mod, which the app makes when it takes over or removes one. The app also adds a Windows registry entry, so that the install buttons on the site can open it. **Deleting it:** remove your mods in the app, then delete the app and that folder. Copies of your saves, settings and progress are in that folder too, so move the ones you want to keep first. The registry entry only holds the app's location, and you can delete it too: `HKEY_CURRENT_USER\Software\Classes\mixutinworkshop`.
+Your settings, game folders and installed mods are kept on your PC, in `%LOCALAPPDATA%\MixutinWorkshop`. So are copies of your saves, if you ask the app to make them, and copies of your settings, your progress and other files that didn't come with a mod, which the app makes before it replaces or removes them. The app also adds a Windows registry entry, so that the install buttons on the site can open it. **Deleting it:** remove your mods in the app, then delete the app and that folder. The copies are in that folder too, so move the ones you want to keep first. The registry entry only holds the app's location, and you can delete it too: `HKEY_CURRENT_USER\Software\Classes\mixutinworkshop`.
 
 ## Pulsar
 
