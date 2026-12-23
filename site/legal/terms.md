@@ -2,7 +2,7 @@ These terms cover 0x11a.org, the Multiverse Studio app (called Mixutin Workshop 
 
 ## What you get
 
-Everything here is free. Multiverse Studio is an indie group of friends, not a registered company. I'm Mixutin, who started it, and I run these things as a hobby. I can change, pause or stop any of it at any time.
+Everything here is free. Multiverse Studio is a hobby indie studio, not a registered company. I'm Mixutin, who started it, and I run these things as a hobby. I can change, pause or stop any of it at any time.
 
 The code is open source under the [MIT licence](https://github.com/mixutin/mixutin-workshop/blob/main/LICENSE). You may use, change and share it under that licence, and nothing here takes that away.
 

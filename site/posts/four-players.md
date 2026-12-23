@@ -1,6 +1,7 @@
 ---
 title: Fitting four players into a two-player game
 date: 2026-12-22
+author: michael
 summary: LEGO Star Wars has room for eight characters in a party. Its loops just stop counting at two.
 image: /shots/level2.webp
 alt: Four players in level 2, each with a name tag, hearts and stud count.

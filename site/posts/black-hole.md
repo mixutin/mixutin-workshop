@@ -1,6 +1,7 @@
 ---
 title: The black hole on this site isn't a video
 date: 2026-12-22
+author: michael
 summary: Your graphics card follows light around it, one pixel at a time. Here's how that works.
 image: /shots/hole.webp
 alt: A black hole with a glowing orange disk bent over the top of it.

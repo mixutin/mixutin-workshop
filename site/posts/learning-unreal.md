@@ -1,6 +1,7 @@
 ---
 title: Starting today, I'm learning Unreal Engine
 date: 2026-12-23
+author: michael
 summary: After Unity and Roblox Studio, I'm adding a third engine. Here's what carries over and what doesn't.
 image: /shots/learning-unreal.webp
 alt: Four connected boxes like in Unreal's visual scripting, reading Event BeginPlay, Learn Unreal, Break something and Fix it, with a line back to Break something.

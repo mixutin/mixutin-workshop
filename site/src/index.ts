@@ -1,4 +1,5 @@
 import { NAME } from "./brand";
+import { MEMBERS } from "./members";
 import { allMods, countDownload, cover, history, latest, oneMod, release } from "./data";
 import { type BotKeys, deliver, interact } from "./bot";
 import { forum, tidyForum } from "./forum";
@@ -7,7 +8,7 @@ import { Html } from "./html";
 import { edition, editions, newsFeed } from "./news";
 import { POSTS, feed } from "./blog";
 import { MIRROR } from "./mirror-files";
-import { aboutPage, appPage, blogPage, dauntlessPage, discordPage, ds4Page, homePage, legalPage, modPage, modsPage, newsDayPage, newsPage, notFoundPage, postPage, projectsPage, pulsarPage, skillsPage } from "./pages";
+import { aboutPage, appPage, memberBlogPage, memberPage, blogPage, dauntlessPage, discordPage, ds4Page, homePage, legalPage, modPage, modsPage, newsDayPage, newsPage, notFoundPage, postPage, projectsPage, pulsarPage, skillsPage } from "./pages";
 
 const HEADERS: Record<string, string> = {
   "content-security-policy": "default-src 'none'; style-src 'self'; img-src 'self'; frame-src https://www.youtube-nocookie.com https://www.tiktok.com; font-src 'self'; script-src 'self'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'",
@@ -86,6 +87,12 @@ export default {
       if (pathname === "/mods") return page(modsPage(await allMods(env.DB)));
       if (pathname === "/projects") return page(projectsPage());
       if (pathname === "/about") return page(aboutPage());
+      if (pathname === "/members") return Response.redirect(`${url.origin}/about#members`, 302);
+      const who = /^\/members\/([a-z0-9-]+)(\/blog|\/feed\.xml)?$/.exec(pathname);
+      if (who) {
+        const m = MEMBERS.find((x) => x.id === who[1]); if (!m) return page(notFoundPage(), 404);
+        return who[2] === "/feed.xml" ? new Response(feed(m), { headers: { ...HEADERS, "content-type": "application/rss+xml; charset=utf-8", "cache-control": "public, max-age=600" } }) : page(who[2] ? memberBlogPage(m) : memberPage(m, await allMods(env.DB)));
+      }
       if (pathname === "/skills") return page(skillsPage());
       if (pathname === "/blog") return page(blogPage());
       if (pathname === "/blog/feed.xml") return new Response(feed(), { headers: { ...HEADERS, "content-type": "application/rss+xml; charset=utf-8", "cache-control": "public, max-age=600" } });
