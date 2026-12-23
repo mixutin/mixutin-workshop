@@ -1,6 +1,7 @@
 # Drives the real window through Baby Mode, Easier Barotrauma and Couch Co-op, from the list to removing them. guided.ps1 -Root <folder> -Server <url>, both from stand-in.mjs.
 # It never presses "Copy and open Steam", so your clipboard and Steam stay as they are.
 param([string]$Root, [string]$Server)
+if (-not $Root -or -not (Test-Path "$Root\steam\steamapps")) { throw "Start stand-in.mjs first. Without its Steam folder this could change your own games." }
 . "$PSScriptRoot\ui-tools.ps1"
 $env:MIXUTIN_DATA = "$Root\data"; $env:MIXUTIN_STEAM = "$Root\steam"; $env:MIXUTIN_SERVER = $env:MIXUTIN_GITHUB = $Server; $env:MIXUTIN_PADS = '120ps'
 $normal = "$Root\steam\steamapps\common\Devil May Cry HD Collection"; $copy = "$Root\steam\steamapps\content\app_631510\depot_631511"

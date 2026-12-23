@@ -1,5 +1,6 @@
 # Drives the real window against a made-up Steam folder: install, change settings, turn off and on, remove. ui.ps1 -Root <folder> -Server <url>
 param([string]$Root, [string]$Server)
+if (-not $Root -or -not (Test-Path "$Root\steam\steamapps")) { throw "Start stand-in.mjs first. Without its Steam folder this could change your own games." }
 . "$PSScriptRoot\ui-tools.ps1"
 $env:MIXUTIN_DATA = "$Root\data"; $env:MIXUTIN_STEAM = "$Root\steam"; $env:MIXUTIN_SERVER = $Server; $game = "$Root\steam\steamapps\common\Lego Star Wars Saga"
 try {
