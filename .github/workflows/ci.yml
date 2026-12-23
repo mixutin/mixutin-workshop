@@ -27,6 +27,9 @@ jobs:
           npx wrangler d1 migrations apply DB --local
           node ../tools/publish.mjs lsw-4-players --local
           node ../tools/publish.mjs dmc-baby-mode --local
+          # Crimson.dll is built from Crimson's own source, not here. A stand-in is enough to test the page.
+          echo stand-in > ../mods/dmc3-couch-co-op/build/Crimson.dll
+          node ../tools/publish.mjs dmc3-couch-co-op --local
           node ../tools/mirror.mjs --local
           npx wrangler d1 execute DB --local --file test/news.sql
           npx wrangler dev --local --port 8787 --ip 127.0.0.1 &
