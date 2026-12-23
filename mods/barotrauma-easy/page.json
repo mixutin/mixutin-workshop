@@ -31,11 +31,11 @@
   ],
   "limits": [
     "After installing, turn it on in the game under Mods.",
-    "You get the normal strength. A lighter and a stronger one are in the readme.",
+    "The app lets you choose from three strengths. App 1.0 and copying by hand give you the normal one.",
     "Made for game version 1.15.41.0. A big game update may need a new version of the mod.",
     "Starting supplies only change in new campaigns.",
     "Oxygen tanks last as long as before.",
     "Tested in short single-player and server rounds, not yet in a long campaign."
   ],
-  "notes": "First version. More health, healing, money, supplies and loot."
+  "notes": "Choose how much easier it gets: a little, clearly or very. Needs app 1.1.0."
 }

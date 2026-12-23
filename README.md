@@ -8,7 +8,7 @@ My game mods, the Windows app that installs them, and the site at [0x11a.org](ht
 
 | Folder | What it is |
 |---|---|
-| [`mods/`](mods) | The mods: [4 Players](mods/lsw-4-players) for LEGO Star Wars: The Complete Saga, and [Couch Co-op](mods/dmc3-couch-co-op) and [Baby Mode](mods/dmc-baby-mode) for Devil May Cry HD Collection, and [Easier Barotrauma](mods/barotrauma-easy) |
+| [`mods/`](mods) | The mods: [4 Players](mods/lsw-4-players) for LEGO Star Wars: The Complete Saga, [Couch Co-op](mods/dmc3-couch-co-op) and [Baby Mode](mods/dmc-baby-mode) for Devil May Cry HD Collection, and [Easier Barotrauma](mods/barotrauma-easy) |
 | [`app/`](app) | The mod manager. C# and WPF, one exe, nothing else to install on Windows 10 and 11 |
 | [`site/`](site) | The website and download server. A Cloudflare Worker with D1 and R2 |
 | [`tools/`](tools) | `publish.mjs`, which puts a mod, the app or [Pulsar](https://github.com/mixutin/pulsar) on the site, and `mirror.mjs`, which copies the programs in `site/src/mirror-files.ts` from their official pages |
@@ -45,13 +45,15 @@ npm run dev
 
 Load the test news with `npx wrangler d1 execute DB --local --file test/news.sql`. With the site running on port 8787, `npm test` checks it. Set `MIXUTIN_SERVER=http://127.0.0.1:8787` and `MIXUTIN_DATA=<an empty folder>` to run the app against it.
 
-To try mods that need steps first without the real game, run `node app\test\stand-in.mjs <an empty folder>`. It makes a small Steam folder with stand-in games, serves the mods in `mods/*/build` on port 8790 and stays on. `app\test\guided.ps1 -Root <that folder> -Server http://127.0.0.1:8790` then goes through Baby Mode and Couch Co-op in the real window, and `app\test\ui.ps1` does the same for 4 Players. They use Windows' accessibility tools, not your mouse, and never open Steam.
+To try mods that need steps first without the real game, run `node app\test\stand-in.mjs <an empty folder>`. It makes a small Steam folder with stand-in games, serves the mods in `mods/*/build` on port 8790 and stays on. `app\test\guided.ps1 -Root <that folder> -Server http://127.0.0.1:8790` then goes through Baby Mode, Easier Barotrauma and Couch Co-op in the real window, and `app\test\ui.ps1` does the same for 4 Players. They use Windows' accessibility tools, not your mouse, and never open Steam.
 
 ## Add a mod
 
 Make a folder in `mods/` with a `mod.json` (what the app needs), a `page.json` (what the site shows) and the files. The card gets the game's own art from Steam, unless `page.json` names a `cover` in `site/public/shots`. Then run `node tools\publish.mjs <id>`. A published version can't be changed, so raise the version number for every release.
 
 In `settings`, a group with `"setup": true` is asked right after installing. The rest is on the mod's page. A field can have `labels` for its `options`, and `need` hides it until another setting is high enough, such as player 4's name.
+
+A mod can come in `variants`, such as [Easier Barotrauma](mods/barotrauma-easy/mod.json) in three strengths. The app asks for one after installing and swaps the files when you pick another. The default one is built to the usual place, the others to `build/variants/<id>/`. A `marker` is text that only that variant's files have, so the app recognises one that's already in the game. `game.madeFor` is the game version the mod was made for, and the app warns when yours is another. App 1.0 ignores both and installs the default, so these mods can stay in format 1.
 
 A mod that needs something first uses `"format": 2` in `mod.json`. App 1.0 doesn't see those mods, 1.1 and newer do. [Couch Co-op](mods/dmc3-couch-co-op/mod.json) uses all of it:
 

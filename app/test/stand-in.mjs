@@ -9,7 +9,8 @@ import { fileURLToPath } from "node:url";
 const repo = join(dirname(fileURLToPath(import.meta.url)), "../.."), [root, port = "8790"] = process.argv.slice(2); if (!root || (existsSync(root) && readdirSync(root).length)) throw new Error("Give an empty folder.");
 const put = (f, data) => { mkdirSync(dirname(f), { recursive: true }); writeFileSync(f, data); }, sha = (b) => createHash("sha256").update(b).digest("hex"), json = (f) => JSON.parse(readFileSync(f, "utf8"));
 const zip = (dir, file) => { execFileSync(join(process.env.SystemRoot, "System32/tar.exe"), ["-a", "-cf", file, "-C", dir, ...readdirSync(dir)]); return readFileSync(file); }, web = {}, steam = join(root, "steam");
-for (const [id, name, exe] of [[32440, "Lego Star Wars Saga", "LEGOStarWarsSaga.exe"], [631510, "Devil May Cry HD Collection", "dmcLauncher.exe"]]) { put(join(steam, `steamapps/appmanifest_${id}.acf`), `"AppState"{"installdir" "${name}"}`); put(join(steam, `steamapps/common/${name}/${exe}`), "stand-in"); }
+for (const [id, name, exe] of [[32440, "Lego Star Wars Saga", "LEGOStarWarsSaga.exe"], [631510, "Devil May Cry HD Collection", "dmcLauncher.exe"], [602960, "Barotrauma", "Barotrauma.exe"]]) { put(join(steam, `steamapps/appmanifest_${id}.acf`), `"AppState"{"installdir" "${name}"}`); put(join(steam, `steamapps/common/${name}/${exe}`), "stand-in"); }
+put(join(steam, "steamapps/common/Barotrauma/Barotrauma.exe"), readFileSync(join(process.env.SystemRoot, "System32/where.exe"))); put(join(steam, "steamapps/common/Barotrauma/LocalMods/info.txt"), "the game's own"); // where.exe has a version number, and not the one the mod was made for
 put(join(steam, "steamapps/common/Devil May Cry HD Collection/dmc3.exe"), "the normal game"); put(join(steam, "userdata/1/631510/remote/dmc3.sav"), "save"); put(join(steam, "logs/console_log.txt"), "");
 
 const entries = readdirSync(join(repo, "mods")).map((id) => {
@@ -20,7 +21,7 @@ const entries = readdirSync(join(repo, "mods")).map((id) => {
     p.files = names.length; p.room = names.reduce((a, n) => a + statSync(join(out, n)).size, 0); p.contents = sha(names.map((n) => n.toLowerCase()).sort().map((n) => `${n}\0${sha(readFileSync(join(out, names.find((x) => x.toLowerCase() === n))))}\n`).join(""));
     p.url = p.url.replace(/\.rar$/, ".zip"); const b = zip(out, join(root, "pack.zip")); p.size = b.length; p.sha256 = sha(b); web[new URL(p.url).pathname] = b;
   }
-  const out = join(root, "mods", id); put(join(out, "mod.json"), JSON.stringify(m)); for (const f of m.files) put(join(out, "files", f.path), file(f.path)); const b = zip(out, join(root, `${id}.zip`)); web[`/download/${id}/${m.version}`] = b;
+  const out = join(root, "mods", id); put(join(out, "mod.json"), JSON.stringify(m)); for (const f of m.files) put(join(out, "files", f.path), file(f.path)); if (m.variants) for (const o of m.variants.options.filter((o) => o.id !== m.variants.default)) for (const f of m.files) put(join(out, "variants", o.id, f.path), file(`variants/${o.id}/${f.path}`)); const b = zip(out, join(root, `${id}.zip`)); web[`/download/${id}/${m.version}`] = b;
   return { version: m.version, sha256: sha(b), size: b.length, notes: json(join(dir, "page.json")).notes, released: "2030-01-01T00:00:00Z", downloads: 1, cover: `/shots/steam-${m.game.steamAppId}-wide.jpg`, manifest: m };
 });
 const version = json(join(repo, "app/release.json")).version; web["/api/catalog"] = JSON.stringify({ format: 1, app: { version, sha256: "0".repeat(64), size: 1, notes: "" }, mods: entries.filter((e) => e.manifest.format === 1), newer: entries.filter((e) => e.manifest.format > 1) });

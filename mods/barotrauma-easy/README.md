@@ -4,10 +4,8 @@ A Barotrauma mod by Mixutin that makes every difficulty easier. Made for game ve
 
 ## Get it
 
-- **With the app:** open [Easier Barotrauma](https://0x11a.org/mods/barotrauma-easy) and press Install with the app.
-- **By hand:** download the zip from the same page and copy the `LocalMods` folder inside `files` into the game's folder (in Steam: right-click Barotrauma, Manage, Browse local files).
-
-Both give you the normal strength.
+- **With the app:** open [Easier Barotrauma](https://0x11a.org/mods/barotrauma-easy) and press Install with the app. It asks how much easier you want it.
+- **By hand:** download the zip from the same page and copy the `LocalMods` folder inside `files` into the game's folder (in Steam: right-click Barotrauma, Manage, Browse local files). That's the normal strength. The other two are in `variants`, each with its own `LocalMods` folder.
 
 ## Turn it on
 
@@ -40,7 +38,9 @@ If you use other mods, keep this one near the top of the list.
 
 ## Change how easy it is
 
-Download this repository (Code, Download ZIP), close the game and double-click `Change strength.cmd` in `mods/barotrauma-easy`. For your own numbers, edit `strengths.json`, run `python build.py`, then `Change strength.cmd`.
+**In the app** (1.1.0 or newer): close the game, open Easier Barotrauma under My mods and pick another one. If you put the mod in by hand, press "Add it here" first. The app keeps the strength you have.
+
+**By hand:** download this repository (Code, Download ZIP), close the game and double-click `Change strength.cmd` in `mods/barotrauma-easy`. For your own numbers, edit `strengths.json`, run `python build.py`, then `Change strength.cmd`. The app doesn't know your own numbers: when you add the mod there or change the strength, it puts its own files in.
 
 ## With friends
 
@@ -48,11 +48,11 @@ The host needs the mod turned on. Friends don't have to install anything: when t
 
 ## Turn it off
 
-Disable it in **Mods**. The bonuses go away and the money and items you got stay. To delete it, remove `LocalMods\Easier Barotrauma` from the game's folder.
+Disable it in **Mods**. The bonuses go away and the money and items you got stay. To delete it, press Remove in the app, or remove `LocalMods\Easier Barotrauma` from the game's folder.
 
 ## How it's made
 
-Plain XML, no Lua or C#. `build.py` reads the installed game (it never changes it) and writes the mod in three strengths to `presets/`. Almost everything is added next to the game's own content. Only the three starting supply lists (easy, normal, hard) are replaced, so another mod that changes those will clash with this one. After a big game update, run `build.py` again.
+Plain XML, no Lua or C#. `build.py` reads the installed game (it never changes it) and writes the mod in three strengths to `presets/`. Almost everything is added next to the game's own content. Only the three starting supply lists (easy, normal, hard) are replaced, so another mod that changes those will clash with this one. After a big game update, run `build.py` again. `build.cmd` puts the strengths in place for publishing.
 
 ## Tested
 

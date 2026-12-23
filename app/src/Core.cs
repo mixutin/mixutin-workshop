@@ -26,9 +26,12 @@ namespace MixutinWorkshop {
     public Game game { get; set; } public List<ModFile> files { get; set; } public List<string> leftovers { get; set; } public Settings settings { get; set; }
     /// <summary>What the mod needs first. Only in format 2, which older apps skip. made: files the mod writes in the game while you play. They're put aside while it's off.</summary>
     public Pack pack { get; set; } public List<string> made { get; set; } public bool saves { get; set; } public bool controllers { get; set; } public List<Tip> guide { get; set; }
+    /// <summary>The same files in other strengths or styles. App 1.0 doesn't know this and installs the normal one, so format 1 may have it too.</summary>
+    public Variants variants { get; set; }
   }
   public class Game { public string name { get; set; } public int steamAppId { get; set; } public string exe { get; set; } /// <summary>Set when the mod needs an older copy of the game, in its own folder.</summary>
-    public Copy copy { get; set; } public string Called() { return copy != null ? copy.name : name; } }
+    public Copy copy { get; set; } /// <summary>The version of the game the mod was made for, when another one deserves a word of warning.</summary>
+    public string madeFor { get; set; } public string Called() { return copy != null ? copy.name : name; } }
   /// <summary>marker: text inside every version of our own file, so a copy that was put there by hand is recognised. keep: a settings file, which is saved when the mod is turned off.</summary>
   public class ModFile { public string path { get; set; } public string marker { get; set; } public bool keep { get; set; } }
   public class Settings { public string file { get; set; } public List<Group> groups { get; set; } }
@@ -44,7 +47,9 @@ namespace MixutinWorkshop {
     public string gameDir { get; set; } public Manifest manifest { get; set; } public List<Placed> files { get; set; } = new List<Placed>();
     public bool on { get; set; } /// <summary>true while files are being moved. Still true at the next start means it was cut short.</summary>
     public bool busy { get; set; } /// <summary>Files that look like ones the mod makes, but were there first.</summary>
-    public List<string> already { get; set; }
+    public List<string> already { get; set; } /// <summary>Which of the mod's variants is in, or null for a mod without them.</summary>
+    public string variant { get; set; } /// <summary>Folders the game had before the mod. They stay when they're empty.</summary>
+    public List<string> folders { get; set; }
   }
   public class Placed { public string path { get; set; } public string sha256 { get; set; } public bool keep { get; set; } public string marker { get; set; } public bool backup { get; set; }
     /// <summary>The hash of the version before this one. During an update either may be on disk.</summary>
@@ -81,7 +86,7 @@ namespace MixutinWorkshop {
       bool ok = m != null && m.id != null && Id.IsMatch(m.id) && m.version != null && Ver.IsMatch(m.version) && !string.IsNullOrWhiteSpace(m.name)
         && m.game != null && !string.IsNullOrWhiteSpace(m.game.name) && SafePath(m.game.exe) && m.files != null && m.files.Count > 0 && m.files.All(f => f != null && SafePath(f.path))
         && m.files.Select(f => f.path.ToLowerInvariant()).Distinct().Count() == m.files.Count && !m.files.Any(f => Same(f.path, m.game.exe))
-        && (m.leftovers == null || m.leftovers.All(SafePath)) && (m.settings == null || (m.files.Any(f => f.keep && f.path == m.settings.file) && m.settings.groups != null && m.settings.groups.All(g => g != null && g.fields != null && g.fields.All(f => f != null && f.type != null && !string.IsNullOrEmpty(f.section) && !string.IsNullOrEmpty(f.key) && f.label != null && (f.need == null || f.need.section != null && f.need.key != null))))) && (m.guide == null || m.guide.All(t => t != null && t.title != null && t.text != null)) && CheckMore(m);
+        && (m.leftovers == null || m.leftovers.All(SafePath)) && (m.settings == null || (m.files.Any(f => f.keep && f.path == m.settings.file) && m.settings.groups != null && m.settings.groups.All(g => g != null && g.fields != null && g.fields.All(f => f != null && f.type != null && !string.IsNullOrEmpty(f.section) && !string.IsNullOrEmpty(f.key) && f.label != null && (f.need == null || f.need.section != null && f.need.key != null))))) && (m.guide == null || m.guide.All(t => t != null && t.title != null && t.text != null)) && (m.variants == null || m.variants.Ok() && m.files.Any(f => !f.keep)) && (m.game.madeFor == null || Regex.IsMatch(m.game.madeFor, @"\A\d{1,6}(\.\d{1,6}){1,3}\z")) && CheckMore(m);
       if (!ok) throw new Problem((m == null || m.name == null ? "This mod" : m.name) + " can't be read by this version of the app. Update the app and try again.");
     }
     public static bool Same(string a, string b) { return string.Equals(a, b, StringComparison.OrdinalIgnoreCase); }
@@ -280,13 +285,14 @@ namespace MixutinWorkshop {
     static bool Marked(string file, string marker) { return !string.IsNullOrEmpty(marker) && new FileInfo(file).Length < 64 << 20 && Latin.GetString(File.ReadAllBytes(file)).Contains(marker); }
 
     /// <summary>Puts a package's files into the game folder. Either everything is in place afterwards or everything is as it was.</summary>
-    public void Put(string zip, string dir, bool replaceForeign, IProgress<double> progress = null) {
+    public void Put(string zip, string dir, bool replaceForeign, IProgress<double> progress = null, string variant = null) {
       Manifest m; var data = new Dictionary<string, Func<byte[]>>(StringComparer.OrdinalIgnoreCase); var hash = new Dictionary<string, string>(StringComparer.OrdinalIgnoreCase);
       if (!File.Exists(zip)) throw new Problem("The mod's files are missing from this PC. Remove the mod and install it again.");
       try {
         using (var z = ZipFile.OpenRead(zip)) {
           Func<string, byte[]> read = n => { var e = z.GetEntry(n); if (e == null) throw new Problem("The mod's package isn't complete: " + n + " is missing."); if (e.Length > 1L << 30) throw new Problem("The mod's package is too big."); using (var s = e.Open()) using (var o = new MemoryStream()) { s.CopyTo(o); return o.ToArray(); } };
-          m = json.Deserialize<Manifest>(Encoding.UTF8.GetString(read("mod.json"))); Rules.Check(m); foreach (var f in m.files) { byte[] b = read("files/" + f.path); data[f.path] = () => b; hash[f.path] = Hash(b); }
+          m = json.Deserialize<Manifest>(Encoding.UTF8.GetString(read("mod.json"))); Rules.Check(m); variant = m.variants == null ? null : m.variants.Has(variant) ? variant : InGame(m, dir) ?? (Get(m.id) != null && m.variants.Has(Get(m.id).variant) ? Get(m.id).variant : m.variants.@default);
+          foreach (var f in m.files) { byte[] b = read((variant == null || f.keep || variant == m.variants.@default ? "files/" : "variants/" + variant + "/") + f.path); data[f.path] = () => b; hash[f.path] = Hash(b); }
         }
       } catch (InvalidDataException e) { throw new Problem("The mod's package is damaged. Remove the mod and install it again.", e); }
       NotRunning(m.game, dir); if (!File.Exists(Path.Combine(dir, m.game.exe))) throw new Problem("Can't find " + m.game.exe + " in " + dir + ".");
@@ -300,7 +306,7 @@ namespace MixutinWorkshop {
       var old = Get(m.id); if (old != null && !Deleted(old)) MustFollow(old); if (old != null && old.on && !SameDir(old.gameDir, dir)) { TurnOff(m.id); old = Get(m.id); }
 
       // Decide what happens to each file before touching anything.
-      var next = new Install { gameDir = dir, manifest = m, on = true, busy = true }; var foreign = new List<string>(); var before = new Dictionary<string, byte[]>(); var skip = new HashSet<string>(); var save = new HashSet<string>(); var had = (old != null && old.on ? old.files : new List<Placed>()).GroupBy(x => x.path, StringComparer.OrdinalIgnoreCase).ToDictionary(x => x.Key, x => x.First(), StringComparer.OrdinalIgnoreCase);
+      var next = new Install { gameDir = dir, manifest = m, on = true, busy = true, variant = variant }; var foreign = new List<string>(); var before = new Dictionary<string, byte[]>(); var skip = new HashSet<string>(); var save = new HashSet<string>(); var had = (old != null && old.on ? old.files : new List<Placed>()).GroupBy(x => x.path, StringComparer.OrdinalIgnoreCase).ToDictionary(x => x.Key, x => x.First(), StringComparer.OrdinalIgnoreCase);
       bool byHand = m.files.Any(f => { string to = Rules.Inside(dir, f.path); return File.Exists(to) && Marked(to, f.marker); });
       foreach (var f in files) {
         string to = Rules.Inside(dir, f.path), kept = Kept(m.id, f.path); bool there = File.Exists(to); Placed was; had.TryGetValue(f.path, out was);
@@ -314,6 +320,8 @@ namespace MixutinWorkshop {
       }
       if (foreign.Count > 0 && !replaceForeign) throw new ForeignFiles(foreign.Count > 3 ? foreign.Take(2).Concat(new[] { (foreign.Count - 2) + " more files" }) : foreign);
       if (m.made != null) next.already = old != null && old.on ? old.already : byHand ? null : Made(dir, m.made, next.files);
+      var parents = files.SelectMany(f => Parents(f.path)).Distinct(StringComparer.OrdinalIgnoreCase).Where(d => Directory.Exists(Rules.Inside(dir, d))).ToList();
+      if (old != null && old.on && old.folders != null) next.folders = old.folders; else if (old != null && old.on || byHand) { var own = files.Select(f => f.path.Substring(0, Math.Max(0, f.path.LastIndexOf('/')))).ToList(); next.folders = parents.Where(d => !own.Contains(d, StringComparer.OrdinalIgnoreCase)).ToList(); } else next.folders = parents;
       var gone = had.Values.Where(x => !hash.ContainsKey(x.path)).ToList();
 
       next.files.AddRange(gone); // listed until they are out, so a cut-short update still knows about them
@@ -321,7 +329,7 @@ namespace MixutinWorkshop {
       int at = old == null ? -1 : State.installs.IndexOf(old); if (at < 0) State.installs.Add(next); else State.installs[at] = next; Save(); var wrote = new List<string>();
       try { foreach (var f in files) if (!skip.Contains(f.path)) { byte[] b = data[f.path](); wrote.Add(f.path); Write(Rules.Inside(dir, f.path), b); if (progress != null && wrote.Count % 8 == 0) progress.Report((double)wrote.Count / before.Count); } if (m.made != null) Return(m, dir); next.busy = false; Save(); }
       catch (Exception e) {
-        next.busy = true; try { foreach (string f in wrote) { string to = Rules.Inside(dir, f); if (before[f] == null) Gone(to); else if (!File.Exists(to) || !File.ReadAllBytes(to).SequenceEqual(before[f])) Write(to, before[f]); } Tidy(dir, wrote.Where(f => before[f] == null)); if (old == null) State.installs.Remove(next); else State.installs[State.installs.IndexOf(next)] = old; Save(); }
+        next.busy = true; try { foreach (string f in wrote) { string to = Rules.Inside(dir, f); if (before[f] == null) Gone(to); else if (!File.Exists(to) || !File.ReadAllBytes(to).SequenceEqual(before[f])) Write(to, before[f]); } Tidy(dir, wrote.Where(f => before[f] == null), parents); if (old == null) State.installs.Remove(next); else State.installs[State.installs.IndexOf(next)] = old; Save(); }
         catch (Exception x) when (x is IOException || x is UnauthorizedAccessException) { /* next.busy stays true, so the next start finishes the clean-up */ }
         throw Explain(e, dir);
       }
@@ -337,7 +345,7 @@ namespace MixutinWorkshop {
     /// <summary>Puts back what the mod wrote before it was turned off. What doesn't fit now stays saved.</summary>
     void Return(Manifest m, string dir) { string root = Path.Combine(Data, "saved", m.id); if (!Directory.Exists(root)) return; foreach (string p in Made(root, m.made, new List<Placed>())) try { string from = Kept(m.id, p), to = Rules.Inside(dir, p); if (File.Exists(to)) continue; Write(to, File.ReadAllBytes(from)); Gone(from); } catch (IOException) { } catch (UnauthorizedAccessException) { } Tidy(root, m.made.Where(p => p.IndexOf('/') > 0)); }
     /// <summary>Removes the folders of these files when they are empty now.</summary>
-    static void Tidy(string dir, IEnumerable<string> paths) { foreach (string d in paths.SelectMany(Parents).Distinct(StringComparer.OrdinalIgnoreCase).OrderByDescending(x => x.Length)) try { var i = new DirectoryInfo(Path.Combine(dir, d.Replace('/', '\\'))); if (i.Exists && (i.Attributes & FileAttributes.ReparsePoint) == 0 && !i.EnumerateFileSystemInfos().Any()) i.Delete(); } catch (IOException) { } catch (UnauthorizedAccessException) { } }
+    static void Tidy(string dir, IEnumerable<string> paths, List<string> keep = null) { foreach (string d in paths.SelectMany(Parents).Where(x => keep == null || !keep.Contains(x, StringComparer.OrdinalIgnoreCase)).Distinct(StringComparer.OrdinalIgnoreCase).OrderByDescending(x => x.Length)) try { var i = new DirectoryInfo(Path.Combine(dir, d.Replace('/', '\\'))); if (i.Exists && (i.Attributes & FileAttributes.ReparsePoint) == 0 && !i.EnumerateFileSystemInfos().Any()) i.Delete(); } catch (IOException) { } catch (UnauthorizedAccessException) { } }
     static string Hash(byte[] b) { using (var s = new MemoryStream(b)) return Rules.Hash(s); }
     static Exception Explain(Exception e, string dir) { if (e is Problem) return e; if (e is UnauthorizedAccessException) return new Problem("Windows didn't let the app change files in " + dir + ". Your antivirus may be blocking it, or the folder is read-only. Nothing was changed.", e); if (e is IOException) return new Problem("A file in the game folder is in use or the disk is full. Close the game and try again. Nothing was changed.", e); return e; }
 
@@ -362,8 +370,8 @@ namespace MixutinWorkshop {
         foreach (string p in made) { string f = Rules.Inside(i.gameDir, p); if (!forget) Write(Kept(id, p), File.ReadAllBytes(f)); Gone(f); }
         foreach (var p in i.files.ToList()) Take(i, p, left);
         foreach (string l in i.manifest.leftovers ?? new List<string>()) Gone(Rules.Inside(i.gameDir, l));
-        Tidy(i.gameDir, paths.Concat(made).Concat(i.manifest.leftovers ?? new List<string>()));
-        i.on = i.busy = false; i.files.Clear(); i.already = null; Save();
+        Tidy(i.gameDir, paths.Concat(made).Concat(i.manifest.leftovers ?? new List<string>()), i.folders);
+        i.on = i.busy = false; i.files.Clear(); i.already = i.folders = null; Save();
       } catch (Exception e) when (e is IOException || e is UnauthorizedAccessException) { throw new Problem("Not everything could be removed, because a file is in use. Close the game and turn the mod off again.", e); }
       return left;
     }
@@ -373,7 +381,7 @@ namespace MixutinWorkshop {
 
     /// <summary>Finishes what was cut short, for example by a power cut: a half-installed mod is taken out again.</summary>
     public List<string> Recover() {
-      var said = new List<string>();
+      var said = new List<string>(); foreach (var i in State.installs) Reread(i);
       foreach (var i in State.installs.Where(i => i.busy).ToList()) try { var left = TurnOff(i.manifest.id); said.Add(i.manifest.name + " didn't finish last time, so it was turned off" + (left.Count == 0 ? " and your game is as it was." : ". " + string.Join(" and ", left) + " was changed by something else and is still in the game folder.") + " Turn it on again when you're ready."); } catch (Problem e) { said.Add(i.manifest.name + " didn't finish last time. " + e.Message); }
       foreach (var i in State.installs.ToList()) try { Follow(i); } catch (IOException) { } catch (UnauthorizedAccessException) { }
       return said;

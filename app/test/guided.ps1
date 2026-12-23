@@ -1,4 +1,4 @@
-# Drives the real window through Baby Mode and Couch Co-op, from the list to removing them. guided.ps1 -Root <folder> -Server <url>, both from stand-in.mjs.
+# Drives the real window through Baby Mode, Easier Barotrauma and Couch Co-op, from the list to removing them. guided.ps1 -Root <folder> -Server <url>, both from stand-in.mjs.
 # It never presses "Copy and open Steam", so your clipboard and Steam stay as they are.
 param([string]$Root, [string]$Server)
 . "$PSScriptRoot\ui-tools.ps1"
@@ -15,6 +15,13 @@ try {
   Press 'Next'; $null = See 'On and off, 2 of 4'; Press 'Next'; Check (See 'Games, 3 of 4') 'Baby Mode: it asks for the games'; Press 'Devil May Cry 2'; Check (Wait-For { (Get-Content "$normal\babymode.ini" -Raw) -match '(?m)^dmc2=0' }) 'Baby Mode: a game can be left out'
   Press 'Next'; Check ((See 'How to play, 4 of 4') -and (See-Like 'Press F8 on the keyboard')) 'Baby Mode: the last page shows how to use it'; Press 'Back'; $null = See 'Games, 3 of 4'; Press 'Next'; Press 'Finish'; Check ((See 'Set up Baby Mode step by step') -and (See-Like 'Press F8 on the keyboard')) 'Baby Mode: the page keeps the instructions'
   Press 'Remove Baby Mode'; Start-Sleep -Milliseconds 500; Press 'Remove'; Check (Wait-For { (Files $normal) -eq $game }) 'Baby Mode: removing it leaves the game as it was'
+
+  $sub = "$Root\steam\steamapps\common\Barotrauma"; $own = Files $sub; $dir = "$sub\LocalMods\Easier Barotrauma"; function Strength { (Get-ChildItem "$dir\*.xml" -ErrorAction SilentlyContinue | ForEach-Object { [regex]::Match((Get-Content $_.FullName -Raw), 'strength: (\w+)').Groups[1].Value } | Sort-Object -Unique) -join ',' }
+  Press 'Browse'; Press 'Install Easier Barotrauma'; Check ((See 'How much easier?, 1 of 2') -and (Strength) -eq 'normal') 'Barotrauma: installs the normal strength and asks'; Press 'How much easier?: Very'; Check (Wait-For { (Strength) -eq 'big' }) 'Barotrauma: picking a strength swaps all its files'
+  Start-Sleep -Milliseconds 700; Press 'Next'; Check ((See 'How to play, 2 of 2') -and (See-Like 'move Easier Barotrauma to the enabled side') -and (See-Like 'Only the host installs it')) 'Barotrauma: it explains how to turn it on in the game'; Check (See-Like 'was made for version 1.15.41.0 of the game, and you have') 'Barotrauma: another version of the game gets a warning'; Press 'Finish'
+  $null = See 'Set up Easier Barotrauma step by step'; Press 'How much easier?: A little'; Check (Wait-For { (Strength) -eq 'light' }) 'Barotrauma: the strength can be changed later'; Start-Sleep -Milliseconds 700; Press 'Easier Barotrauma'; Check (Wait-For { (Files $sub) -eq $own }) 'Barotrauma: turning it off takes it out'; Start-Sleep -Milliseconds 700; Press 'Easier Barotrauma'; Check (Wait-For { (Strength) -eq 'light' }) 'Barotrauma: turning it on keeps the strength'
+  Start-Sleep -Milliseconds 700; Press 'Remove Easier Barotrauma'; Start-Sleep -Milliseconds 500; Press 'Remove'; Check (Wait-For { (Files $sub) -eq $own -and -not (Test-Path $dir) }) 'Barotrauma: removing it leaves the game as it was'
+  Copy-Item "$PSScriptRoot\..\..\mods\barotrauma-easy\presets\big\*" "$sub\LocalMods" -Recurse; Press 'Home'; Press 'Browse'; Press 'Add Easier Barotrauma'; Check ((See 'How much easier?, 1 of 2') -and (See-Like 'Twice the health') -and (Strength) -eq 'big') 'Barotrauma: a copy put in by hand is taken over with its strength'; Press 'Skip the rest'; Press 'Remove Easier Barotrauma'; Start-Sleep -Milliseconds 500; Press 'Remove'; Check (Wait-For { (Files $sub) -eq $own -and -not (Test-Path $dir) }) 'Barotrauma: that copy is removed cleanly too'
 
   Press 'Browse'; Press 'Set up Couch Co-op'; Check (See "Step 1: Get $co") 'Couch Co-op: the steps open instead of an install'; Check (See-Like 'download_depot 631510 631511 7469687047717691926') 'Couch Co-op: the command is on screen'
   Check (See 'Step 4, later: Install Couch Co-op') 'Couch Co-op: installing waits for the steps'

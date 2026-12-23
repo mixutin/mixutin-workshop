@@ -18,7 +18,7 @@ namespace MixutinWorkshop {
   public partial class Ui {
     CopyLook copy; string copyOf = ""; bool looking, stepsOpen; Action<CopyLook> copyMoved; DispatcherTimer watch, padWatch; int at; string cantOpen = "";
     static bool Guided(Manifest x) { return x.game.copy != null || x.pack != null; }
-    static bool HasSetup(Manifest x) { return x.controllers || x.settings != null && x.settings.groups.Any(g => g.setup); }
+    static bool HasSetup(Manifest x) { return x.controllers || x.variants != null || x.settings != null && x.settings.groups.Any(g => g.setup); }
     /// <summary>True when a mod can't simply be installed or switched on, so its page shows the steps.</summary>
     bool StepsFirst(Manifest x) { if (!Guided(x)) return false; var i = m.Get(x.id); return i == null || !i.on && m.Lacks(i.manifest) || Entry(x.id) != null && Rules.Newer(Entry(x.id).version, i.manifest.version) && m.Lacks(Entry(x.id).manifest); }
     static Task Nothing { get { return Task.FromResult(0); } }
@@ -105,6 +105,7 @@ namespace MixutinWorkshop {
     class Part { public string title, note; public Action<StackPanel> fill; }
     List<Part> Parts(Install i) {
       var x = i.manifest; var l = new List<Part>(); if (x.controllers) l.Add(new Part { title = "Controllers", note = "Press a button on each controller. Its box lights up, so you know who is who.", fill = Controllers });
+      if (x.variants != null) l.Add(new Part { title = x.variants.title, note = x.variants.help, fill = p => Variants(p, i) });
       if (x.settings != null) foreach (var g0 in x.settings.groups.Where(g => g.setup)) { var g = g0; l.Add(new Part { title = g.title, note = g.help, fill = p => { Dictionary<Field, string> v; Func<Field, string, bool> set; if (Values(p, i, out v, out set)) GroupOf(p, i, g, v, set); } }); }
       if (x.guide != null && x.guide.Count > 0) l.Add(new Part { title = "How to play", fill = p => Tips(p, i) }); return l;
     }
@@ -115,9 +116,18 @@ namespace MixutinWorkshop {
       Func<Task> finish = () => { m.SetDone(id, "setup"); Go("mod", null, id); Say(x.name + " is ready. Press Play to start the game.", false); return Nothing; }; Action<int> move = to => { at = to; Go("setup", null, id); };
       body.Children.Add(Buttons(at > 0 ? Btn("Back", "Ghost", () => { move(at - 1); return Nothing; }) : null, last ? Btn("Finish", "Main", finish) : Btn("Next", "Main", () => { move(at + 1); return Nothing; }), last ? null : Btn("Skip the rest", "Link", finish)));
     }
+    /// <summary>One choice for the whole mod. Picking another one swaps its files right away.</summary>
+    void Variants(Panel p, Install i) {
+      var x = i.manifest.variants; string id = i.manifest.id; var now = x.Of(i.variant); var row = new WrapPanel { Margin = new Thickness(0, 12, 0, 0) }; p.Children.Add(row);
+      foreach (var o0 in x.options) { var o = o0; var r = new RadioButton { Content = o.label, IsChecked = o == now, Style = (Style)Res("Choice"), GroupName = id + " variant" }; AutomationProperties.SetName(r, x.title + ": " + o.label); r.Checked += async (s, e) => { if (o == now) return; await Do(() => Task.Run(() => m.Pick(id, o.id)), o.label + " is set. The game uses it the next time it starts."); Show(); }; row.Children.Add(r); }
+      if (!string.IsNullOrEmpty(now.text)) p.Children.Add(Line(now.text, 10));
+    }
+    /// <summary>A word of warning when the game has changed since the mod was made.</summary>
+    void Version(Panel p, Manifest x) { string v = m.OtherVersion(x); if (v != null) p.Children.Add(Bad(x.name + " was made for version " + x.game.madeFor + " of the game, and you have " + v + ". It may still work. If something is wrong, turn it off here.")); }
     /// <summary>How the mod is used, with the player's own keys filled in.</summary>
     void Tips(Panel p, Install i) {
       Dictionary<Field, string> v; try { v = m.Read(i.manifest.id); } catch (Exception e) when (e is IOException || e is UnauthorizedAccessException) { v = new Dictionary<Field, string>(); }
+      if (view == "setup") Version(p, i.manifest);
       foreach (var t in i.manifest.guide ?? new List<Tip>()) { p.Children.Add(Text(t.title, "H3", new Thickness(0, 14, 0, 0))); p.Children.Add(Line(Regex.Replace(t.text, @"\{([a-z0-9_]+)\.([a-z0-9_]+)\}", k => { var f = v.Keys.FirstOrDefault(y => y.section == k.Groups[1].Value && y.key == k.Groups[2].Value); return f == null ? "" : f.Label(v[f]); }), 3)); }
     }
     void Controllers(StackPanel p) {

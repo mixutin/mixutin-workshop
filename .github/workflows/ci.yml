@@ -16,6 +16,8 @@ jobs:
         run: '& .\mods\lsw-4-players\build.cmd; if ($LASTEXITCODE) { exit 1 }'
       - name: Build the Devil May Cry mods
         run: '& .\mods\dmc-baby-mode\build.cmd; if ($LASTEXITCODE) { exit 1 }; & .\mods\dmc3-couch-co-op\build.cmd; if ($LASTEXITCODE) { exit 1 }'
+      - name: Put Easier Barotrauma's strengths in place
+        run: '& .\mods\barotrauma-easy\build.cmd; if ($LASTEXITCODE) { exit 1 }'
       - name: Build and test the app
         run: powershell -ExecutionPolicy Bypass -File app\build.ps1 -Test
       - name: Check and test the site
@@ -30,7 +32,6 @@ jobs:
           # Crimson.dll is built from Crimson's own source, not here. A stand-in is enough to test the page.
           echo stand-in > ../mods/dmc3-couch-co-op/build/Crimson.dll
           node ../tools/publish.mjs dmc3-couch-co-op --local
-          mkdir -p ../mods/barotrauma-easy/build/LocalMods && cp -r "../mods/barotrauma-easy/presets/normal/Easier Barotrauma" ../mods/barotrauma-easy/build/LocalMods/
           node ../tools/publish.mjs barotrauma-easy --local
           node ../tools/mirror.mjs --local
           npx wrangler d1 execute DB --local --file test/news.sql

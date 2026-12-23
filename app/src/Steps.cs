@@ -4,6 +4,7 @@ using System;
 using System.Collections.Generic;
 using System.Diagnostics;
 using System.IO;
+using System.IO.Compression;
 using System.Linq;
 using System.Net;
 using System.Net.Http;
@@ -25,6 +26,12 @@ namespace MixutinWorkshop {
     /// <summary>A file at the top of the archive, by which an unpacked folder is recognised.</summary>
     public string Probe() { return take.FirstOrDefault(t => t.IndexOf('/') < 0 && t.IndexOf('*') < 0); } }
   public class Tip { public string title { get; set; } public string text { get; set; } }
+  /// <summary>One choice for the whole mod, such as how strong it is. Each option has its own copy of the files.</summary>
+  public class Variants { public string title { get; set; } public string help { get; set; } public string @default { get; set; } public List<Variant> options { get; set; }
+    public bool Has(string id) { return id != null && options.Any(o => o.id == id); } public Variant Of(string id) { return options.FirstOrDefault(o => o.id == id) ?? options.First(o => o.id == @default); }
+    public bool Ok() { return !string.IsNullOrWhiteSpace(title) && options != null && options.Count > 1 && options.All(o => o != null && Rules.Id.IsMatch(o.id ?? "") && !string.IsNullOrWhiteSpace(o.label)) && options.Select(o => o.id).Distinct().Count() == options.Count && Has(@default); } }
+  /// <summary>marker: text that only this variant's files have, so the one that's already in a game is recognised.</summary>
+  public class Variant { public string id { get; set; } public string label { get; set; } public string text { get; set; } public string marker { get; set; } }
   /// <summary>Shows a setting only when a number in another one is at least this high.</summary>
   public class Need { public string section { get; set; } public string key { get; set; } public int min { get; set; } }
 
@@ -190,6 +197,27 @@ namespace MixutinWorkshop {
     static Dictionary<string, string> Contents(Pack p, string dir) {
       var r = new Dictionary<string, string>(StringComparer.OrdinalIgnoreCase); foreach (var f in Disk.Files(dir)) { if ((f.Value.Attributes & FileAttributes.ReparsePoint) != 0 || !Rules.SafePath(f.Key) || !p.take.Any(t => Rules.Match(t, f.Key)) || r.Count >= p.files) return null; r[f.Key] = Rules.Hash(f.Value.FullName); }
       if (r.Count != p.files) return null; string all = string.Concat(r.OrderBy(x => x.Key.ToLowerInvariant(), StringComparer.Ordinal).Select(x => x.Key.ToLowerInvariant() + "\0" + x.Value + "\n")); return Hash(Encoding.UTF8.GetBytes(all)) == p.contents ? r : null;
+    }
+    // ---- variants ----
+    /// <summary>The variant whose files are in the game now, also when they were put there by hand. Null when there are none, or a mix.</summary>
+    static string InGame(Manifest m, string dir) {
+      var seen = new HashSet<string>(); foreach (var f in m.files.Where(f => !f.keep)) { string p = Rules.Inside(dir, f.path); if (!File.Exists(p) || !Marked(p, f.marker)) continue; foreach (var o in m.variants.options) if (Marked(p, o.marker)) seen.Add(o.id); }
+      return seen.Count == 1 ? seen.First() : null;
+    }
+    /// <summary>Swaps the files for those of another variant. Like an install: all of them or none.</summary>
+    public void Pick(string id, string variant) {
+      var i = Get(id); if (i == null || i.manifest.variants == null || !i.manifest.variants.Has(variant) || i.variant == variant) return; if (!i.on) { i.variant = variant; Save(); return; }
+      MustFollow(i); Put(Package(i.manifest), i.gameDir, false, null, variant);
+    }
+    /// <summary>An older app forgot what it didn't know, such as the guide and the variants. The package still has it.</summary>
+    void Reread(Install i) {
+      try { string zip = Package(i.manifest); if (!File.Exists(zip)) return; using (var z = ZipFile.OpenRead(zip)) { var e = z.GetEntry("mod.json"); if (e == null || e.Length > 1 << 20) return; using (var r = new StreamReader(e.Open())) { var m = json.Deserialize<Manifest>(r.ReadToEnd()); Rules.Check(m); if (m.id != i.manifest.id || m.version != i.manifest.version) return; i.manifest = m; if (m.variants != null && !m.variants.Has(i.variant)) i.variant = (i.on ? InGame(m, i.gameDir) : null) ?? m.variants.@default; } } }
+      catch (Exception e) when (e is IOException || e is InvalidDataException || e is UnauthorizedAccessException || e is ArgumentException || e is InvalidOperationException || e is Problem) { }
+    }
+    /// <summary>The version of the game on this PC when the mod was made for another one, or null.</summary>
+    public string OtherVersion(Manifest m) {
+      if (m.game.madeFor == null) return null; string dir = GameDir(m.game); if (dir == null) return null; Version want; Func<int, int> n = x => Math.Max(0, x);
+      try { var f = FileVersionInfo.GetVersionInfo(Path.Combine(dir, m.game.exe)); var have = new Version(f.FileMajorPart, f.FileMinorPart, f.FileBuildPart, f.FilePrivatePart); return Version.TryParse(m.game.madeFor, out want) && have.ToString() != "0.0.0.0" && have != new Version(want.Major, want.Minor, n(want.Build), n(want.Revision)) ? have.ToString() : null; } catch (IOException) { return null; }
     }
     static void Wipe(string dir) { for (int i = 0; ; i++) try { if (Directory.Exists(dir)) Directory.Delete(dir, true); return; } catch (Exception e) when (e is IOException || e is UnauthorizedAccessException) { if (i == 4) return; System.Threading.Thread.Sleep(100); } }
     /// <summary>Throws away downloads that no installed or listed mod needs.</summary>

@@ -2,16 +2,31 @@
   "format": 1,
   "id": "barotrauma-easy",
   "name": "Easier Barotrauma",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "author": "Mixutin",
   "summary": "More health, money, supplies and loot, on every difficulty.",
-  "game": { "name": "Barotrauma", "steamAppId": 602960, "exe": "Barotrauma.exe" },
+  "game": { "name": "Barotrauma", "steamAppId": 602960, "exe": "Barotrauma.exe", "madeFor": "1.15.41.0" },
   "files": [
     { "path": "LocalMods/Easier Barotrauma/filelist.xml", "marker": "Easier Barotrauma" },
     { "path": "LocalMods/Easier Barotrauma/crew.xml", "marker": "mixutineasy_crew" },
     { "path": "LocalMods/Easier Barotrauma/events.xml", "marker": "mixutineasy_crewevent" },
     { "path": "LocalMods/Easier Barotrauma/loot.xml", "marker": "mixutineasy_loot" },
     { "path": "LocalMods/Easier Barotrauma/startitems.xml", "marker": "Easier Barotrauma" }
+  ],
+  "variants": {
+    "title": "How much easier?",
+    "help": "You can change this at any time while the game is closed.",
+    "default": "normal",
+    "options": [
+      { "id": "light", "label": "A little", "text": "25% more health and mission pay, one and a half times the starting supplies.", "marker": "strength: light" },
+      { "id": "normal", "label": "Clearly", "text": "50% more health and mission pay, twice the starting supplies.", "marker": "strength: normal" },
+      { "id": "big", "label": "Very", "text": "Twice the health and mission pay, three times the starting supplies.", "marker": "strength: big" }
+    ]
+  },
+  "guide": [
+    { "title": "Turn it on in the game", "text": "Press Play and open Mods in the main menu. Move Easier Barotrauma to the enabled side and press Apply. You only do this once." },
+    { "title": "With friends", "text": "Only the host installs it. When friends join, the game asks them to download it." },
+    { "title": "Starting supplies", "text": "They only change in new campaigns. Everything else also works in one you've already started." }
   ],
   "leftovers": []
 }
