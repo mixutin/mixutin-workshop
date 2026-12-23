@@ -314,6 +314,7 @@ namespace MixutinWorkshop {
       foreach (var f in files) { Mend(Rules.Inside(dir, f.path)); if (f.keep) Mend(Kept(m.id, f.path)); }
 
       // Decide what happens to each file before touching anything.
+      var earned = new List<string>(); // what the mod wrote while playing and a new version replaces: a copy stays with the saves
       bool on = old != null && old.on; var oldMade = on ? old.made ?? old.manifest.made ?? None : None; patterns = Both(patterns, oldMade); Mend(dir, patterns);
       var next = new Install { gameDir = dir, manifest = m, on = true, busy = true, variant = variant }; var foreign = new List<string>(); var before = new Dictionary<string, byte[]>(); var skip = new HashSet<string>(); var save = new HashSet<string>(); var had = (old != null && old.on ? old.files : new List<Placed>()).GroupBy(x => x.path, StringComparer.OrdinalIgnoreCase).ToDictionary(x => x.Key, x => x.First(), StringComparer.OrdinalIgnoreCase);
       bool byHand = m.files.Any(f => { string to = Rules.Inside(dir, f.path); return File.Exists(to) && Marked(to, f.marker); });
@@ -321,8 +322,8 @@ namespace MixutinWorkshop {
         string to = Rules.Inside(dir, f.path), kept = Kept(m.id, f.path); bool there = File.Exists(to); Placed was; had.TryGetValue(f.path, out was);
         string now = there ? Rules.Hash(to) : null;
         bool ours = there && (f.keep ? was != null || byHand : now == hash[f.path] || (was != null && (now == was.sha256 || now == was.before)) || Marked(to, f.marker));
-        if (there && !ours && on && was == null && old.already != null && Any(oldMade, f.path) && !old.already.Contains(f.path, StringComparer.OrdinalIgnoreCase)) ours = true; // the mod wrote it before, and now brings it
-        bool same = ours && was == null && !byHand && !on && !f.keep && !Marked(to, f.marker) || ours && on && was == null && !byHand && !f.keep && now == hash[f.path] && !Marked(to, f.marker) && !Any(oldMade, f.path); // the player had the very same file
+        if (there && !ours && on && was == null && old.already != null && Any(oldMade, f.path) && !old.already.Contains(f.path, StringComparer.OrdinalIgnoreCase)) { ours = true; if (now != hash[f.path]) earned.Add(f.path); } // the mod wrote it before, and now brings it
+        bool same = ours && was == null && !byHand && !on && !f.keep && !Marked(to, f.marker) || ours && on && was == null && !f.keep && now == hash[f.path] && !Marked(to, f.marker) && !Any(oldMade, f.path); // the player had the very same file
         var p = new Placed { path = f.path, keep = f.keep, marker = f.marker, backup = was != null && was.backup, before = there && ours ? now : null };
         if (f.keep) { var ini = new Ini(Encoding.Default.GetString(data[f.path]())); if (ours) ini.Take(Ini.Load(to)); else if (File.Exists(kept)) ini.Take(Ini.Load(kept)); byte[] b = ini.Bytes(); data[f.path] = () => b; hash[f.path] = Hash(b); }
         p.sha256 = hash[f.path]; if (there && !ours) { foreign.Add(f.path); save.Add(f.path); p.backup = true; } if (same) { save.Add(f.path); p.backup = true; }
@@ -340,6 +341,7 @@ namespace MixutinWorkshop {
 
       next.files.AddRange(gone); // listed until they are out, so a cut-short update still knows about them
       NotRunning(m.game, dir); // checking large files takes a while, and the game may have been started meanwhile
+      foreach (string p in earned) Write(Path.Combine(Data, "saves", "replaced", m.id, DateTime.Now.ToString("yyyy-MM-dd HH.mm.ss", System.Globalization.CultureInfo.InvariantCulture), p.Replace('/', '\\')), File.ReadAllBytes(Rules.Inside(dir, p)));
       foreach (string p in save) { string o = Backup(dir, m.id, p); byte[] b; if (!before.TryGetValue(p, out b)) b = File.ReadAllBytes(Rules.Inside(dir, p)); if (File.Exists(o) && !File.ReadAllBytes(o).SequenceEqual(b)) File.Move(o, Spare(o)); Write(o, b); }
       int at = old == null ? -1 : State.installs.IndexOf(old); if (at < 0) State.installs.Add(next); else State.installs[at] = next; Save(); var wrote = new List<string>(); var returned = new List<string>();
       try { foreach (var f in files) if (!skip.Contains(f.path)) { byte[] b = data[f.path](); wrote.Add(f.path); Write(Rules.Inside(dir, f.path), b); if (progress != null && wrote.Count % 8 == 0) progress.Report((double)wrote.Count / before.Count); } if (next.made != null) Return(m.id, next.made, dir, returned); next.busy = false; Save(); }
@@ -380,7 +382,7 @@ namespace MixutinWorkshop {
     /// <summary>Takes a mod out of the game. Returns files that were left because something else had changed them.</summary>
     public List<string> TurnOff(string id) {
       var i = Get(id); var left = new List<string>(); if (i == null || (!i.on && !i.busy)) return left; bool deleted = Deleted(i) && !Follow(i); if (!deleted) MustFollow(i); if (!i.on && !i.busy) return left; NotRunning(i.manifest.game, i.gameDir); var paths = i.files.Select(p => p.path).ToList(); var patterns = i.made ?? i.manifest.made ?? None; var extra = i.manifest.leftovers ?? None;
-      if (i.manifest.game.copy != null && Directory.Exists(i.gameDir)) { if (HasGame(i) && IsNormal(i.manifest.game, i.gameDir)) throw new Problem("That's your normal game now, not the older copy, so nothing was changed."); NoLinks(i.gameDir, paths.Concat(patterns).Concat(extra)); }
+      if (i.manifest.game.copy != null && Directory.Exists(i.gameDir)) { if (HasGame(i) && IsNormal(i.manifest.game, i.gameDir)) throw new Problem("That's your normal game now, not the older copy, so nothing was changed. If one of the two folders is a link to the other, undo that and try again."); NoLinks(i.gameDir, paths.Concat(patterns).Concat(extra)); }
       if (deleted && !Directory.Exists(i.gameDir)) { i.on = i.busy = false; i.files.Clear(); Save(); return left; }
       try {
         i.busy = true; i.dirs = Both(i.dirs, paths.Concat(patterns).Concat(extra).SelectMany(Parents)); Save(); foreach (string p in paths) Mend(Rules.Inside(i.gameDir, p)); Mend(i.gameDir, patterns); var made = Made(i.gameDir, patterns, i.files).Except(i.already ?? None, StringComparer.OrdinalIgnoreCase).ToList();

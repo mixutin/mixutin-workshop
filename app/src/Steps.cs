@@ -181,7 +181,7 @@ namespace MixutinWorkshop {
       Disk.Room(Data, p.room); string to = Stage(p), list = PackDir(p) + ".txt", packs = Path.GetDirectoryName(to), link = PackDir(p) + ".arc", name = file;
       try {
         // tar can't read letters outside Windows' own code page, so our folder is where it runs, and everything in there has a plain name.
-        if (file.StartsWith(packs + "\\", StringComparison.OrdinalIgnoreCase)) name = file.Substring(packs.Length + 1); else if (file.Any(c => c > 126)) { File.Delete(link); if (!CreateHardLinkW(link, file, IntPtr.Zero)) { Disk.Room(Data, p.room + p.size); File.Copy(file, link); } name = Path.GetFileName(link); }
+        if (file.StartsWith(packs + "\\", StringComparison.OrdinalIgnoreCase)) name = file.Substring(packs.Length + 1); else if (file.Any(c => c > 126)) { Gone(link); if ((File.GetAttributes(file) & FileAttributes.ReadOnly) != 0 || !CreateHardLinkW(link, file, IntPtr.Zero)) { Disk.Room(Data, p.room + p.size); File.Copy(file, link); File.SetAttributes(link, FileAttributes.Normal); } name = Path.GetFileName(link); }
         string said; if (!File.Exists(Tar) || Tool("-tf \"" + name + "\"", packs, out said) != 0) throw new CantOpen(p.File());
         // Only names the mod asks for, and only plain ones. Everything else in the archive stays in it.
         var want = said.Split('\n').Select(l => l.TrimEnd('\r')).Where(l => l != "" && !l.EndsWith("/") && p.take.Any(t => Rules.Match(t, l.Replace('\\', '/')))).ToList();
@@ -189,7 +189,7 @@ namespace MixutinWorkshop {
         want = want.Where(l => !want.Any(o => o.StartsWith(l + "/", StringComparison.OrdinalIgnoreCase))).ToList(); // some archives list folders like files
         File.WriteAllText(list, string.Join("\n", want) + "\n", new UTF8Encoding(false)); if (Tool("-xf \"" + name + "\" -C \"" + Path.GetFileName(to) + "\" -T \"" + Path.GetFileName(list) + "\"", packs, out said) != 0) throw new CantOpen(p.File());
         Keep(p, to, "What came out of " + p.File() + " isn't what this mod was made for, so it was thrown away. Try again.");
-      } finally { Wipe(to); try { File.Delete(list); File.Delete(link); } catch (IOException) { } catch (UnauthorizedAccessException) { } }
+      } finally { Wipe(to); foreach (string x in new[] { list, link }) try { File.Delete(x); } catch (IOException) { } catch (UnauthorizedAccessException) { } }
     }
     /// <summary>Runs Windows' tar.exe, the only other program the app uses for this.</summary>
     [DllImport("kernel32.dll", CharSet = CharSet.Unicode)] static extern bool CreateHardLinkW(string link, string file, IntPtr none);
@@ -229,7 +229,7 @@ namespace MixutinWorkshop {
     static void Wipe(string dir) { for (int i = 0; ; i++) try { if (Directory.Exists(dir)) Directory.Delete(dir, true); return; } catch (Exception e) when (e is IOException || e is UnauthorizedAccessException) { if (i == 4) return; System.Threading.Thread.Sleep(100); } }
     /// <summary>Throws away downloads that no installed or listed mod needs.</summary>
     void CleanPacks() {
-      try { string d = Path.Combine(Data, "packs"); if (!Directory.Exists(d)) return; var need = State.installs.Select(i => i.manifest).Concat(Catalog == null ? new List<Manifest>() : Catalog.mods.Select(e => e.manifest)).Where(m => m.pack != null).Select(m => m.pack.sha256.Substring(0, 16)).ToList(); foreach (string x in Directory.GetDirectories(d)) if (!need.Any(n => Path.GetFileName(x).StartsWith(n))) Wipe(x); }
+      try { string d = Path.Combine(Data, "packs"); if (!Directory.Exists(d)) return; var need = State.installs.Select(i => i.manifest).Concat(Catalog == null ? new List<Manifest>() : Catalog.mods.Select(e => e.manifest)).Where(m => m.pack != null).Select(m => m.pack.sha256.Substring(0, 16)).ToList(); foreach (string x in Directory.GetDirectories(d)) if (!need.Any(n => Path.GetFileName(x).StartsWith(n))) Wipe(x); foreach (string x in Directory.GetFiles(d, "*.arc")) File.Delete(x); }
       catch (IOException) { } catch (UnauthorizedAccessException) { }
     }
     /// <summary>What still has to be done before a mod can be installed or switched on. Quick enough for the window.</summary>
