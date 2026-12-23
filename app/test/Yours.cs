@@ -64,6 +64,14 @@ static partial class Tests {
       c = new Old(); string clean = c.List(); c.Install(); File.WriteAllText(c.P("Extra\\progress.json"), "level 5"); i = c.m.Get(c.man.id); q = c.m.RemoveQuestion(i); Ok(i.taken == false && q.Contains("goes back to how it was"), q); c.m.TurnOff(c.man.id); c.m.Remove(c.man.id); Ok(c.List() == clean && Saved(c.m, c.man.id).Contains("progress.json=level 5") && Saved(c.m, c.man.id).Contains("mod.ini="), Saved(c.m, c.man.id));
       var s = new Case(); s.Add(s.Publish(s.Man("1.0.0"), "OURS 1")); s.m.Change(s.id, s.F("p1"), "Vy"); q = s.m.RemoveQuestion(s.m.Get(s.id)); Ok(q.Contains("A copy of your settings stays") && !q.Contains("progress"), q); s.m.Remove(s.id); Ok(Saved(s.m, s.id).Contains("p1=Vy"), Saved(s.m, s.id));
     });
+    Test("yours: a settings file saved as UTF-8 keeps its letters", () => {
+      foreach (bool bom in new[] { true, false }) {
+        var utf = new System.Text.UTF8Encoding(bom); string cyr = "\u0416\u0435\u043d\u044f", pol = "\u0141uk"; var c = new Case(); c.Add(c.Publish(c.Man("1.0.0"), "OURS 1")); File.WriteAllText(c.P("mod.ini"), "; \u0416\r\n[names]\r\np1=" + cyr + "\r\n", utf); Func<string> now = () => { var b = File.ReadAllBytes(c.P("mod.ini")); Ok((b[0] == 0xEF) == bom, "BOM changed"); return new System.Text.UTF8Encoding(false, true).GetString(b).TrimStart('\uFEFF'); };
+        Ok(c.m.Read(c.id)[c.F("p1")] == cyr, "shown wrong: " + c.m.Read(c.id)[c.F("p1")]); c.m.Change(c.id, c.F("p1"), pol); Ok(now().Contains("p1=" + pol) && now().Contains("; \u0416"), "change: " + now());
+        c.Add(c.Publish(c.Man("1.1.0"), "OURS 2")); Ok(now().Contains("p1=" + pol), "update: " + now()); c.m.TurnOff(c.id); c.m.TurnOn(c.id); Ok(c.m.Read(c.id)[c.F("p1")] == pol, "off and on"); c.m.Remove(c.id);
+      }
+      var a = new Case(); a.Add(a.Publish(a.Man("1.0.0"), "OURS 1")); a.m.Change(a.id, a.F("p1"), "V\u00e4in\u00f6"); Ok(File.ReadAllText(a.P("mod.ini"), System.Text.Encoding.Default).Contains("p1=V\u00e4in\u00f6") && a.m.Read(a.id)[a.F("p1")] == "V\u00e4in\u00f6", "Windows' own code page"); a.m.Remove(a.id);
+    });
     Test("yours: the same file is copied once", () => { var c = new Case(); for (int k = 0; k < 3; k++) { c.Add(c.Publish(c.Man("1.0.0"), "OURS 1")); c.m.Remove(c.id); } Ok(Directory.GetFiles(c.m.Copies(c.id), "*", SearchOption.AllDirectories).Length == 1 && c.m.Copied, Saved(c.m, c.id)); });
     Test("yours: a newer or self-built file put in later is copied before it goes", () => {
       var c = new Case(); c.Add(c.Publish(c.Man("1.0.0"), "OURS 1")); File.WriteAllText(c.P("hook.dll"), "OURS mine"); c.m.TurnOff(c.id); Ok(!c.Has("hook.dll") && Saved(c.m, c.id) == "hook.dll=OURS mine", "off: " + Saved(c.m, c.id)); c.m.TurnOn(c.id); File.WriteAllText(c.P("hook.dll"), "OURS other"); c.Add(c.Publish(c.Man("1.1.0"), "OURS 2")); Ok(c.Read("hook.dll") == "OURS 2" && Saved(c.m, c.id) == "hook.dll=OURS mine,hook.dll=OURS other", "update: " + Saved(c.m, c.id));

@@ -133,16 +133,23 @@ namespace MixutinWorkshop {
   /// <summary>Reads and changes values in an .ini file and leaves everything else in it alone.</summary>
   public class Ini {
     readonly List<string> lines; public Ini(string text) { lines = text.Replace("\r\n", "\n").Split('\n').ToList(); if (lines.Count > 0 && lines[lines.Count - 1] == "") lines.RemoveAt(lines.Count - 1); }
-    public static Ini Load(string file) { return new Ini(File.ReadAllText(file, Encoding.Default)); }
+    Encoding code = Encoding.Default; /// <summary>Whether the file can hold these letters.</summary>
+    public bool Fits(string value) { return code.GetString(code.GetBytes(value)) == value; }
+    public static Ini Load(string file) { return Load(File.ReadAllBytes(file)); }
+    /// <summary>Windows' own code page, or UTF-8 when the player saved it so. It's written back the same way.</summary>
+    public static Ini Load(byte[] b) {
+      bool bom = b.Length > 2 && b[0] == 0xEF && b[1] == 0xBB && b[2] == 0xBF; Encoding c = Encoding.Default; if (bom) c = new UTF8Encoding(true); else if (b.Any(x => x > 127)) try { new UTF8Encoding(false, true).GetString(b); c = new UTF8Encoding(false); } catch (DecoderFallbackException) { }
+      return new Ini(bom ? c.GetString(b, 3, b.Length - 3) : c.GetString(b)) { code = c };
+    }
     static string Section(string l) { l = l.Trim(); int e = l.IndexOf(']'); return l.StartsWith("[") && e > 0 ? l.Substring(1, e - 1).Trim() : null; }
     static string Key(string l) { int e = l.IndexOf('='); return e < 1 || l.TrimStart().StartsWith(";") ? null : l.Substring(0, e).Trim(); }
     int Find(string section, string key, out int end) { string s = null; end = -1; for (int i = 0; i < lines.Count; i++) { string h = Section(lines[i]); if (h != null) { s = h; if (Rules.Same(s, section)) end = i + 1; continue; } if (s == null || !Rules.Same(s, section)) continue; if (lines[i].Trim() != "") end = i + 1; if (Rules.Same(Key(lines[i]) ?? "", key)) return i; } return -1; }
     public string Get(string section, string key) { int e, i = Find(section, key, out e); return i < 0 ? null : lines[i].Substring(lines[i].IndexOf('=') + 1).Trim(); }
     public void Set(string section, string key, string value) { int e, i = Find(section, key, out e); string l = key + "=" + value; if (i >= 0) lines[i] = l; else if (e >= 0) lines.Insert(e, l); else { lines.Add("[" + section + "]"); lines.Add(l); } }
     /// <summary>Puts the values of an older file into this one.</summary>
-    public void Take(Ini old) { string s = null; foreach (string l in old.lines) { string h = Section(l); if (h != null) { s = h; continue; } string k = Key(l); if (s != null && k != null) Set(s, k, old.Get(s, k)); } }
+    public void Take(Ini old) { if (old.code is UTF8Encoding) code = old.code; string s = null; foreach (string l in old.lines) { string h = Section(l); if (h != null) { s = h; continue; } string k = Key(l); if (s != null && k != null) Set(s, k, old.Get(s, k)); } }
     public override string ToString() { return string.Join("\r\n", lines) + "\r\n"; }
-    public byte[] Bytes() { return Encoding.Default.GetBytes(ToString()); }
+    public byte[] Bytes() { return code.GetPreamble().Concat(code.GetBytes(ToString())).ToArray(); }
   }
 
   public partial class Manager {
@@ -331,7 +338,7 @@ namespace MixutinWorkshop {
         bool same = ours && was == null && !byHand && !on && !f.keep && !Marked(to, f.marker) || ours && on && was == null && !f.keep && now == hash[f.path] && !Marked(to, f.marker) && !Any(oldMade, f.path); // the player had the very same file
         if (there && ours && !earned.Contains(f.path) && (f.keep ? was == null : now != hash[f.path] && (was == null || now != was.sha256 && now != was.before))) players.Add(f.path);
         var p = new Placed { path = f.path, keep = f.keep, marker = f.marker, backup = was != null && was.backup, before = there && ours ? now : null };
-        if (f.keep) { var ini = new Ini(Encoding.Default.GetString(data[f.path]())); if (ours) ini.Take(Ini.Load(to)); else if (File.Exists(kept)) ini.Take(Ini.Load(kept)); byte[] b = ini.Bytes(); data[f.path] = () => b; hash[f.path] = Hash(b); }
+        if (f.keep) { var ini = Ini.Load(data[f.path]()); if (ours) ini.Take(Ini.Load(to)); else if (File.Exists(kept)) ini.Take(Ini.Load(kept)); byte[] b = ini.Bytes(); data[f.path] = () => b; hash[f.path] = Hash(b); }
         p.sha256 = hash[f.path]; if (there && !ours) { foreign.Add(f.path); save.Add(f.path); p.backup = true; } if (same) { save.Add(f.path); p.backup = true; }
         if (there && now == p.sha256) skip.Add(f.path); else before[f.path] = there ? File.ReadAllBytes(to) : null;
         next.files.Add(p);
@@ -430,8 +437,7 @@ namespace MixutinWorkshop {
     public Dictionary<Field, string> Read(string id) { var i = Get(id); var r = new Dictionary<Field, string>(); if (i == null || i.manifest.settings == null) return r; try { Follow(i); } catch (IOException) { } string f = SettingsFile(i); Ini ini = File.Exists(f) ? Ini.Load(f) : new Ini(""); foreach (var x in i.manifest.settings.groups.SelectMany(g => g.fields)) r[x] = ini.Get(x.section, x.key) ?? x.@default ?? ""; return r; }
     public void Change(string id, Field x, string value) {
       var i = Get(id); if (i == null) return; value = Regex.Replace(value ?? "", @"[\x00-\x1f]", "").Trim(); if (x.max > 0 && value.Length > x.max) value = value.Substring(0, x.max);
-      if (Encoding.Default.GetString(Encoding.Default.GetBytes(value)) != value) throw new Problem("The game can't show some of those letters. Try others.");
-      if (i.on) MustFollow(i); string f = SettingsFile(i); try { if (!File.Exists(f)) Mend(f); Ini ini = File.Exists(f) ? Ini.Load(f) : new Ini(""); if (ini.Get(x.section, x.key) == value) return; ini.Set(x.section, x.key, value); Write(f, ini.Bytes()); } catch (Exception e) when (e is IOException || e is UnauthorizedAccessException) { throw new Problem("The setting couldn't be saved. If the game is open, close it and try again.", e); }
+      if (i.on) MustFollow(i); string f = SettingsFile(i); try { if (!File.Exists(f)) Mend(f); Ini ini = File.Exists(f) ? Ini.Load(f) : new Ini(""); if (!ini.Fits(value)) throw new Problem("The game can't show some of those letters. Try others."); if (ini.Get(x.section, x.key) == value) return; ini.Set(x.section, x.key, value); Write(f, ini.Bytes()); } catch (Exception e) when (e is IOException || e is UnauthorizedAccessException) { throw new Problem("The setting couldn't be saved. If the game is open, close it and try again.", e); }
     }
 
     // ---- the app itself ----
