@@ -51,7 +51,7 @@ To try mods that need steps first without the real game, run `node app\test\stan
 
 ## Add a mod
 
-Make a folder in `mods/` with a `mod.json` (what the app needs), a `page.json` (what the site shows) and the files. The card gets the game's own art from Steam, unless `page.json` names a `cover` in `site/public/shots`. Then run `node tools\publish.mjs <id>`. A published version can't be changed, so raise the version number for every release.
+Make a folder in `mods/` with a `mod.json` (what the app needs), a `page.json` (what the site shows) and the files. The card gets the game's own art from Steam, unless `page.json` names a `cover` in `site/public/shots`. Then run `node tools\publish.mjs <id>`. A published version can't be changed, so raise the version number for every release. It refuses a `.dll` or `.exe` that's empty, far too small or without its `marker`, so a stand-in can't go out by mistake.
 
 In `settings`, a group with `"setup": true` is asked right after installing. The rest is on the mod's page. A field can have `labels` for its `options`, and `need` hides it until another setting is high enough, such as player 4's name.
 
