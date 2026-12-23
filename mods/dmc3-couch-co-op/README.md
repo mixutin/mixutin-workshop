@@ -6,7 +6,7 @@ Two to four players in the normal missions, on one shared camera or in split scr
 
 ## Set it up
 
-**With the app:** the [Mixutin Workshop app](https://0x11a.org/app), version 1.1.0 or newer, takes you through all of this: it helps you get the older version, gets Crimson's files, copies your saves, installs the mod and asks how you want to play.
+**With the app:** the [Multiverse Studio app](https://0x11a.org/app), version 1.1.0 or newer, takes you through all of this: it helps you get the older version, gets Crimson's files, copies your saves, installs the mod and asks how you want to play.
 
 **By hand:**
 
