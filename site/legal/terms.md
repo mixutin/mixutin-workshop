@@ -28,6 +28,16 @@ The code is open source under the [MIT licence](https://github.com/mixutin/mixut
 - The news can come late or not at all.
 - You can stop at any time with "Turn off" in `/setup`, or by removing the bot. I can block a server that misuses it.
 
+## The forum
+
+- You are responsible for what you post. It stays yours, but you let me show it on this site.
+- Be kind. No harassment, hate, threats, sexual content, spam or ads.
+- Don't post anything illegal, pirated games or links to them, or cheats for online games.
+- Don't post private information about yourself or anyone else, and don't pretend to be someone else.
+- Use "Report this post" when something breaks these rules or the law. A post that several people report on the same day is hidden until I look at it.
+- I can take down posts, close topics or switch the forum off. If you think I got it wrong, tell me on GitHub.
+- Other people's answers are their own. Think before you run or download something a stranger tells you to.
+
 ## The AI news
 
 An AI picks the stories and writes the summaries, so they can be wrong or miss something. Open the linked article before you rely on one. It isn't financial, legal or any other professional advice. The articles belong to the sites that published them.
