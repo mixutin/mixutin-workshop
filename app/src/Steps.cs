@@ -95,8 +95,8 @@ namespace MixutinWorkshop {
       return mine ?? best ?? new CopyLook { at = CopyAt.None, say = fresh && said.failed != null ? Failed(said) : "" };
     }
     bool InUse(Game g) { return State.installs.Any(i => (i.on || i.busy) && Key(i.manifest.game) == Key(g)); }
-    /// <summary>Before installing: uses the complete copy that was found, also when another folder was chosen before.</summary>
-    void Settle(Manifest m) { var g = m.game; if (g.copy == null || InUse(g)) return; string now = GameDir(g); var x = LookForCopy(m); if (x.at == CopyAt.Ready && (now == null || !SameDir(x.dir, now))) { State.gameFolders[Key(g)] = Path.GetFullPath(x.dir); Save(); } }
+    /// <summary>Before installing: uses the complete copy that was found, also when another folder was chosen before. Settings and progress of a mod put in there by hand come along.</summary>
+    void Settle(Manifest m) { var g = m.game; if (g.copy == null || InUse(g)) return; string now = GameDir(g); var x = LookForCopy(m); if (x.at == CopyAt.Ready && (now == null || !SameDir(x.dir, now))) { if (now != null && Get(m.id) == null && ByHand(m, now)) foreach (string p in Personal(m, null)) { string f = Rules.Inside(now, p); if (File.Exists(f)) { byte[] b = File.ReadAllBytes(f); CopyOf(m.id, p, b); Lay(m.id, p, b); } } State.gameFolders[Key(g)] = Path.GetFullPath(x.dir); Save(); } }
     /// <summary>How much room getting the copy and the mod takes on Steam's drive. The other mod's files only count twice when our own folder is on that drive too and they aren't here yet.</summary>
     public long Needs(Manifest m, CopyLook l, string steam) { var c = m.game.copy; long n = Math.Max(0, c.size - (l != null && l.at == CopyAt.Broken ? l.have : 0)); if (m.pack == null) return n; n += m.pack.room; return HasPack(m.pack) || !Rules.Same(Disk.Drive(steam), Disk.Drive(Data)) ? n : n + m.pack.size + m.pack.room; }
     static string Failed(SteamLog.Said s) { return "Steam couldn't download it" + (s.failed == "" ? "" : ": " + (s.failed.Length > 120 ? s.failed.Substring(0, 120) : s.failed)) + ". Check that you're signed in to the account that owns the game, then try again."; }

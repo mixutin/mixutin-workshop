@@ -51,8 +51,8 @@ namespace MixutinWorkshop {
     public string variant { get; set; } /// <summary>Folders the game had before the mod. They stay when they're empty.</summary>
     public List<string> folders { get; set; } /// <summary>Everything this install or an earlier version of it may have written while playing.</summary>
     public List<string> made { get; set; } /// <summary>Folders to look at when the mod goes, so that a cut-short clean-up can finish.</summary>
-    public List<string> dirs { get; set; } /// <summary>True when the player had put the mod in by hand and the app took it over.</summary>
-    public bool taken { get; set; } /// <summary>The hash of the package, so a damaged one is noticed. Null for installs by an older app.</summary>
+    public List<string> dirs { get; set; } /// <summary>True when the player had put the mod in by hand and the app took it over. Null when an older app installed it, which didn't note that.</summary>
+    public bool? taken { get; set; } /// <summary>The hash of the package, so a damaged one is noticed. Null for installs by an older app.</summary>
     public string sha256 { get; set; }
   }
   public class Placed { public string path { get; set; } public string sha256 { get; set; } public bool keep { get; set; } public string marker { get; set; } public bool backup { get; set; }
@@ -249,6 +249,7 @@ namespace MixutinWorkshop {
       if (!i.files.Any(p => File.Exists(Rules.Inside(to, p.path)))) { // another copy of the game, without the mod
         if (!chosen) return false;
         foreach (var p in i.files.Where(p => p.keep)) { string mine = Rules.Inside(i.gameDir, p.path); if (File.Exists(mine)) Write(Kept(id, p.path), File.ReadAllBytes(mine)); }
+        foreach (string p in Personal(i.manifest, i.made).Where(p => !i.files.Any(f => Rules.Same(f.path, p)))) { string mine = Rules.Inside(i.gameDir, p); if (File.Exists(mine)) Lay(id, p, File.ReadAllBytes(mine)); }
         i.gameDir = to; i.on = i.busy = false; i.files.Clear(); Save(); return true; // the originals of the old copy stay in our folder
       }
       string a = Path.GetDirectoryName(Backup(i.gameDir, id, "x")), b = Path.GetDirectoryName(Backup(to, id, "x"));
@@ -321,7 +322,7 @@ namespace MixutinWorkshop {
       var earned = new List<string>(); // what the mod wrote while playing and a new version replaces: a copy stays
       bool on = old != null && old.on; var oldMade = on ? old.made ?? old.manifest.made ?? None : None; patterns = Both(patterns, oldMade); Mend(dir, patterns);
       var next = new Install { gameDir = dir, manifest = m, on = true, busy = true, variant = variant }; var foreign = new List<string>(); var before = new Dictionary<string, byte[]>(); var skip = new HashSet<string>(); var save = new HashSet<string>(); var had = (old != null && old.on ? old.files : new List<Placed>()).GroupBy(x => x.path, StringComparer.OrdinalIgnoreCase).ToDictionary(x => x.Key, x => x.First(), StringComparer.OrdinalIgnoreCase);
-      bool byHand = ByHand(m, dir); next.taken = byHand && !on || old != null && old.taken; next.sha256 = old != null && old.sha256 != null && old.manifest.version == m.version ? old.sha256 : Rules.Hash(zip); var players = new List<string>(); // the player's own, which the app couldn't get back
+      bool byHand = ByHand(m, dir); next.taken = byHand && !on ? true : old != null ? old.taken : false; next.sha256 = old != null && old.manifest.version == m.version ? old.sha256 : Rules.Hash(zip); var players = new List<string>(); // the player's own, which the app couldn't get back
       foreach (var f in files) {
         string to = Rules.Inside(dir, f.path), kept = Kept(m.id, f.path); bool there = File.Exists(to); Placed was; had.TryGetValue(f.path, out was);
         string now = there ? Rules.Hash(to) : null;
@@ -335,7 +336,7 @@ namespace MixutinWorkshop {
         if (there && now == p.sha256) skip.Add(f.path); else before[f.path] = there ? File.ReadAllBytes(to) : null;
         next.files.Add(p);
       }
-      if (byHand && !on) players.AddRange(Personal(m, null).Where(p => !files.Any(f => Rules.Same(f.path, p)) && File.Exists(Rules.Inside(dir, p))));
+      if (!on) players.AddRange(Personal(m, null).Where(p => !files.Any(f => Rules.Same(f.path, p)) && File.Exists(Rules.Inside(dir, p))));
       if (foreign.Count > 0 && !replaceForeign) throw new ForeignFiles(foreign.Count > 3 ? foreign.Take(2).Concat(new[] { (foreign.Count - 2) + " more files" }) : foreign);
       if (patterns.Count > 0) {
         next.made = patterns; var now = Made(dir, patterns, next.files); if (!on) next.already = byHand ? null : now; // null: nobody knows what was there before a mod put in by hand
@@ -347,7 +348,7 @@ namespace MixutinWorkshop {
 
       next.files.AddRange(gone); // listed until they are out, so a cut-short update still knows about them
       NotRunning(m.game, dir); // checking large files takes a while, and the game may have been started meanwhile
-      foreach (string p in earned.Concat(players)) CopyOf(m.id, p, File.ReadAllBytes(Rules.Inside(dir, p)));
+      foreach (string p in earned.Concat(players)) CopyOf(m.id, p, File.ReadAllBytes(Rules.Inside(dir, p))); if (byHand && !on) foreach (var f in m.files.Where(f => f.keep && File.Exists(Kept(m.id, f.path)))) CopyOf(m.id, f.path, File.ReadAllBytes(Kept(m.id, f.path))); // the ones from before, which the hand-made ones replace
       foreach (string p in save) { string o = Backup(dir, m.id, p); byte[] b; if (!before.TryGetValue(p, out b)) b = File.ReadAllBytes(Rules.Inside(dir, p)); if (File.Exists(o) && !File.ReadAllBytes(o).SequenceEqual(b)) File.Move(o, Spare(o)); Write(o, b); }
       int at = old == null ? -1 : State.installs.IndexOf(old); if (at < 0) State.installs.Add(next); else State.installs[at] = next; Save(); var wrote = new List<string>(); var returned = new List<string>();
       try { foreach (var f in files) if (!skip.Contains(f.path)) { byte[] b = data[f.path](); wrote.Add(f.path); Write(Rules.Inside(dir, f.path), b); if (progress != null && wrote.Count % 8 == 0) progress.Report((double)wrote.Count / before.Count); } if (next.made != null) Return(m.id, next.made, dir, returned); next.busy = false; Save(); }
@@ -381,7 +382,7 @@ namespace MixutinWorkshop {
         byte[] now = File.ReadAllBytes(to); string h = Hash(now);
         if (first != null && now.SequenceEqual(first)) { /* already back */ }
         else if (!p.keep && h != p.sha256 && h != p.before && !Marked(to, p.marker)) { if (left != null) left.Add(p.path); restored = false; }
-        else { if (p.keep) Write(Kept(i.manifest.id, p.path), now); else if (h != p.sha256 && h != p.before) CopyOf(i.manifest.id, p.path, now); // a newer or self-built one of ours
+        else { if (p.keep) Write(Kept(i.manifest.id, p.path), now); else if (h != p.sha256 && (h != p.before || i.taken == null)) CopyOf(i.manifest.id, p.path, now); // a newer or self-built one of ours
            if (first != null) Write(to, first); else { File.SetAttributes(to, FileAttributes.Normal); File.Delete(to); } }
       } else if (first != null) Write(to, first);
       i.files.Remove(p); if (p.backup || p.keep) Save(); if (restored) File.Delete(original); // without an original, doing it twice is harmless, so hundreds of files don't each need a save
@@ -394,7 +395,7 @@ namespace MixutinWorkshop {
       try {
         i.busy = true; i.dirs = Both(i.dirs, paths.Concat(patterns).Concat(extra).SelectMany(Parents)); Save(); foreach (string p in paths) Mend(Rules.Inside(i.gameDir, p)); Mend(i.gameDir, patterns); var made = Made(i.gameDir, patterns, i.files).Except(i.already ?? None, StringComparer.OrdinalIgnoreCase).ToList();
         if (i.already == null) { var unsure = made.Where(p => !patterns.Any(q => Rules.Same(p, q))).ToList(); left.AddRange(unsure); made = made.Except(unsure).ToList(); } // put in by hand, or an older app lost the note: what was there first isn't known, so nothing is guessed
-        foreach (string p in made) { string f = Rules.Inside(i.gameDir, p); Write(Kept(id, p), File.ReadAllBytes(f)); Gone(f); } // Remove deletes the copies at the very end, so one that fails loses nothing
+        foreach (string p in made) { string f = Rules.Inside(i.gameDir, p); Lay(id, p, File.ReadAllBytes(f)); Gone(f); } // Remove deletes the copies at the very end, so one that fails loses nothing
         foreach (var p in i.files.ToList()) Take(i, p, left);
         foreach (string l in i.manifest.leftovers ?? new List<string>()) Gone(Rules.Inside(i.gameDir, l));
         Tidy(i.gameDir, i.dirs.Select(d => d + "/x"), i.folders);
@@ -403,16 +404,20 @@ namespace MixutinWorkshop {
       return left;
     }
     /// <summary>Turns the mod off and forgets it. A copy of the player's settings and progress stays.</summary>
-    public List<string> Remove(string id) { var i = Get(id); if (i == null) return new List<string>(); var personal = Personal(i.manifest, i.made); var left = TurnOff(id);
-      try { foreach (string p in personal) if (File.Exists(Kept(id, p))) CopyOf(id, p, File.ReadAllBytes(Kept(id, p))); } catch (Exception e) when (e is IOException || e is UnauthorizedAccessException) { throw new Problem(i.manifest.name + " is off, but your settings and progress couldn't be copied, so it isn't removed yet. Make sure the disk isn't full and try again.", e); }
+    public List<string> Remove(string id) {
+      var i = Get(id); if (i == null) return new List<string>(); yours = Mine(i); var personal = Personal(i.manifest, i.made); var patterns = Both(i.manifest.made, i.made); List<string> left;
+      try {
+        if (i.on || i.busy) { Follow(i); foreach (string p in personal.Where(p => (i.already ?? None).Contains(p, StringComparer.OrdinalIgnoreCase))) { string f = Rules.Inside(i.gameDir, p); if (File.Exists(f)) CopyOf(id, p, File.ReadAllBytes(f)); } } // stays in the game, but another mod or version may change it
+        left = TurnOff(id); foreach (string p in Laid(id)) if (personal.Contains(p, StringComparer.OrdinalIgnoreCase) || !Any(patterns, p)) CopyOf(id, p, File.ReadAllBytes(Kept(id, p)));
+      } catch (Exception e) when (e is IOException || e is UnauthorizedAccessException) { throw new Problem(i.manifest.name + " isn't removed yet, because your settings and progress couldn't be copied. Make sure the disk isn't full and try again.", e); }
       foreach (var f in i.manifest.files.Where(f => f.keep)) Gone(Kept(id, f.path)); Wipe(Path.Combine(Data, "saved", id)); State.installs.Remove(i); State.done.RemoveAll(d => d.StartsWith(id + "/")); Save(); CleanPackages(); if (i.manifest.pack != null && !State.installs.Any(x => x.manifest.pack != null && x.manifest.pack.sha256 == i.manifest.pack.sha256)) { Wipe(PackDir(i.manifest.pack)); Wipe(PackDir(i.manifest.pack) + "-download"); } return left; }
     void CleanPackages() { try { string d = Path.Combine(Data, "packages"); if (Directory.Exists(d)) foreach (string f in Directory.GetFiles(d, "*.zip")) if (!State.installs.Any(i => Rules.Same(Package(i.manifest), f))) File.Delete(f); } catch (IOException) { } catch (UnauthorizedAccessException) { } }
 
     /// <summary>Finishes what was cut short, for example by a power cut: a half-installed mod is taken out again.</summary>
     public List<string> Recover() {
       var said = new List<string>(); foreach (var i in State.installs) { Reread(i); if (i.manifest.settings != null) try { Mend(SettingsFile(i)); } catch (IOException) { } catch (UnauthorizedAccessException) { } }
-      foreach (var i in State.installs.Where(i => i.busy && i.taken && i.dirs == null && !Deleted(i)).ToList()) try { Finish(i); said.Add(i.manifest.name + " was cut short while it was being put in place. It's finished now."); } catch (Exception e) when (e is Problem || e is IOException || e is UnauthorizedAccessException) { said.Add(i.manifest.name + " isn't completely in place yet, and nothing was taken out. " + (e is Problem ? e.Message : "Some of its files are in use.") + " The app goes on with it the next time it starts."); }
-      foreach (var i in State.installs.Where(i => i.busy && !(i.taken && i.dirs == null && !Deleted(i))).ToList()) try { var left = TurnOff(i.manifest.id); said.Add(i.manifest.name + " didn't finish last time, so it was turned off" + (left.Count == 0 ? i.taken ? ". Your settings and progress are kept." : " and your game is as it was." : ". " + string.Join(" and ", left) + " was changed by something else and is still in the game folder.") + " Turn it on again when you're ready."); } catch (Problem e) { said.Add(i.manifest.name + " didn't finish last time. " + e.Message); }
+      foreach (var i in State.installs.Where(i => i.busy && i.taken == true && i.dirs == null && !Deleted(i)).ToList()) try { Finish(i); said.Add(i.manifest.name + " was cut short while it was being put in place. It's finished now."); } catch (Exception e) when (e is Problem || e is IOException || e is UnauthorizedAccessException) { said.Add(i.manifest.name + " isn't completely in place yet, and nothing was taken out. " + (e is Problem ? e.Message : "Some of its files are in use.") + " The app goes on with it the next time it starts."); }
+      foreach (var i in State.installs.Where(i => i.busy && !(i.taken == true && i.dirs == null && !Deleted(i))).ToList()) try { var left = TurnOff(i.manifest.id); said.Add(i.manifest.name + " didn't finish last time, so it was turned off" + (left.Count == 0 ? i.taken != false ? ". Your settings and progress are kept." : " and your game is as it was." : ". " + string.Join(" and ", left) + " was changed by something else and is still in the game folder.") + " Turn it on again when you're ready."); } catch (Problem e) { said.Add(i.manifest.name + " didn't finish last time. " + e.Message); }
       foreach (var i in State.installs.ToList()) try { Follow(i); } catch (IOException) { } catch (UnauthorizedAccessException) { }
       return said;
     }
