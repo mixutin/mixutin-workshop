@@ -121,7 +121,8 @@ export function modPage(m: Mod, versions: Release[]): Html {
 <section class="wrap mod-head">
 <div><p class="game">${a.game.name}</p><h1>${a.name}</h1><p class="lead">${p.intro}</p>
 <p class="actions">${p.manual ? html`<a class="button" href="/download/${a.id}/${r.version}">Download zip</a><a class="button quiet" href="${p.source}#readme">How to install</a>` : html`<a class="button" href="mixutinworkshop://install/${a.id}">Install with the app</a><a class="button quiet" href="/download/${a.id}/${r.version}">Download zip</a>`}</p>
-<p class="facts">Version ${r.version}, ${size(r.size)}, ${times(m.downloads)}. ${p.manual ? "You install this one by hand." : html`The install button needs the <a href="/app">${NAME} app</a>${a.format === 1 ? "" : ", version 1.1.0 or newer"}.`}</p></div>
+${!p.manual && a.format !== 1 && html`<p><strong>Already have the app?</strong> Update it to version 1.1.0 or newer first. An older one says this mod isn't on the site any more. Open the app and press "Update app", or <a href="/app">get the newest one</a>.</p>`}
+<p class="facts">Version ${r.version}, ${size(r.size)}, ${times(m.downloads)}. ${p.manual ? "You install this one by hand." : html`The install button needs the <a href="/app">${NAME} app</a>.`}</p></div>
 ${p.shots[0] ? html`<img src="${p.shots[0].src}" alt="${p.shots[0].alt}" width="1024" height="768">` : html`<img src="${cover(m)}" alt="" width="616" height="353">`}
 </section>
 <section class="wrap"><h2>${p.headline}</h2><dl class="features">${p.features.map((f) => html`<div><dt>${f.title}</dt><dd>${f.text}</dd></div>`)}</dl></section>

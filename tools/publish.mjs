@@ -6,6 +6,7 @@ import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { crc32, deflateRawSync } from "node:zlib";
+import { real } from "./check.mjs";
 
 const root = join(dirname(fileURLToPath(import.meta.url)), ".."), site = join(root, "site"), dist = join(root, "dist");
 const args = process.argv.slice(2), where = args.includes("--local") ? "--local" : "--remote", id = args.find((a) => !a.startsWith("--"));
@@ -30,19 +31,20 @@ export function zip(files) {
 
 let version, notes, bytes, name, sql = "";
 if (id === "app") {
-  ({ version, notes } = json(join(root, "app/release.json"))); bytes = readFileSync(join(root, "app/build/MixutinWorkshop.exe")); name = `app/MixutinWorkshop-${version}.exe`;
+  ({ version, notes } = json(join(root, "app/release.json"))); bytes = real("MixutinWorkshop.exe", readFileSync(join(root, "app/build/MixutinWorkshop.exe"))); name = `app/MixutinWorkshop-${version}.exe`;
   const built = execFileSync("powershell", ["-NoProfile", "-Command", `(Get-Item -LiteralPath '${join(root, "app/build/MixutinWorkshop.exe").replaceAll("'", "''")}').VersionInfo.FileVersion`], { encoding: "utf8" }).trim();
   if (built !== `${version}.0`) throw new Error(`The built app is ${built}, but release.json says ${version}. Run app/build.ps1 first.`);
 } else if (id === "pulsar") { // lives in its own repository, next to this one
   const dir = join(root, "..", "emulator-manager"), exe = join(dir, "build/Pulsar.exe");
-  ({ version, notes } = json(join(dir, "release.json"))); bytes = readFileSync(exe); name = `pulsar/Pulsar-${version}.exe`;
+  ({ version, notes } = json(join(dir, "release.json"))); bytes = real("Pulsar.exe", readFileSync(exe)); name = `pulsar/Pulsar-${version}.exe`;
   const built = execFileSync("powershell", ["-NoProfile", "-Command", `(Get-Item -LiteralPath '${exe.replaceAll("'", "''")}').VersionInfo.FileVersion`], { encoding: "utf8" }).trim();
   if (built !== `${version}.0` && built !== version) throw new Error(`The built Pulsar is ${built}, but release.json says ${version}. Build it first.`);
 } else {
   const dir = join(root, "mods", id), manifest = json(join(dir, "mod.json")), page = json(join(dir, "page.json"));
   if (manifest.id !== id) throw new Error(`mod.json says the id is ${manifest.id}`);
   if (manifest.format === 1 && (manifest.game.copy || manifest.pack || manifest.made || manifest.saves)) throw new Error("copy, pack, made and saves need format 2 in mod.json");
-  const file = (p) => { for (const d of ["build", "."]) try { return readFileSync(join(dir, d, p)); } catch { /* try the next place */ } throw new Error(`${p} is missing. Build the mod first.`); };
+  const marks = new Map(manifest.files.map((f) => [f.path, f.marker]));
+  const file = (p) => { for (const d of ["build", "."]) { let b; try { b = readFileSync(join(dir, d, p)); } catch { continue; } return real(p, b, marks.get(p.replace(/^variants\/[^/]+\//, ""))); } throw new Error(`${p} is missing. Build the mod first.`); };
   const more = manifest.variants ? manifest.variants.options.filter((o) => o.id !== manifest.variants.default).flatMap((o) => manifest.files.filter((f) => !f.keep).map((f) => `variants/${o.id}/${f.path}`)) : []; // the default one is in files/, where app 1.0 looks
   ({ version } = manifest); notes = page.notes; name = `mods/${id}/${id}-${version}.zip`;
   const text = (p) => ({ name: `${p.replace(/\.md$/, "")}.txt`, data: readFileSync(join(dir, p)) });

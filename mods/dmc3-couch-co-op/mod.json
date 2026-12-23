@@ -33,7 +33,7 @@
   "files": [
     { "path": "xinput9_1_0.dll", "marker": "dmc3coop" },
     { "path": "Crimson.dll", "marker": "dmc3coop" },
-    { "path": "play.cmd", "marker": "dmc3.exe" },
+    { "path": "play.cmd", "marker": "the co-op can't use" },
     { "path": "dmc3coop.ini", "keep": true, "marker": "[coop]" }
   ],
   "leftovers": ["dmc3coop.log", "logs/Crimson.txt"],

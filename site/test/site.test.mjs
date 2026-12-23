@@ -23,7 +23,7 @@ test("the catalog matches the file it points to, and downloads are counted", asy
 test("mods that need steps first are kept away from app 1.0, and their page says so", async () => {
   const c = await (await get("/api/catalog")).json(), co = c.newer.find((x) => x.manifest.id === "dmc3-couch-co-op");
   assert.ok(c.mods.length && c.mods.every((x) => x.manifest.format === 1)); assert.ok(c.newer.every((x) => x.manifest.format > 1)); assert.ok(co.manifest.game.copy && co.manifest.pack); assert.equal(c.mods.find((x) => x.manifest.id === "barotrauma-easy").manifest.variants.options.length, 3);
-  const page = await (await get("/mods/dmc3-couch-co-op")).text(); assert.match(page, /mixutinworkshop:/); assert.match(page, /version 1\.1\.0 or newer/); assert.doesNotMatch(await (await get("/mods/dmc-baby-mode")).text(), /1\.1\.0 or newer/);
+  const page = await (await get("/mods/dmc3-couch-co-op")).text(); assert.match(page, /mixutinworkshop:/); assert.match(page, /class="actions">.*<\/p>\s*<p><strong>Already have the app\?<\/strong> Update it to version 1\.1\.0 or newer first/s); assert.doesNotMatch(await (await get("/mods/dmc-baby-mode")).text(), /1\.1\.0 or newer/);
 });
 test("mirrored programs are exactly the official files", async () => {
   const { MIRROR } = await import("../src/mirror-files.ts"), t = await (await get("/ds4windows")).text();

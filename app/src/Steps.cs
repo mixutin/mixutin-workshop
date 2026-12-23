@@ -88,11 +88,17 @@ namespace MixutinWorkshop {
 
     /// <summary>Where the older copy is and how far it has come. Reads large files the first time, so not for the window's own thread.</summary>
     public CopyLook LookForCopy(Manifest m) {
-      var g = m.game; string set; if (State.gameFolders.TryGetValue(Key(g), out set) && File.Exists(Path.Combine(set, g.exe)) && !IsNormal(g, set)) return LookAt(m, set);
-      var said = SteamLog.Last(g.copy.depot); CopyLook best = null; foreach (string dir in Steam.CopyFolders(g)) { if (!Directory.Exists(dir) || File.Exists(Path.Combine(dir, g.exe)) && IsNormal(g, dir)) continue; var x = LookAt(m, dir); if (x.at == CopyAt.Ready) return x; if (best == null || x.have > best.have) best = x; }
-      if (best != null) return best; bool fresh = said != null && DateTime.Now - said.when < TimeSpan.FromMinutes(5);
-      return fresh && said.started ? new CopyLook { at = CopyAt.Loading, say = "Steam is getting ready." } : new CopyLook { at = CopyAt.None, say = fresh && said.failed != null ? Failed(said) : "" };
+      var g = m.game; string set; CopyLook mine = null; if (State.gameFolders.TryGetValue(Key(g), out set) && File.Exists(Path.Combine(set, g.exe)) && !IsNormal(g, set)) { mine = LookAt(m, set); if (mine.at == CopyAt.Ready || InUse(g)) return mine; } // a chosen folder that isn't complete doesn't hide one that is
+      var said = SteamLog.Last(g.copy.depot); CopyLook best = null; foreach (string dir in Steam.CopyFolders(g)) { if (!Directory.Exists(dir) || mine != null && SameDir(dir, set) || File.Exists(Path.Combine(dir, g.exe)) && IsNormal(g, dir)) continue; var x = LookAt(m, dir); if (x.at == CopyAt.Ready) return x; if (best == null || x.have > best.have) best = x; }
+      if (best != null && (mine == null || best.at == CopyAt.Loading || best.have > mine.have)) return best; bool fresh = said != null && DateTime.Now - said.when < TimeSpan.FromMinutes(5);
+      if (fresh && said.started && best == null && (mine == null || !Steam.CopyFolders(g).Any(x => SameDir(x, set)))) return new CopyLook { at = CopyAt.Loading, say = "Steam is getting ready." };
+      return mine ?? best ?? new CopyLook { at = CopyAt.None, say = fresh && said.failed != null ? Failed(said) : "" };
     }
+    bool InUse(Game g) { return State.installs.Any(i => (i.on || i.busy) && Key(i.manifest.game) == Key(g)); }
+    /// <summary>Before installing: uses the complete copy that was found, also when another folder was chosen before.</summary>
+    void Settle(Manifest m) { var g = m.game; if (g.copy == null || InUse(g)) return; string now = GameDir(g); var x = LookForCopy(m); if (x.at == CopyAt.Ready && (now == null || !SameDir(x.dir, now))) { State.gameFolders[Key(g)] = Path.GetFullPath(x.dir); Save(); } }
+    /// <summary>How much room getting the copy and the mod takes on Steam's drive. The other mod's files only count twice when our own folder is on that drive too and they aren't here yet.</summary>
+    public long Needs(Manifest m, CopyLook l, string steam) { var c = m.game.copy; long n = Math.Max(0, c.size - (l != null && l.at == CopyAt.Broken ? l.have : 0)); if (m.pack == null) return n; n += m.pack.room; return HasPack(m.pack) || !Rules.Same(Disk.Drive(steam), Disk.Drive(Data)) ? n : n + m.pack.size + m.pack.room; }
     static string Failed(SteamLog.Said s) { return "Steam couldn't download it" + (s.failed == "" ? "" : ": " + (s.failed.Length > 120 ? s.failed.Substring(0, 120) : s.failed)) + ". Check that you're signed in to the account that owns the game, then try again."; }
     /// <summary>How long a folder must have been still before it counts as finished, when Steam's own notes don't say.</summary>
     public static TimeSpan Quiet = TimeSpan.FromSeconds(20);
@@ -214,7 +220,7 @@ namespace MixutinWorkshop {
     /// <summary>Swaps the files for those of another variant. Like an install: all of them or none.</summary>
     public void Pick(string id, string variant) {
       var i = Get(id); if (i == null || i.manifest.variants == null || !i.manifest.variants.Has(variant) || i.variant == variant) return; if (!i.on) { i.variant = variant; Save(); return; }
-      MustFollow(i); Put(Package(i.manifest), i.gameDir, false, null, variant);
+      MustFollow(i); Whole(i); Put(Package(i.manifest), i.gameDir, false, null, variant);
     }
     /// <summary>An older app forgot what it didn't know, such as the guide and the variants. The package still has it.</summary>
     void Reread(Install i) {
