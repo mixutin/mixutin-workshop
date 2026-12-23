@@ -95,9 +95,10 @@ static void Blit(ID3D11Texture2D* src, Rect r) {
     ID3D11CommandList* l = 0; if (SUCCEEDED(d->FinishCommandList(FALSE, &l))) { c->ExecuteCommandList(l, TRUE); l->Release(); }
 }
 static void Rebuild() { // the drawing half of the game's own frame (0x4F260), without its update half
+    // Not 0x5B120 (hits and walls) and 0x326380 (pushes actors out of walls and floors): once more per view and everyone is pushed too far and shakes.
     Call(0x3308A0); Call(0x332840); Call(0x3316D0, P(0xD5FB70)); Call(0x333E70); Call(0x32D850, 1);
     auto app = P(0xC8F970); auto view = At<byte8*>(0xCF2330); Call(0x332730, 0);
-    Call(0x326380, P(0xCF2520)); Call(0x5B120, At<byte8**>(0xC90E28)[0]); Call(0x326C90, P(0xCF2F60)); At<byte8*>(0xCF2330) = view;
+    Call(0x326C90, P(0xCF2F60)); At<byte8*>(0xCF2330) = view;
     Call(0x316430, P(0xCD9B80)); Call(0x4F960, app); Call(0x329380, P(0x5D1138)); Call(0x2F0440, P(0xCB89A0)); Call(0x2F0440, app + 0xC00);
     Call(0x4FAB0, app); Call(0x337AA0, P(0xD6D3D0)); Call(0x32D450, (int64_t)(signed char)Index() * 0x200 + At<int64_t>(0x5D9D50), 1);
 }

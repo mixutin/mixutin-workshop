@@ -59,11 +59,11 @@
     "The Workshop app can't install this one yet. You copy the files yourself.",
     "Needs the 2018 version of the game, which you download through your own Steam account (about 13 GB), and files from DMC3 Crimson's own download. The readme has the steps.",
     "Devil May Cry 3 only, not 1 or 2.",
-    "Tested with simulated controllers so far, and with six of the bosses. If something acts up with yours, please open an issue on GitHub.",
+    "Mostly tested with simulated controllers, and with six of the bosses. 1.1.0 got a short try with two real PS5 controllers, 1.1.1 hasn't yet. If something acts up with yours, please open an issue on GitHub.",
     "Community looks haven't been tested yet, only the game's own outfits and one file loaded from the skins folder.",
-    "Crimson, which this is built on, asks its own website for updates and its list of supporters when the game starts.",
+    "The mod doesn't go online. The update check in Crimson, which this is built on, is turned off.",
     "Split screen turns itself off in cutscenes, menus, mission 18 and the credits. It shows a simpler display than the game's own.",
     "A fallen player stands still with a ring over them instead of lying down."
   ],
-  "notes": "New: split screen for two to four players. Player 1 turns it on or off in the BACK menu, or you can set it in the settings. The shared camera is still the default."
+  "notes": "Fixes for split screen and controllers. Players and enemies no longer shake up and down in split screen, the health bars over your heads move smoothly, and friends are no longer pulled into the air when player 1 jumps after a pause. The game closes without an error, and a controller that drops out lets go of its buttons and works again when it's back. A message shows whose controller is gone."
 }

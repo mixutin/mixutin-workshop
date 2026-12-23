@@ -13,7 +13,7 @@ Two to four players in the normal missions, on one shared camera or in split scr
 
 ## Play
 
-- **Everyone gets a controller.** Player 1 is the first one Windows sees.
+- **Everyone gets a controller.** Player 1 is the first one Windows sees. If one drops out, a message says whose it is, and it works again as soon as it's back. Only player 1 can pause.
 - **Pick a look or the number of players:** hold BACK (View), choose with the d-pad, A to use, B to close. A new look shows up from the next room.
 - **Split screen:** player 1 holds BACK (View) and switches between shared camera and split screen. It changes right away. Two players get half the screen each, three or four get a quarter each. Your right stick turns your own camera, and pressing it in puts the camera behind you.
 - **Someone's down:** stand next to them and hold B until the ring is full. The mission only ends when everyone is down.
@@ -33,7 +33,7 @@ Easy is lower and the harder modes are higher. All of it can be changed in the i
 
 Split screen turns itself off for cutscenes, menus, mission 18 and the credits, and comes back afterwards. It draws the game once per player, so it needs a faster PC than the shared camera does.
 
-Crimson asks its own website (`crimson-api-redirect.vercel.app`) for updates and its list of supporters when the game starts. This mod adds nothing to that.
+The mod doesn't go online. Crimson's own check for updates is turned off, because this is a changed version of it.
 
 ## Community looks
 
@@ -50,7 +50,11 @@ These are downloaded from Nexus Mods with your own account. Their authors don't 
 
 With simulated controllers in the real game: 2, 3 and 4 players, room changes, reviving, everyone down, a mission's end and the next one's start, and the fights with Cerberus, Agni & Rudra, Vergil (mission 7), Beowulf and Lady. In split screen: 2, 3 and 4 players, switching it on and off, reviving, falling out of the level, players far apart, cutscenes, the pause menu, twelve rooms in missions 1 to 19, and parts of the fights with Cerberus and Arkham. Doppelganger's fight starts properly, but hits on him weren't tested.
 
-Not tested yet: real controllers, the community looks above, the other bosses, walking through every kind of door, and playing the whole game from start to finish.
+Version 1.1.0 was also played briefly with two real PS5 controllers through DS4Windows, which is where the problems fixed in 1.1.1 turned up. The fixes themselves have only been tested with simulated controllers.
+
+Not tested yet: a longer game with real controllers, the community looks above, the other bosses, walking through every kind of door, and playing the whole game from start to finish.
+
+What changed in each version is in [the changelog](https://github.com/mixutin/mixutin-workshop/blob/main/mods/dmc3-couch-co-op/CHANGELOG.md).
 
 ## Uninstall
 

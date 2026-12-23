@@ -111,10 +111,31 @@ index 5c6df2f..37d9a54 100644
  
          Arcade::Toggle(false);
 diff --git a/src/CrimsonEfk.cpp b/src/CrimsonEfk.cpp
-index cb0e4c3..2e003b7 100644
+index cb0e4c3..02a0796 100644
 --- a/src/CrimsonEfk.cpp
 +++ b/src/CrimsonEfk.cpp
-@@ -758,7 +758,7 @@ public:
+@@ -32,7 +32,8 @@ static const float EFK_Z_FAR_RENDER = 0.0f;
+ static int g_frame_counter_current = 0;
+ static int g_frame_counter_last = 0;
+ 
+-static std::vector<Effekseer::EffectRef> g_effects;
++// dmc3coop: these three are never destroyed. When the game closes, Effekseer's own globals go first and freeing these after that ends the game with an error.
++static auto& g_effects = *new std::vector<Effekseer::EffectRef>;
+ 
+ static std::unique_ptr<Utility::Detour_t> s_renderProcHook;
+ static float g_windowDimensions[2];
+@@ -45,8 +46,8 @@ static float g_deltaTime = 0.0f;
+ static auto g_nextFakeParticlePulse = std::chrono::steady_clock::time_point{};
+ 
+ // like 4th set of vector math types in the project yay
+-static ::Effekseer::ManagerRef g_efkManager = nullptr;
+-static ::EffekseerRendererDX11::RendererRef g_efkRenderer = nullptr;
++static auto& g_efkManager = *new ::Effekseer::ManagerRef;
++static auto& g_efkRenderer = *new ::EffekseerRendererDX11::RendererRef;
+ 
+ static ::Effekseer::Matrix44 g_projectionMatrix;
+ static ::Effekseer::Matrix44 g_cameraMatrix;
+@@ -758,7 +759,7 @@ public:
          //I LITERALLY JUST ADDED A NULLPTR CHECK THAT WAS IT NORMAL CODE RESUMES
  
  #if 0
@@ -123,7 +144,7 @@ index cb0e4c3..2e003b7 100644
          ID3D11RenderTargetView* pRTV = nullptr;
          ID3D11DepthStencilView* pDSV = nullptr;
          pDSV = render->renderTargets[g_rt_index].depthStencilView;
-@@ -997,6 +997,7 @@ public:
+@@ -997,6 +998,7 @@ public:
          g_frame_counter_current += 1;
      }
  
@@ -131,7 +152,7 @@ index cb0e4c3..2e003b7 100644
      void EffekRenderOnPresent(ID3D11DeviceContext* pContext) {
          (void)pContext;
      }
-@@ -1091,7 +1092,7 @@ public:
+@@ -1091,7 +1093,7 @@ public:
  #if 0
          static constexpr ptrdiff_t RENDER_OFFSET = 0x425B0;
          s_renderProcHook = std::make_unique<Utility::Detour_t>(
@@ -176,7 +197,7 @@ index e6d1dd4..159f021 100644
  		}
  
 diff --git a/src/CrimsonGUI.cpp b/src/CrimsonGUI.cpp
-index e89d54d..ef1e5ee 100644
+index e89d54d..312a55f 100644
 --- a/src/CrimsonGUI.cpp
 +++ b/src/CrimsonGUI.cpp
 @@ -85,6 +85,8 @@
@@ -229,19 +250,32 @@ index e89d54d..ef1e5ee 100644
  		ImGui::PushStyleColor(ImGuiCol_PlotHistogram, *reinterpret_cast<ImVec4*>(&hitColor));
  		ImGui::ProgressBar(hitPoints, ImVec2(200 * scaleFactorY, 10 * scaleFactorY), "");
  		ImGui::PopStyleColor(2);
-@@ -14221,8 +14225,9 @@ void Main(IDXGISwapChain* pSwapChain) {
+@@ -14084,7 +14088,6 @@ void Main(IDXGISwapChain* pSwapChain) {
  
- 		versionCheckerThread = std::thread{
- 			[&] {
+ 
+     static bool doOnce = false;
+-	static std::thread versionCheckerThread;
+ 
+ 	auto& io = ImGui::GetIO();
+ 	int keyboardBackKey = activeCrimsonConfig.System.KeyboardConfig.keybinds[11];
+@@ -14219,12 +14222,10 @@ void Main(IDXGISwapChain* pSwapChain) {
+ 		}
+ 		);
+ 
+-		versionCheckerThread = std::thread{
+-			[&] {
 -				WebAPICalls::GetInstance().QueueLatestRelease(60000);
 -                WebAPICalls::GetInstance().QueuePatrons(60000);
-+				// dmc3coop: no update check, this is a changed version. The supporter list comes from the built-in copy.
-+				UI::LoadDefaultPatrons();
-+				UI::patronsQueueResult = WebAPIResult::Success;
- 			}
- 		};
+-			}
+-		};
++		// dmc3coop: no update check, this is a changed version. The supporter list comes from the built-in copy.
++		// Done right here: a thread that is still in its object when the game closes ends it with an error.
++		UI::LoadDefaultPatrons();
++		UI::patronsQueueResult = WebAPIResult::Success;
      }
-@@ -16656,7 +16661,7 @@ void ExperimentalInputUpdate() {
+ 
+     UI::DrawCrimson(pSwapChain, DMC3C_TITLE, &g_showMain);
+@@ -16656,7 +16657,7 @@ void ExperimentalInputUpdate() {
  	}
  	if (hasEnteredMainScene) {
  		for (uint8 playerIndex = 0; playerIndex < 4; playerIndex++) {
@@ -250,7 +284,7 @@ index e89d54d..ef1e5ee 100644
  		}
  	}
  }
-@@ -16714,13 +16719,15 @@ void GUI_Render(IDXGISwapChain* pSwapChain) {
+@@ -16714,13 +16715,15 @@ void GUI_Render(IDXGISwapChain* pSwapChain) {
      // TIMERS
      CrimsonTimers::CallAllTimers();
  
@@ -267,7 +301,7 @@ index e89d54d..ef1e5ee 100644
  	CrimsonBetterArkham2::BlackoutArkham2OriginalScene();
  	CrimsonHUD::CheatsHUDIndicatorWindow();
  	CrimsonHUD::CheatHotkeysPopUpWindow();
-@@ -16736,6 +16743,7 @@ void GUI_Render(IDXGISwapChain* pSwapChain) {
+@@ -16736,6 +16739,7 @@ void GUI_Render(IDXGISwapChain* pSwapChain) {
  	CrimsonHUD::StyleEXPDisplayWindow();
  	CrimsonHUD::RoyalGaugeDispWindow();
  	CrimsonHUD::MirageGaugeMainPlayer();
@@ -331,7 +365,7 @@ index 8dc36e8..89bdcaf 100644
  	MultiplayerDamageScaling();
  	ControlMenuFadeouts();
 diff --git a/src/DMC3Input.cpp b/src/DMC3Input.cpp
-index 4e95e47..d6ca915 100644
+index 4e95e47..85e4129 100644
 --- a/src/DMC3Input.cpp
 +++ b/src/DMC3Input.cpp
 @@ -16,6 +16,7 @@
@@ -348,7 +382,7 @@ index 4e95e47..d6ca915 100644
          : dwUserIndex;
 -    return s_XInputGetStateHook->GetTrampoline<decltype(&XInputGetState)>()(physSlot, pState);
 +    auto result = s_XInputGetStateHook->GetTrampoline<decltype(&XInputGetState)>()(physSlot, pState); // dmc3coop
-+    if (result == ERROR_SUCCESS) Coop::FilterPad(dwUserIndex, pState); // dmc3coop
++    if (result == ERROR_SUCCESS) Coop::FilterPad(dwUserIndex, pState); else Coop::LostPad(dwUserIndex); // dmc3coop
 +    return result;
  }
  

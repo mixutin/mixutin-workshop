@@ -2,7 +2,7 @@
   "format": 1,
   "id": "dmc3-couch-co-op",
   "name": "Couch Co-op",
-  "version": "1.1.0",
+  "version": "1.1.1",
   "author": "Mixutin",
   "summary": "Two to four players in Devil May Cry 3, on a shared camera or split screen, each with their own look.",
   "game": { "name": "Devil May Cry HD Collection", "steamAppId": 631510, "exe": "dmc3.exe" },

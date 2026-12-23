@@ -8,6 +8,7 @@ void Init();                                                  // after Crimson's
 void Tick();                                                  // once per game frame
 void Draw();                                                  // once per drawn frame
 void FilterPad(DWORD player, XINPUT_STATE* state);            // downed players and open menus don't move
+void LostPad(DWORD player);                                   // no controller there right now: let go of everything it held
 float PlayerDamage(PlayerActorData& actor, int player, float damage);
 float EnemyDamage(byte8* hitPointsAddr, float damage);
 uint8 Costume(uint8 player, uint8 fallback);                  // costume slot this player picked
