@@ -1,4 +1,5 @@
 import { allMods } from "./data";
+import { NAME } from "./brand";
 import { KINDS, RECOUNT, tidying } from "./forum-sql";
 import { Html, html } from "./html";
 import { layout } from "./pages";
@@ -23,11 +24,11 @@ const block = (s: string) => plain(s).replace(/[^\S\n]+\n/g, "\n").replace(/\n{3
 /** Names that would look like they speak for the site. A letter that isn't plain a to z becomes a ?, which may stand for any letter, so look-alikes don't help. */
 const taken = (name: string) => {
   const s = name.normalize("NFKD").toLowerCase().replace(/[1l|!]/g, "i").replace(/0/g, "o").replace(/7/g, "t").replace(/4|@/g, "a").replace(/\P{L}/gu, "").replace(/[^a-z]/gu, "?");
-  return /^(the|site)?(admin|administrator|moderator|mod|owner)$/.test(s) || [...s.matchAll(/(?=([m?][i?][x?][u?][t?][i?][n?]))/g)].some((m) => m[1].replaceAll("?", "").length > 3);
+  return /^(the|site)?(admin|administrator|moderator|mod|owner|multiverse|multiversestudios?)$/.test(s) || [...s.matchAll(/(?=([m?][i?][x?][u?][t?][i?][n?]))/g)].some((m) => m[1].replaceAll("?", "").length > 3);
 };
 
 async function topics(env: Env): Promise<[string, string][]> {
-  return [...(await allMods(env.DB)).map((m): [string, string] => [m.manifest.id, `${m.manifest.name} (${m.manifest.game.name})`]), ["app", "The Workshop app"], ["pulsar", "Pulsar"], ["horizon", "Horizon for Discord"], ["site", "This website"]];
+  return [...(await allMods(env.DB)).map((m): [string, string] => [m.manifest.id, `${m.manifest.name} (${m.manifest.game.name})`]), ["app", "The app"], ["pulsar", "Pulsar"], ["horizon", "Horizon for Discord"], ["site", "This website"]];
 }
 /** A code for whoever is sending this, good for one day. The random value behind it is deleted afterwards, so it can't be traced back. */
 async function sender(req: Request, env: Env, day: string): Promise<string> {
@@ -60,7 +61,7 @@ async function listPage(env: Env, q: URLSearchParams): Promise<Html> {
   const n = Math.min(500, Math.max(1, Math.trunc(Number(q.get("page"))) || 1));
   const { results } = await env.DB.prepare("SELECT * FROM forum_threads WHERE hidden = 0 AND (?1 = '' OR kind = ?1) AND (?2 = '' OR about = ?2) ORDER BY active DESC LIMIT ?3 OFFSET ?4").bind(kind, about, PER_PAGE + 1, (n - 1) * PER_PAGE).all<Thread>();
   const link = (k: string, p = 1) => `/forum?${new URLSearchParams({ ...(k && { kind: k }), ...(about && { about }), ...(p > 1 && { page: String(p) }) })}`.replace(/\?$/, ""), name = new Map(names);
-  return layout("Forum: Mixutin Workshop", "Report bugs, ask for help and talk about the mods, the app and the games. No login needed.", html`
+  return layout("Forum", "Report bugs, ask for help and talk about the mods, the app and the games. No login needed.", html`
 <section class="wrap page-head"><h1>Forum</h1><p class="lead">Something broken, stuck, or just want to talk? Post it here. You don't need an account.</p>
 <p class="actions"><a class="button" href="/forum/new?kind=bug">Report a bug</a><a class="button quiet" href="/forum/new?kind=help">Ask for help</a><a class="button quiet" href="/forum/new?kind=talk">Start a topic</a></p></section>
 <section class="wrap"><nav class="tabs" aria-label="Show">${[["", "Everything"], ["bug", "Bug reports"], ["help", "Help"], ["talk", "Talk"]].map(([k, l]) => html`<a href="${link(k)}"${k === kind && new Html(' aria-current="page"')}>${l}</a>`)}</nav>
@@ -72,7 +73,7 @@ const badge = (t: Thread) => t.status !== "open" && html`<span class="badge">${t
 
 async function newPage(env: Env, f: Fields, error?: string): Promise<Html> {
   const kind = Object.hasOwn(KINDS, f.kind) ? f.kind : "talk", bug = kind === "bug", on = await open(env);
-  return layout(`${KINDS[kind].add}: Mixutin Workshop`, "Post on the Mixutin Workshop forum. No login needed.", html`
+  return layout(`${KINDS[kind].add}`, `Post on the ${NAME} forum. No login needed.`, html`
 <section class="wrap post"><p><a href="/forum">Back to the forum</a></p><h1>${KINDS[kind].add}</h1>${on ? html`${problem(error)}
 <form class="form" method="post" action="/forum/new"><input type="hidden" name="kind" value="${kind}">
 <label for="about">${bug ? "What's broken?" : "What's it about?"}</label><select id="about" name="about">${options([["", "Something else"], ...(await topics(env))], f.about)}</select>
@@ -85,14 +86,14 @@ async function threadPage(env: Env, id: number, f: Fields, error?: string): Prom
   const [a, b] = await env.DB.batch([env.DB.prepare("SELECT * FROM forum_threads WHERE id = ? AND hidden = 0").bind(id), env.DB.prepare("SELECT id, first, owner, name, text, created FROM forum_posts WHERE thread = ? AND hidden = 0 ORDER BY id LIMIT 500").bind(id)]);
   const t = a.results[0] as Thread | undefined, posts = b.results as Post[]; if (!t) return null;
   const about = new Map(await topics(env)).get(t.about) ?? t.about, full = t.replies >= LIMIT.replies, on = await open(env);
-  return layout(`${t.title}: Mixutin Workshop`, `${KINDS[t.kind].label} on the Mixutin Workshop forum.`, html`
+  return layout(`${t.title}`, `${KINDS[t.kind].label} on the ${NAME} forum.`, html`
 <section class="wrap post"><p><a href="/forum">Back to the forum</a></p><h1 class="topic">${t.title}</h1><p class="facts">${KINDS[t.kind].label}${about && html`, ${about}`}${t.version && html`, version ${t.version}`}</p>${badge(t)}
 ${!posts[0]?.first && html`<p>The first post was deleted by the person who wrote it.</p>`}
 ${posts.map((p) => html`<article class="entry${p.owner ? " owner" : ""}" id="p${p.id}"><p class="facts"><b>${p.name}</b>${p.owner ? html` <span class="badge">Made this site</span>` : ""} ${when(p.created)}</p><div class="said">${p.text}</div>
 ${!p.owner && html`<details><summary>Report this post</summary><form class="form" method="post" action="/forum/report"><input type="hidden" name="post" value="${p.id}"><label for="r${p.id}">What's wrong with it?</label><input id="r${p.id}" name="reason" maxlength="200"><p><button class="button quiet">Report</button></p></form></details>`}</article>`)}
 ${t.status === "closed" ? html`<p>This topic is closed, so it can't get new replies.</p>` : full ? html`<p>This topic is full. Start a new one if there's more to say.</p>` : !on ? html`<p>${CLOSED}</p>` : html`<h2 id="reply">Reply</h2>${problem(error)}<form class="form" method="post" action="/forum/${id}#reply">${writer(f, "Your reply", "", "Post reply")}</form>`}</section>`, undefined, "forum");
 }
-const note = (title: string, body: Html, status = 200): Answer => ({ status, body: layout(`${title}: Mixutin Workshop`, title, html`<section class="wrap post"><h1>${title}</h1>${body}<p><a href="/forum">Back to the forum</a></p></section>`, undefined, "forum") });
+const note = (title: string, body: Html, status = 200): Answer => ({ status, body: layout(`${title}`, title, html`<section class="wrap post"><h1>${title}</h1>${body}<p><a href="/forum">Back to the forum</a></p></section>`, undefined, "forum") });
 
 /** Reads a form of ours. Anything too big, of another type or sent from another site is refused. */
 async function read(req: Request, url: URL): Promise<URLSearchParams | null> {
@@ -164,7 +165,7 @@ async function report(req: Request, env: Env, url: URL): Promise<Answer> {
     db.prepare(`UPDATE forum_posts SET hidden = 1 WHERE id = ?1 AND hidden = 0 AND owner = 0 AND kept = 0 AND (SELECT count(DISTINCT who) FROM forum_reports WHERE post = ?1 AND created >= ?2) >= ${LIMIT.hideAfter}`).bind(id, now.slice(0, 10)),
     db.prepare(RECOUNT).bind(thread),
   ]);
-  return note("Thanks for the report", html`<p>I'll take a look at it. A post that several people report on the same day is hidden until then.</p>`);
+  return note("Thanks for the report", html`<p>We'll take a look at it. A post that several people report on the same day is hidden until then.</p>`);
 }
 /** The private link from right after posting. Opening it only asks, so a link preview can't delete anything. */
 async function erase(req: Request, env: Env, url: URL, secret: string): Promise<Answer> {

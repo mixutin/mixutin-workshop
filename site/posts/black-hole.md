@@ -37,6 +37,6 @@ The gas in the disk moves at a good part of the speed of light. On one side it's
 - If your graphics card can't keep up, the resolution drops until scrolling is smooth again.
 - It stops when you switch to another tab, and "Pause motion" at the bottom of the page freezes it.
 
-The [Workshop app](/app) has its own version of the same black hole, and it rests while you're in a game.
+[Our app](/app) has its own version of the same black hole, and it rests while you're in a game.
 
 The code is in [space.js](https://github.com/mixutin/mixutin-workshop/blob/main/site/public/space.js), and it's free to use.

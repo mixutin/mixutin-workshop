@@ -1,8 +1,8 @@
-These terms cover 0x11a.org, the Mixutin Workshop app, Pulsar, my game mods and the Horizon Discord bot. By using them, you agree to these terms. If you don't agree, please don't use them.
+These terms cover 0x11a.org, the Multiverse Studio app (called Mixutin Workshop before), Pulsar, our game mods and the Horizon Discord bot. By using them, you agree to these terms. If you don't agree, please don't use them.
 
 ## What you get
 
-Everything here is free. I'm Mixutin, and I make it on my own as a hobby. I can change, pause or stop any of it at any time.
+Everything here is free. Multiverse Studio is an indie group of friends, not a registered company. I'm Mixutin, who started it, and I run these things as a hobby. I can change, pause or stop any of it at any time.
 
 The code is open source under the [MIT licence](https://github.com/mixutin/mixutin-workshop/blob/main/LICENSE). You may use, change and share it under that licence, and nothing here takes that away.
 
@@ -46,7 +46,7 @@ An AI picks the stories and writes the summaries, so they can be wrong or miss s
 
 - attack or overload the site or the bot, or try to get around their security
 - use them for anything illegal
-- pass off changed copies of my mods or app as the originals
+- pass off changed copies of our mods or app as the originals
 
 Found a security hole? Tell me through GitHub, without putting the details in public.
 

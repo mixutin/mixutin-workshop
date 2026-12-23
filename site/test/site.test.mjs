@@ -5,7 +5,7 @@ import { test } from "node:test";
 const site = process.env.SITE ?? "http://127.0.0.1:8787", get = (p, o) => fetch(site + p, { redirect: "manual", ...o });
 
 test("pages load, are escaped and have the security headers", async () => {
-  for (const p of ["/", "/mods", "/projects", "/skills", "/blog", "/blog/four-players", "/blog/black-hole", "/blog/split-screen-shake", "/app", "/mods/lsw-4-players", "/projects/dauntless-revived", "/news", "/news/2001-01-01", "/discord", "/privacy", "/terms", "/ds4windows", "/pulsar", "/forum", "/forum/new?kind=bug", "/forum/new?kind=help&about=lsw-4-players"]) {
+  for (const p of ["/", "/mods", "/projects", "/skills", "/blog", "/blog/four-players", "/blog/black-hole", "/blog/split-screen-shake", "/blog/learning-unreal", "/app", "/mods/lsw-4-players", "/projects/dauntless-revived", "/news", "/news/2001-01-01", "/discord", "/about", "/privacy", "/terms", "/ds4windows", "/pulsar", "/forum", "/forum/new?kind=bug", "/forum/new?kind=help&about=lsw-4-players"]) {
     const r = await get(p), t = await r.text();
     assert.equal(r.status, 200, p); assert.match(r.headers.get("content-security-policy"), /default-src 'none'/); assert.ok(!/undefined|\[object/.test(t), p);
   }
@@ -40,7 +40,7 @@ test("every link and picture on the site leads somewhere", async () => {
   while (todo.length) { const p = todo.pop(), r = await get(p); assert.equal(r.status, 200, p); if (!r.headers.get("content-type").includes("html")) { await r.body?.cancel(); continue; }
     const t = await r.text(); for (const [, a] of t.matchAll(/(?:href|src)="(\/[^"#]*)[^"]*"/g)) if (!a.startsWith("/download/") && !/^\/forum\/\d/.test(a) && !seen.has(a)) { seen.add(a); todo.push(a); } }
   for (const p of ["/skills", "/projects", "/blog/black-hole", "/blog/feed.xml"]) assert.ok(seen.has(p), p);
-  const feed = await (await get("/blog/feed.xml")).text(); assert.equal(feed.match(/<item>/g).length, 3); assert.equal((await get("/mods/")).status, 301); assert.equal(new URL((await get("//example.com/")).headers.get("location")).host, new URL(site).host);
+  const feed = await (await get("/blog/feed.xml")).text(); assert.equal(feed.match(/<item>/g).length, 4); assert.equal((await get("/mods/")).status, 301); assert.equal(new URL((await get("//example.com/")).headers.get("location")).host, new URL(site).host);
 });
 test("AI news is escaped, linked by day and in its feed", async () => {
   const t = await (await get("/news/2001-01-02")).text(); assert.ok(!/<script>alert|<img src=x/.test(t)); assert.match(t, /Lab &lt;script&gt;/); assert.match(t, /href="https:\/\/example\.org\/b"/); assert.match(t, /href="\/news\/2001-01-01"/);

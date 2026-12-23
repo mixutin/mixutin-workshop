@@ -1,3 +1,4 @@
+import { NAME } from "./brand";
 import { allMods, countDownload, cover, history, latest, oneMod, release } from "./data";
 import { type BotKeys, deliver, interact } from "./bot";
 import { forum, tidyForum } from "./forum";
@@ -6,7 +7,7 @@ import { Html } from "./html";
 import { edition, editions, newsFeed } from "./news";
 import { POSTS, feed } from "./blog";
 import { MIRROR } from "./mirror-files";
-import { appPage, blogPage, dauntlessPage, discordPage, ds4Page, homePage, legalPage, modPage, modsPage, newsDayPage, newsPage, notFoundPage, postPage, projectsPage, pulsarPage, skillsPage } from "./pages";
+import { aboutPage, appPage, blogPage, dauntlessPage, discordPage, ds4Page, homePage, legalPage, modPage, modsPage, newsDayPage, newsPage, notFoundPage, postPage, projectsPage, pulsarPage, skillsPage } from "./pages";
 
 const HEADERS: Record<string, string> = {
   "content-security-policy": "default-src 'none'; style-src 'self'; img-src 'self'; frame-src https://www.youtube-nocookie.com https://www.tiktok.com; font-src 'self'; script-src 'self'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'",
@@ -37,7 +38,7 @@ async function download(req: Request, env: Env, ctx: ExecutionContext, id: strin
   return new Response(req.method === "HEAD" ? null : file.body, {
     headers: {
       ...HEADERS, "content-type": "application/octet-stream", "content-length": String(file.size), "cache-control": "no-store",
-      "content-disposition": `attachment; filename="${id === "app" ? "MixutinWorkshop.exe" : id === "pulsar" ? "Pulsar.exe" : `${id}-${r.version}.zip`}"`, "x-sha256": r.sha256,
+      "content-disposition": `attachment; filename="${id === "app" ? `${NAME.replace(" ", "")}.exe` : id === "pulsar" ? "Pulsar.exe" : `${id}-${r.version}.zip`}"`, "x-sha256": r.sha256,
     },
   });
 }
@@ -84,6 +85,7 @@ export default {
       if (onForum && !(pathname.endsWith("/") && req.method !== "POST")) return forumPage(await forum(req, env, url));
       if (pathname === "/mods") return page(modsPage(await allMods(env.DB)));
       if (pathname === "/projects") return page(projectsPage());
+      if (pathname === "/about") return page(aboutPage());
       if (pathname === "/skills") return page(skillsPage());
       if (pathname === "/blog") return page(blogPage());
       if (pathname === "/blog/feed.xml") return new Response(feed(), { headers: { ...HEADERS, "content-type": "application/rss+xml; charset=utf-8", "cache-control": "public, max-age=600" } });

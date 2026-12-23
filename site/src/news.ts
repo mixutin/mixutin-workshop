@@ -1,5 +1,6 @@
 import { day as nice } from "./blog";
 import { SOURCES, type Story } from "./gather";
+import { NAME } from "./brand";
 import { Html, html } from "./html";
 
 export interface Edition { day: string; stories: Story[]; made_by: string; created: string }
@@ -25,4 +26,4 @@ export const dayBody = (e: Edition, older?: Edition): Html => html`<section clas
 ${how(e)}`;
 /** The short list on the front page. */
 export const newsRow = (e: Edition): Html => html`<ol class="news few">${e.stories.slice(0, 3).map((s) => html`<li><h3><a href="${s.links[0].url}">${s.headline}</a></h3><p class="facts">${s.links[0].source}</p></li>`)}</ol>`;
-export const newsFeed = (list: Edition[]): string => `<?xml version="1.0" encoding="utf-8"?>\n${html`<rss version="2.0"><channel><title>AI news from Mixutin Workshop</title><link>https://0x11a.org/news</link><description>The biggest AI stories of the day, picked and summed up by an AI.</description><language>en</language>${list.map((e) => html`<item><title>AI news, ${nice(e.day)}: ${e.stories[0].headline}</title><link>https://0x11a.org/news/${e.day}</link><guid>https://0x11a.org/news/${e.day}</guid><pubDate>${new Date(e.created).toUTCString()}</pubDate><description>${html`<ul>${e.stories.map((s) => html`<li><a href="${s.links[0].url}">${s.headline}</a> (${s.links[0].source})${s.summary && html`<br>${s.summary}`}</li>`)}</ul>`.text}</description></item>`)}</channel></rss>`.text}`;
+export const newsFeed = (list: Edition[]): string => `<?xml version="1.0" encoding="utf-8"?>\n${html`<rss version="2.0"><channel><title>AI news from ${NAME}</title><link>https://0x11a.org/news</link><description>The biggest AI stories of the day, picked and summed up by an AI.</description><language>en</language>${list.map((e) => html`<item><title>AI news, ${nice(e.day)}: ${e.stories[0].headline}</title><link>https://0x11a.org/news/${e.day}</link><guid>https://0x11a.org/news/${e.day}</guid><pubDate>${new Date(e.created).toUTCString()}</pubDate><description>${html`<ul>${e.stories.map((s) => html`<li><a href="${s.links[0].url}">${s.headline}</a> (${s.links[0].source})${s.summary && html`<br>${s.summary}`}</li>`)}</ul>`.text}</description></item>`)}</channel></rss>`.text}`;

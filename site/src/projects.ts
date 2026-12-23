@@ -1,3 +1,5 @@
+import { NAME } from "./brand";
+
 /** Everything on the Projects page. The first one is also on the front page. Mods come from the database. */
 export interface Project { name: string; kind: string; text: string; made: string; link: string; linkText: string; code?: string; image?: { src: string; alt: string; width: number; height: number } }
 export const REPO = "https://github.com/mixutin/mixutin-workshop";
@@ -18,8 +20,8 @@ export const PROJECTS: Project[] = [
     image: { src: "/shots/constellation.webp", alt: "The front page of constellation.rip: Your world, in one link.", width: 1600, height: 640 },
   },
   {
-    name: "Mixutin Workshop app", kind: "Windows app",
-    text: "Installs my mods, keeps them up to date and puts the game back how it was when you remove them.",
+    name: `${NAME} app`, kind: "Windows app",
+    text: "Installs our mods, keeps them up to date and puts the game back how it was when you remove them.",
     made: "One small file made with C# and WPF. The site and downloads run on Cloudflare Workers.",
     link: "/app", linkText: "See the app", code: REPO,
   },

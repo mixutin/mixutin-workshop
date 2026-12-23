@@ -1,3 +1,5 @@
+import { aboutBody } from "./about";
+import { NAME } from "./brand";
 import { cover } from "./data";
 import type { Mod, Release } from "./data";
 import { Html, html } from "./html";
@@ -16,7 +18,9 @@ const date = (iso: string) => new Date(iso).toLocaleDateString("en-GB", { day: "
 const times = (n: number) => (n === 1 ? "1 download" : `${n.toLocaleString("en-US")} downloads`);
 
 const NAV = ["Mods", "Projects", "Skills", "Blog", "News", "Forum", "App"];
-export function layout(title: string, description: string, body: Html, image = "/shots/hole.webp", name = ""): Html {
+/** The name is added to every title that doesn't have it yet. */
+export function layout(heading: string, description: string, body: Html, image = "/shots/hole.webp", name = ""): Html {
+  const title = heading.includes(NAME) ? heading : `${heading}: ${NAME}`;
   return html`<!doctype html>
 <html lang="en">
 <head>
@@ -24,6 +28,7 @@ export function layout(title: string, description: string, body: Html, image = "
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>${title}</title>
 <meta name="description" content="${description}">
+<meta property="og:site_name" content="${NAME}">
 <meta property="og:title" content="${title}">
 <meta property="og:description" content="${description}">
 <meta property="og:image" content="https://0x11a.org${image}">
@@ -31,8 +36,8 @@ export function layout(title: string, description: string, body: Html, image = "
 <meta name="color-scheme" content="dark">
 <link rel="icon" href="/icon.svg" type="image/svg+xml">
 <link rel="preload" href="/fonts/rubik.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="alternate" type="application/rss+xml" title="Mixutin Workshop" href="/blog/feed.xml">
-<link rel="alternate" type="application/rss+xml" title="AI news from Mixutin Workshop" href="/news/feed.xml">
+<link rel="alternate" type="application/rss+xml" title="${NAME}" href="/blog/feed.xml">
+<link rel="alternate" type="application/rss+xml" title="AI news from ${NAME}" href="/news/feed.xml">
 <link rel="stylesheet" href="/style.css">
 <script src="/space.js" type="module"></script>
 </head>
@@ -40,20 +45,20 @@ export function layout(title: string, description: string, body: Html, image = "
 <canvas id="space" aria-hidden="true"></canvas>
 <a class="skip" href="#main">Skip to content</a>
 <header class="top">
-<a class="brand" href="/">${LOGO}Mixutin Workshop</a>
+<a class="brand" href="/">${LOGO}${NAME}</a>
 <nav aria-label="Main">${NAV.map((n) => html`<a href="/${n.toLowerCase()}"${n.toLowerCase() === name && new Html(' aria-current="page"')}>${n}</a>`)}<a href="${REPO}">GitHub</a></nav>
 </header>
 <main id="main">${body}</main>
-<footer class="foot"><p>Made by <a href="https://github.com/mixutin">Mixutin</a>. The code of this site, the app and my mods is <a href="${REPO}">on GitHub</a>.</p>
+<footer class="foot"><p>Made by <a href="/about">${NAME}</a>, an indie group of friends. The code of this site, the app and our mods is <a href="${REPO}">on GitHub</a>.</p>
 <p>These are unofficial fan projects. They aren't made or endorsed by the games' owners, and you need your own copy of each game.</p>
 <p>Something broken or unclear? <a href="/forum/new?kind=bug">Report a bug</a> or <a href="/forum/new?kind=help">ask for help</a>. No login needed.</p>
-<p><a href="/privacy">Privacy policy</a> and <a href="/terms">terms of service</a></p>
+<p><a href="/about">About us</a>, <a href="/privacy">privacy policy</a> and <a href="/terms">terms of service</a></p>
 <button id="motion" type="button" hidden>Pause motion</button></footer>
 </body>
 </html>`;
 }
 
-export const dauntlessPage = (): Html => layout("Dauntless Revived: Mixutin Workshop", "How Dauntless 1.4.4 came back after its servers shut down, with videos and numbers.", dauntlessBody(), "/shots/dauntless-revived.webp", "projects");
+export const dauntlessPage = (): Html => layout("Dauntless Revived", "How Dauntless 1.4.4 came back after its servers shut down, with videos and numbers.", dauntlessBody(), "/shots/dauntless-revived.webp", "projects");
 
 const modCards = (mods: Mod[]): Html => html`${mods.length ? mods.map((m) => html`<article class="mod" data-tilt>
 <a class="mod-shot" href="/mods/${m.manifest.id}" tabindex="-1" aria-hidden="true"><img src="${cover(m)}" alt="" width="616" height="353" loading="lazy"></a>
@@ -66,34 +71,36 @@ const modCards = (mods: Mod[]): Html => html`${mods.length ? mods.map((m) => htm
 const projectCards = (projects: Project[]): Html => html`<div class="work">${projects.map((p) => html`<article data-tilt${p.image && new Html(' class="wide"')}>${p.image && html`<img src="${p.image.src}" alt="${p.image.alt}" width="${p.image.width}" height="${p.image.height}" loading="lazy">`}<p class="game">${p.kind}</p><h3>${p.name}</h3><p>${p.text}</p><p class="made">${p.made}</p><p class="links"><a href="${p.link}">${p.linkText}</a>${p.code && html`<a href="${p.code}">Source code</a>`}</p></article>`)}</div>`;
 
 export function homePage(mods: Mod[], news?: Edition): Html {
-  return layout("Mixutin Workshop: game mods, games and apps", "Game mods, revived games, apps and websites by Mixutin.", html`
+  return layout(`${NAME}: game mods, games and apps`, "An AI accelerated indie group of friends making games, mods and open source apps.", html`
 <section class="hero">
 <div class="hero-text">
-<h1>${"I build all kinds of stuff.".split(" ").map((w, i) => html`<span class="word w${i}">${w}</span> `)}</h1>
-<p>I'm Mixutin, a game dev. I make games, mod them, bring dead ones back, and build apps and websites.</p>
-<p class="actions"><a class="button" href="/mods">See the mods</a><a class="button quiet" href="/projects">See my projects</a></p></div>
+<h1>${"We build all kinds of stuff.".split(" ").map((w, i) => html`<span class="word w${i}">${w}</span> `)}</h1>
+<p>${NAME} is an AI accelerated indie group of friends. We make games, mod them, bring dead ones back, and build open source apps.</p>
+<p class="actions"><a class="button" href="/mods">See the mods</a><a class="button quiet" href="/projects">See our projects</a></p></div>
 </section>
-<section id="skills" class="wrap"><div class="row"><h2>What I work with</h2><a href="/skills">See all skills</a></div>${skillsRow()}</section>
+<section id="skills" class="wrap"><div class="row"><h2>What we work with</h2><a href="/skills">See all skills</a></div>${skillsRow()}</section>
 <section id="mods" class="wrap"><div class="row"><h2>Newest mod</h2><a href="/mods">See all mods</a></div>${modCards(mods.slice(0, 1))}</section>
 <section id="work" class="wrap"><div class="row"><h2>Biggest project</h2><a href="/projects">See all projects</a></div>${projectCards(PROJECTS.slice(0, 1))}</section>
 <section class="wrap"><div class="row"><h2>From the blog</h2><a href="/blog">See all posts</a></div>${postCards(POSTS.slice(0, 2))}</section>
+<section class="wrap"><div class="row"><h2>Who we are</h2><a href="/about">More about us</a></div><p>A few friends who build things together. Most of what we make is free, with the code on GitHub, so you can see how it works or help out.</p></section>
 ${news && html`<section class="wrap"><div class="row"><h2>AI news, <time datetime="${news.day}">${day(news.day)}</time></h2><a href="/news">See all AI news</a></div>${newsRow(news)}</section>`}`, undefined, "home");
 }
-export const modsPage = (mods: Mod[]): Html => layout("Mods: Mixutin Workshop", "Every game mod by Mixutin, free and open source.", html`
-<section class="wrap page-head"><h1>Mods</h1><p class="lead">Free, open source, and easy to remove again. The <a href="/app">Workshop app</a> installs most of them for you.</p></section>
+export const modsPage = (mods: Mod[]): Html => layout("Mods", "Every game mod we've made, free and open source.", html`
+<section class="wrap page-head"><h1>Mods</h1><p class="lead">Free, open source, and easy to remove again. The <a href="/app">app</a> installs most of them for you.</p></section>
 <section class="wrap" aria-label="All mods">${modCards(mods)}</section>`, undefined, "mods");
-export const projectsPage = (): Html => layout("Projects: Mixutin Workshop", "Revived games, websites and apps by Mixutin.", html`
+export const projectsPage = (): Html => layout("Projects", "Revived games, websites and apps we've made.", html`
 <section class="wrap page-head"><h1>Projects</h1><p class="lead">Everything that isn't a mod: a game brought back to life, websites and apps.</p></section>
 <section class="wrap" aria-label="All projects">${projectCards(PROJECTS)}</section>
-<section class="wrap"><h2>Mirrors</h2><p>Useful programs by other people that I keep a copy of: <a href="/ds4windows">DS4Windows</a>, for playing with a PlayStation or Switch controller on a PC.</p></section>`, undefined, "projects");
+<section class="wrap"><h2>Mirrors</h2><p>Useful programs by other people that we keep a copy of: <a href="/ds4windows">DS4Windows</a>, for playing with a PlayStation or Switch controller on a PC.</p></section>`, undefined, "projects");
 export const ds4Page = (): Html => layout("DS4Windows 3.9.9 download mirror", "An unchanged copy of DS4Windows 3.9.9, for using PlayStation and Switch controllers on a PC, with its source code.", ds4Body(), undefined, "projects");
-export const skillsPage = (): Html => layout("Skills: Mixutin Workshop", "What Mixutin builds with: Unity, Roblox Studio, full stack web, Cloudflare, desktop apps, cyber security and more.", skillsBody(), undefined, "skills");
-export const blogPage = (): Html => layout("Blog: Mixutin Workshop", "How the things I make work, and what went wrong on the way.", blogBody(), undefined, "blog");
-export const legalPage = (path: string): Html => layout(`${LEGAL[path].title}: Mixutin Workshop`, LEGAL[path].summary, legalBody(LEGAL[path]));
+export const skillsPage = (): Html => layout("Skills", "What we build with: Unity, Roblox Studio, full stack web, Cloudflare, desktop apps, cyber security and more.", skillsBody(), undefined, "skills");
+export const blogPage = (): Html => layout("Blog", "How the things we make work, and what went wrong on the way.", blogBody(), undefined, "blog");
+export const aboutPage = (): Html => layout(`About ${NAME}`, "An AI accelerated indie group of friends who make games, mods and open source apps.", aboutBody());
+export const legalPage = (path: string): Html => layout(`${LEGAL[path].title}`, LEGAL[path].summary, legalBody(LEGAL[path]));
 export const discordPage = (app?: string): Html => layout("Horizon for Discord: AI news every morning", "A free Discord bot that posts the biggest AI stories of the day in your server, every morning.", discordBody(app), "/bot.png", "news");
-export const newsPage = (list: Edition[], bot: boolean): Html => layout("AI news: Mixutin Workshop", "The biggest AI stories of the day, new every morning, with links to the real articles.", newsBody(list, bot), undefined, "news");
-export const newsDayPage = (e: Edition, older?: Edition): Html => layout(`AI news, ${day(e.day)}: Mixutin Workshop`, `${e.stories[0].headline}, and more AI news from ${day(e.day)}.`, dayBody(e, older), undefined, "news");
-export const postPage = (p: Post): Html => layout(`${p.title}: Mixutin Workshop`, p.summary, postBody(p), p.image, "blog");
+export const newsPage = (list: Edition[], bot: boolean): Html => layout("AI news", "The biggest AI stories of the day, new every morning, with links to the real articles.", newsBody(list, bot), undefined, "news");
+export const newsDayPage = (e: Edition, older?: Edition): Html => layout(`AI news, ${day(e.day)}`, `${e.stories[0].headline}, and more AI news from ${day(e.day)}.`, dayBody(e, older), undefined, "news");
+export const postPage = (p: Post): Html => layout(`${p.title}`, p.summary, postBody(p), p.image, "blog");
 
 export function modPage(m: Mod, versions: Release[]): Html {
   const { manifest: a, page: p, release: r } = m;
@@ -101,7 +108,7 @@ export function modPage(m: Mod, versions: Release[]): Html {
 <section class="wrap mod-head">
 <div><p class="game">${a.game.name}</p><h1>${a.name}</h1><p class="lead">${p.intro}</p>
 <p class="actions">${p.manual ? html`<a class="button" href="/download/${a.id}/${r.version}">Download zip</a><a class="button quiet" href="${p.source}#readme">How to install</a>` : html`<a class="button" href="mixutinworkshop://install/${a.id}">Install with the app</a><a class="button quiet" href="/download/${a.id}/${r.version}">Download zip</a>`}</p>
-<p class="facts">Version ${r.version}, ${size(r.size)}, ${times(m.downloads)}. ${p.manual ? "You install this one by hand." : html`The install button needs the <a href="/app">Mixutin Workshop app</a>${a.format === 1 ? "" : ", version 1.1.0 or newer"}.`}</p></div>
+<p class="facts">Version ${r.version}, ${size(r.size)}, ${times(m.downloads)}. ${p.manual ? "You install this one by hand." : html`The install button needs the <a href="/app">${NAME} app</a>${a.format === 1 ? "" : ", version 1.1.0 or newer"}.`}</p></div>
 ${p.shots[0] ? html`<img src="${p.shots[0].src}" alt="${p.shots[0].alt}" width="1024" height="768">` : html`<img src="${cover(m)}" alt="" width="616" height="353">`}
 </section>
 <section class="wrap"><h2>${p.headline}</h2><dl class="features">${p.features.map((f) => html`<div><dt>${f.title}</dt><dd>${f.text}</dd></div>`)}</dl></section>
@@ -113,21 +120,21 @@ ${p.shots.length > 1 && html`<section class="wrap shots">${p.shots.slice(1).map(
 }
 
 export function appPage(app: Release | null): Html {
-  return layout("The Mixutin Workshop app", "A small Windows app that installs, updates and removes Mixutin's game mods.", html`
+  return layout(`The ${NAME} app`, "A small Windows app that installs, updates and removes our game mods.", html`
 <section class="wrap mod-head">
-<div><h1>One app for all my mods</h1><p class="lead">Pick a mod, press Install, press Play. The app finds your game, sets the mod up and tells you when there's a new version.</p>
+<div><h1>One app for all our mods</h1><p class="lead">Pick a mod, press Install, press Play. The app finds your game, sets the mod up and tells you when there's a new version.</p>
 <p class="actions">${app ? html`<a class="button" href="/download/app/${app.version}">Download for Windows</a>` : html`The app isn't out yet.`}</p>
 ${app && html`<p class="facts">Version ${app.version}, ${size(app.size)}, for Windows 10 and 11. No installer.</p>`}</div>
 <img src="/shots/app.webp" alt="The app's home page, with a black hole behind it, a Play button and the 4-player mod for LEGO Star Wars switched on." width="1240" height="800">
 </section>
 <section class="wrap"><h2>What it does</h2><dl class="features">
-<div><dt>A library of mods</dt><dd>Browse and search everything I've made, and see what you have, what's on and what has an update.</dd></div>
+<div><dt>A library of mods</dt><dd>Browse and search everything we've made, and see what you have, what's on and what has an update.</dd></div>
 <div><dt>Finds your games</dt><dd>It looks through your Steam libraries. If a game is somewhere else, you point it to the folder.</dd></div>
 <div><dt>Keeps your game safe</dt><dd>If a mod replaces a file, the original is kept and put back when you turn the mod off.</dd></div>
 <div><dt>Settings without text files</dt><dd>After installing, the app asks what matters, such as names, colours and keys. You can change it all later.</dd></div>
 <div><dt>Takes you through the hard ones</dt><dd>Some mods need an older copy of the game or files from another mod. The app shows each step and checks that it worked.</dd></div>
 <div><dt>A live black hole</dt><dd>Your graphics card draws it, and it rests while you play. You can turn it and the animations off in the settings.</dd></div>
-<div><dt>Checks every download</dt><dd>A file that doesn't match what I published is thrown away.</dd></div>
+<div><dt>Checks every download</dt><dd>A file that doesn't match what we published is thrown away.</dd></div>
 </dl></section>
 <section class="wrap split"><div><h2>First start</h2><p>Windows may say it doesn't know the app, because it isn't signed with a paid certificate. Choose “More info”, then “Run anyway”. If you'd rather check first, the source is on <a href="${REPO}">GitHub</a>.</p><p>Give the app a folder of its own instead of leaving it in Downloads. To get rid of it, remove your mods in the app first, then delete the file and the folder %LOCALAPPDATA%\\MixutinWorkshop.</p></div>
 <div><h2>Privacy</h2><p>No account and no tracking. The app contacts 0x11a.org to get the mod list and downloads. If a mod needs files from another mod, it gets those from that mod's page on GitHub when you press Download. The site counts downloads per file, not who made them. Cloudflare hosts the site, so it handles your IP address to deliver the files. The <a href="/privacy">privacy policy</a> has the rest.</p>

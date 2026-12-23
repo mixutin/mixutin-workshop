@@ -372,6 +372,6 @@ if __name__ == "__main__":
     for key, s in json.loads((HERE / "strengths.json").read_text("utf-8")).items():
         build(game, key, s)
         print("built", key)
-    print("Run build.cmd to put them in place for the Mixutin Workshop app.")
+    print("Run build.cmd to put them in place for the app.")
     print(f"game {game.version}: {len(creature_drops(game))} creatures, {len(loot_table(game))} container kinds, "
           f"{sum(map(len, loot_table(game).values()))} loot entries")
