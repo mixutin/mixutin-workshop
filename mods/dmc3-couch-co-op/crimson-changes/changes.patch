@@ -1,5 +1,5 @@
 diff --git a/src/Actor.cpp b/src/Actor.cpp
-index 27d16d6..caa3ed0 100644
+index 27d16d6..23d0ae8 100644
 --- a/src/Actor.cpp
 +++ b/src/Actor.cpp
 @@ -37,6 +37,7 @@
@@ -25,7 +25,7 @@ index 27d16d6..caa3ed0 100644
      } else {
          actorData.costume = selectedCostume;
      }
-+    if (selectedCharacter == CHARACTER::DANTE) actorData.costume = Coop::Costume(playerIndex, actorData.costume); // dmc3coop
++    if (selectedCharacter == CHARACTER::DANTE || selectedCharacter == CHARACTER::VERGIL) actorData.costume = Coop::Costume(playerIndex, selectedCharacter, actorData.costume); // dmc3coop
  
      // Necessary when for example character is Vergil and session character is Dante.
      // Since Dante has more costumes, the index could go out of range.
@@ -406,4 +406,29 @@ index 5efe598..a5fc045 100644
 +    if (!Split::Active()) DrawStyleSwitchFxTexture(); // dmc3coop: drawn at a spot of the shared camera
  
      ImGui::Render();
+ 
+diff --git a/src/ImGuiExtra.cpp b/src/ImGuiExtra.cpp
+index 080b6b7..fdd8b20 100644
+--- a/src/ImGuiExtra.cpp
++++ b/src/ImGuiExtra.cpp
+@@ -1,6 +1,7 @@
+ #include "ImGuiExtra.hpp"
+ #include "Config.hpp"
+ #include "Sound.hpp"
++#include "Coop.hpp" // dmc3coop
+ 
+ #include <format>
+ 
+@@ -180,7 +181,11 @@ namespace UI {
+ 
+ 		g_ImGuiFont_Messenger256 = io.Fonts->AddFontFromMemoryCompressedTTF(Messenger_compressed_data, Messenger_compressed_size, 100.0f, nullptr, ranges.Data);
+ 
+-		g_ImGuiFont_RussoOne256 = io.Fonts->AddFontFromMemoryCompressedTTF(RussoOneRegular_compressed_data, RussoOneRegular_compressed_size, 256.0f, nullptr, ranges.Data);
++		// dmc3coop: letters in the players' names that aren't loaded yet, like Polish or Cyrillic ones. Only in this font, and in a
++		// wider picture, because the usual one is almost as tall as a graphics card allows.
++		ImVector<ImWchar> nameRanges; bool more = false; auto letters = Coop::Letters(); for (unsigned char c : letters) more |= c >= 0xC4;
++		if (more) { builder.AddText(letters.c_str()); builder.BuildRanges(&nameRanges); io.Fonts->TexDesiredWidth = 8192; io.Fonts->Flags |= ImFontAtlasFlags_NoPowerOfTwoHeight; }
++		g_ImGuiFont_RussoOne256 = io.Fonts->AddFontFromMemoryCompressedTTF(RussoOneRegular_compressed_data, RussoOneRegular_compressed_size, 256.0f, nullptr, more ? nameRanges.Data : ranges.Data);
+ 
+ 		io.FontDefault = g_ImGuiFont_Roboto[18];
  

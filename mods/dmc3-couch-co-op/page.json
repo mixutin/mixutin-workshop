@@ -25,7 +25,7 @@
     },
     {
       "src": "/shots/dmc3-looks.webp",
-      "alt": "Player 2 choosing an outfit in the game with a controller."
+      "alt": "Split screen with both players choosing their character, look and colour in their own menu."
     }
   ],
   "features": [
@@ -34,8 +34,8 @@
       "text": "Switch between them while you play. In split screen everyone turns their own camera. The shared one moves back as you spread out. Anyone off screen for a few seconds is brought back to the group."
     },
     {
-      "title": "Pick your look",
-      "text": "Hold BACK to choose from the game's own outfits or looks you've put in the skins folder. Your choice is remembered."
+      "title": "Dante or Vergil, your way",
+      "text": "Hold BACK to pick your character, look and colour. Dante can also wear looks you've put in the skins folder. Your choices are remembered."
     },
     {
       "title": "A name and health bar each",
@@ -57,11 +57,11 @@
   "limits": [
     "Needs the 2018 version of the game, which you download through your own Steam account (about 12 GB), and files from DMC3 Crimson's own download (400 MB). The app takes you through it step by step, and checks every file.",
     "Devil May Cry 3 only, not 1 or 2.",
-    "Mostly tested with simulated controllers, and with six of the bosses. 1.1.0 got a short try with two real PS5 controllers, 1.1.1 hasn't yet. If something acts up with yours, please open an issue on GitHub.",
-    "Community looks haven't been tested yet, only the game's own outfits and one file loaded from the skins folder.",
+    "Mostly tested with simulated controllers, and with six of the bosses. 1.1.0 and 1.1.1 got a short try with two real PS5 controllers, 1.2.0 hasn't yet. If something acts up with yours, please open an issue on GitHub.",
+    "Community looks are for Dante only and haven't been tested yet, only the game's own outfits and one file loaded from the skins folder.",
     "The mod doesn't go online. The update check in Crimson, which this is built on, is turned off.",
     "Split screen turns itself off in cutscenes, menus, mission 18 and the credits. It shows a simpler display than the game's own.",
     "A fallen player stands still with a ring over them instead of lying down."
   ],
-  "notes": "Fixes for split screen and controllers. Players and enemies no longer shake up and down in split screen, the health bars over your heads move smoothly, and friends are no longer pulled into the air when player 1 jumps after a pause. The game closes without an error, and a controller that drops out lets go of its buttons and works again when it's back. A message shows whose controller is gone."
+  "notes": "Split screen no longer shows a faint ghost of the other player's view. The BACK menu is new: pick Dante or Vergil, a look that fits them and your own colour, and see Xbox or PlayStation button names. Vergil players now get the look they pick. Health upgrades, stars and orbs now count for everyone, and names with letters like å and ö show correctly."
 }

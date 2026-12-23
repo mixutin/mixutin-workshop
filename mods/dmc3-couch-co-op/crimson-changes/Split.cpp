@@ -20,7 +20,7 @@ namespace D3D11 { extern ID3D11Device* device; extern ID3D11DeviceContext* devic
 namespace Split {
 using glm::vec3;
 struct Cam { vec3 at, eye; float yaw = 0, pitch = 0.32f, dist = 0, lift = 0, rx = 0, ry = 0; bool live = false, behind = false; };
-static Cam g_cam[4]; static alignas(16) byte8 g_look[4][0x200]; static bool g_wanted = false, g_on = false, g_stats = false; static int g_n = 0, g_players = 1, g_force = 0;
+static Cam g_cam[4]; static alignas(16) byte8 g_look[4][0x200]; static bool g_wanted = false, g_on = false, g_stats = false; static int g_n = 0, g_players = 1, g_force = 0; static bool g_had[4] = {};
 template <class T> static T& At(uintptr_t a) { return *reinterpret_cast<T*>(appBaseAddr + a); }
 template <class... A> static uintptr_t Call(uintptr_t a, A... v) { return reinterpret_cast<uintptr_t(__fastcall*)(A...)>(appBaseAddr + a)(v...); }
 static byte8* P(uintptr_t a) { return reinterpret_cast<byte8*>(appBaseAddr + a); }
@@ -46,7 +46,7 @@ static float Room(vec3 at, vec3 dir, float want) { // how far back the camera ca
 }
 void Tick(int players, float dt, bool allowed) {
     bool on = (g_wanted || g_force) && allowed && players > 1; g_n = g_force ? g_force : players; g_players = std::max(1, players);
-    if (on != g_on) { g_on = on; for (auto& c : g_cam) c.live = false; ToggleHideMainHUD(on || activeCrimsonConfig.HudOptions.hideMainHUD); Log("split screen %s", on ? "on" : "off"); }
+    if (on != g_on) { g_on = on; for (auto& c : g_cam) c.live = false; for (auto& h : g_had) h = false; ToggleHideMainHUD(on || activeCrimsonConfig.HudOptions.hideMainHUD); Log("split screen %s", on ? "on" : "off"); }
     if (!on) return; float far_ = g_n == 2 ? 560.f : 520.f;
     for (int i = 0; i < players; i++) {
         auto& c = g_cam[i]; Coop::Body b; if (!Coop::Where(i, b)) continue; vec3 at(b.x, b.y + 135, b.z);
@@ -75,6 +75,23 @@ bool Project(int i, float x, float y, float z, float& sx, float& sy) { // to a s
 // ---- drawing ---------------------------------------------------------------------------------------------------
 static ID3D11Texture2D *g_copy = 0, *g_all = 0; static ID3D11ShaderResourceView* g_srv = 0; static ID3D11RenderTargetView* g_rtv = 0;
 static ID3D11VertexShader* g_vs = 0; static ID3D11PixelShader* g_ps = 0; static ID3D11SamplerState* g_smp = 0; static ID3D11DeviceContext* g_def = 0; static D3D11_TEXTURE2D_DESC g_desc;
+// The game copies every finished picture to one "last frame" texture, and its ghosting effect blends that into the next picture. Here the
+// last picture is another player's view, so ghosting is left out, or gets each view's own last picture when it's switched on in Crimson.
+// Crimson's own switch isn't enough: it only stops new ghosting, and what a room made while loading stays.
+static ID3D11Texture2D* g_last[4] = {}; static int g_view = -1, g_fx = 0;
+static ID3D11Texture2D* Last() { return At<ID3D11Texture2D*>(0xC0B410 + 0x13A8); }
+static bool Ghosting() { return g_fx == 2 || (!g_fx && activeCrimsonConfig.System.BlendingEffects.ghosting); }
+static void Before(int i) { if (Ghosting() && g_had[i] && g_last[i] && Last()) ::D3D11::deviceContext->CopyResource(Last(), g_last[i]); }
+static void After(int i) {
+    if (!Ghosting() || !Last()) { g_had[i] = false; return; }
+    D3D11_TEXTURE2D_DESC d, h = {}; Last()->GetDesc(&d); if (g_last[i]) g_last[i]->GetDesc(&h);
+    if (d.Width != h.Width || d.Height != h.Height || d.Format != h.Format) { if (g_last[i]) g_last[i]->Release(); g_last[i] = 0; d.Usage = D3D11_USAGE_DEFAULT; d.CPUAccessFlags = d.MiscFlags = 0; if (FAILED(::D3D11::device->CreateTexture2D(&d, 0, &g_last[i]))) { g_last[i] = 0; g_had[i] = false; return; } }
+    ::D3D11::deviceContext->CopyResource(g_last[i], Last()); g_had[i] = true;
+}
+static void(__fastcall* o_ghost)(float, float, float, float, uint32) = 0; static int g_ghosts = 0;
+static void __fastcall Ghost(float a, float b, float c, float d, uint32 color) { g_ghosts++; if (g_view < 0 || g_fx == 1 || (Ghosting() && g_had[g_view])) o_ghost(a, b, c, d, color); }
+void Fx(int mode) { g_fx = mode; }
+int Ghosts() { int n = g_ghosts; g_ghosts = 0; return n; }
 static bool Ready(ID3D11Texture2D* src) {
     D3D11_TEXTURE2D_DESC d; src->GetDesc(&d); auto dev = ::D3D11::device;
     if (g_all && d.Width == g_desc.Width && d.Height == g_desc.Height && d.Format == g_desc.Format) return true;
@@ -106,10 +123,10 @@ static void DrawViews(byte8* cam) {
     auto view = At<byte8*>(0xCF2330); auto ctx = ::D3D11::deviceContext; byte8 keepCam[0x200], keepView[0x260]; memcpy(keepCam, cam, sizeof keepCam); memcpy(keepView, view, sizeof keepView);
     auto& wide = *reinterpret_cast<float*>(At<byte8*>(0xD6D300) + 0x60); float keepWide = wide, up[4] = { 0, 1, 0, 0 }, fov = Fov(); if (g_n == 2) wide *= 2;
     for (int i = 0; i < g_n; i++) {
-        memcpy(cam + 0x10, up, 16); memcpy(cam + 0x20, &fov, 4); memset(cam + 0x24, 0, 4); memcpy(cam + 0x70, g_look[i % g_players] + 0x70, 32);
+        g_view = i; Before(i); memcpy(cam + 0x10, up, 16); memcpy(cam + 0x20, &fov, 4); memset(cam + 0x24, 0, 4); memcpy(cam + 0x70, g_look[i % g_players] + 0x70, 32);
         Call(0x2C7460, cam); reinterpret_cast<void(__fastcall*)(byte8*, float)>(appBaseAddr + 0x3250A0)(view, fov); Call(0x3257E0, view, cam); Rebuild();
         Call(0x335C0); if (!i) Call(0x3325C0); Index() ^= 1; Call(0x32D8C0, 1); if (i < g_n - 1) Index() ^= 1;
-        Call(0x2CD40); Call(0x40DC0); Call(0x427B0, P(0xC0B410)); CrimsonEfk::NextView();
+        Call(0x2CD40); Call(0x40DC0); Call(0x427B0, P(0xC0B410)); After(i); g_view = -1; CrimsonEfk::NextView();
         auto src = *(ID3D11Texture2D**)(At<byte8*>(0xC0B3F0) + 0x28); if (!Ready(src)) continue;
         if (!i) { float black[4] = { 0, 0, 0, 1 }; ctx->ClearRenderTargetView(g_rtv, black); }
         Blit(src, View(i, g_n)); if (i == g_n - 1) ctx->CopyResource(src, g_all);
@@ -145,7 +162,7 @@ static void __fastcall Input(byte8* actor) {
 float Yaw(int i) { return g_cam[i & 3].yaw * 57.29578f; }
 void Force(int n) { g_force = n; }
 void Init(bool on, bool stats) {
-    g_wanted = on; g_stats = stats; o_play = reinterpret_cast<decltype(o_play)>(appBaseAddr + 0x337FA0); o_show = reinterpret_cast<decltype(o_show)>(appBaseAddr + 0x43080); o_input = reinterpret_cast<decltype(o_input)>(appBaseAddr + 0x1EBCF0);
-    DetourTransactionBegin(); DetourUpdateThread(GetCurrentThread()); DetourAttach((void**)&o_play, Play); DetourAttach((void**)&o_show, Show); DetourAttach((void**)&o_input, Input); if (auto r = DetourTransactionCommit()) Log("split screen could not start (%ld)", r);
+    g_wanted = on; g_stats = stats; o_play = reinterpret_cast<decltype(o_play)>(appBaseAddr + 0x337FA0); o_show = reinterpret_cast<decltype(o_show)>(appBaseAddr + 0x43080); o_input = reinterpret_cast<decltype(o_input)>(appBaseAddr + 0x1EBCF0); o_ghost = reinterpret_cast<decltype(o_ghost)>(appBaseAddr + 0x3D210);
+    DetourTransactionBegin(); DetourUpdateThread(GetCurrentThread()); DetourAttach((void**)&o_play, Play); DetourAttach((void**)&o_show, Show); DetourAttach((void**)&o_input, Input); DetourAttach((void**)&o_ghost, Ghost); if (auto r = DetourTransactionCommit()) Log("split screen could not start (%ld)", r);
 }
 }

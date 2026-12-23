@@ -2,7 +2,7 @@
   "format": 2,
   "id": "dmc3-couch-co-op",
   "name": "Couch Co-op",
-  "version": "1.1.1",
+  "version": "1.2.0",
   "author": "Mixutin",
   "summary": "Two to four players in Devil May Cry 3, on a shared camera or split screen, each with their own look.",
   "game": { "name": "Devil May Cry HD Collection", "steamAppId": 631510, "exe": "dmc3.exe", "copy": {
@@ -26,8 +26,8 @@
   "controllers": true,
   "guide": [
     { "title": "Start", "text": "Have Steam open, press Play here and choose Devil May Cry 3. Everyone uses their own controller." },
-    { "title": "While you play", "text": "Hold BACK (View) to change your look. Player 1 can also change the number of players there, and switch between shared camera and split screen." },
-    { "title": "Someone's down", "text": "Stand next to them and hold B until the ring is full. The mission only ends when everyone is down." },
+    { "title": "While you play", "text": "Hold BACK (View) to open your menu. Pick Dante or Vergil, a look and your colour. Player 1 can also change the number of players there, and switch between shared camera and split screen." },
+    { "title": "Someone's down", "text": "Stand next to them and hold B (circle) until the ring is full. The mission only ends when everyone is down." },
     { "title": "Your saves", "text": "They are the same as in your normal game, so you can go on where you were." }
   ],
   "files": [
@@ -50,12 +50,12 @@
         { "type": "text", "section": "names", "key": "p4", "label": "Player 4", "default": "P4", "max": 16, "color": "colors.p4", "need": { "section": "coop", "key": "players", "min": 4 } }
       ] },
       { "title": "Colours", "setup": true, "help": "For your name, health bar and marker.", "fields": [
-        { "type": "color", "section": "colors", "key": "p1", "label": "Player 1", "default": "#4C8DFF", "options": ["#4C8DFF", "#3CC65A", "#FF5A45", "#FFCF3A", "#B06CFF", "#FF7AC8", "#35D6D0", "#F2F2F2"], "labels": ["Blue", "Green", "Red", "Yellow", "Purple", "Pink", "Turquoise", "White"] },
-        { "type": "color", "section": "colors", "key": "p2", "label": "Player 2", "default": "#3CC65A", "options": ["#4C8DFF", "#3CC65A", "#FF5A45", "#FFCF3A", "#B06CFF", "#FF7AC8", "#35D6D0", "#F2F2F2"], "labels": ["Blue", "Green", "Red", "Yellow", "Purple", "Pink", "Turquoise", "White"] },
-        { "type": "color", "section": "colors", "key": "p3", "label": "Player 3", "default": "#FF5A45", "options": ["#4C8DFF", "#3CC65A", "#FF5A45", "#FFCF3A", "#B06CFF", "#FF7AC8", "#35D6D0", "#F2F2F2"], "labels": ["Blue", "Green", "Red", "Yellow", "Purple", "Pink", "Turquoise", "White"], "need": { "section": "coop", "key": "players", "min": 3 } },
-        { "type": "color", "section": "colors", "key": "p4", "label": "Player 4", "default": "#FFCF3A", "options": ["#4C8DFF", "#3CC65A", "#FF5A45", "#FFCF3A", "#B06CFF", "#FF7AC8", "#35D6D0", "#F2F2F2"], "labels": ["Blue", "Green", "Red", "Yellow", "Purple", "Pink", "Turquoise", "White"], "need": { "section": "coop", "key": "players", "min": 4 } }
+        { "type": "color", "section": "colors", "key": "p1", "label": "Player 1", "default": "#4C8DFF", "options": ["#4C8DFF", "#3CC65A", "#FF5A45", "#FFCF3A", "#FF9130", "#A06BFF", "#FF7AC8", "#35D6E6", "#B4E63C", "#F2F2F2", "#9AA4B2", "#C08A5A"], "labels": ["Blue", "Green", "Red", "Yellow", "Orange", "Purple", "Pink", "Cyan", "Lime", "White", "Grey", "Brown"] },
+        { "type": "color", "section": "colors", "key": "p2", "label": "Player 2", "default": "#3CC65A", "options": ["#4C8DFF", "#3CC65A", "#FF5A45", "#FFCF3A", "#FF9130", "#A06BFF", "#FF7AC8", "#35D6E6", "#B4E63C", "#F2F2F2", "#9AA4B2", "#C08A5A"], "labels": ["Blue", "Green", "Red", "Yellow", "Orange", "Purple", "Pink", "Cyan", "Lime", "White", "Grey", "Brown"] },
+        { "type": "color", "section": "colors", "key": "p3", "label": "Player 3", "default": "#FF5A45", "options": ["#4C8DFF", "#3CC65A", "#FF5A45", "#FFCF3A", "#FF9130", "#A06BFF", "#FF7AC8", "#35D6E6", "#B4E63C", "#F2F2F2", "#9AA4B2", "#C08A5A"], "labels": ["Blue", "Green", "Red", "Yellow", "Orange", "Purple", "Pink", "Cyan", "Lime", "White", "Grey", "Brown"], "need": { "section": "coop", "key": "players", "min": 3 } },
+        { "type": "color", "section": "colors", "key": "p4", "label": "Player 4", "default": "#FFCF3A", "options": ["#4C8DFF", "#3CC65A", "#FF5A45", "#FFCF3A", "#FF9130", "#A06BFF", "#FF7AC8", "#35D6E6", "#B4E63C", "#F2F2F2", "#9AA4B2", "#C08A5A"], "labels": ["Blue", "Green", "Red", "Yellow", "Orange", "Purple", "Pink", "Cyan", "Lime", "White", "Grey", "Brown"], "need": { "section": "coop", "key": "players", "min": 4 } }
       ] },
-      { "title": "Looks", "setup": true, "help": "You can also change yours in the game: hold BACK (View). Looks you add to the skins folder show up there.", "fields": [
+      { "title": "Looks", "setup": true, "help": "For when you play as Dante. You can also change yours in the game: hold BACK (View). Looks you add to the skins folder show up there.", "fields": [
         { "type": "choice", "section": "skins", "key": "p1", "label": "Player 1", "default": "game:dmc3", "options": ["game:dmc3", "game:dmc1", "game:coatless", "game:sparda", "game:torn", "game:dmc1coatless"], "labels": ["Dante", "DMC1 Dante", "No coat", "Sparda", "Torn coat", "DMC1, no coat"] },
         { "type": "choice", "section": "skins", "key": "p2", "label": "Player 2", "default": "game:dmc1", "options": ["game:dmc3", "game:dmc1", "game:coatless", "game:sparda", "game:torn", "game:dmc1coatless"], "labels": ["Dante", "DMC1 Dante", "No coat", "Sparda", "Torn coat", "DMC1, no coat"] },
         { "type": "choice", "section": "skins", "key": "p3", "label": "Player 3", "default": "game:coatless", "options": ["game:dmc3", "game:dmc1", "game:coatless", "game:sparda", "game:torn", "game:dmc1coatless"], "labels": ["Dante", "DMC1 Dante", "No coat", "Sparda", "Torn coat", "DMC1, no coat"], "need": { "section": "coop", "key": "players", "min": 3 } },
@@ -65,8 +65,20 @@
         { "type": "choice", "section": "camera", "key": "split_screen", "label": "How you see the game", "default": "0", "options": ["0", "1"], "labels": ["Shared camera", "Split screen"] },
         { "type": "choice", "section": "camera", "key": "bring_back", "label": "With the shared camera, bring a player back after this many seconds off screen", "default": "4", "options": ["0", "2", "4", "6", "10"], "labels": ["Never", "2", "4", "6", "10"] }
       ] },
+      { "title": "Vergil's looks", "help": "For when you play as Vergil. You choose who you are in the game: hold BACK (View).", "fields": [
+        { "type": "choice", "section": "vergil_skins", "key": "p1", "label": "Player 1", "default": "game:vergil", "options": ["game:vergil", "game:vergilcoatless", "game:corrupted"], "labels": ["Vergil", "No coat", "Corrupted Vergil"] },
+        { "type": "choice", "section": "vergil_skins", "key": "p2", "label": "Player 2", "default": "game:vergil", "options": ["game:vergil", "game:vergilcoatless", "game:corrupted"], "labels": ["Vergil", "No coat", "Corrupted Vergil"] },
+        { "type": "choice", "section": "vergil_skins", "key": "p3", "label": "Player 3", "default": "game:vergil", "options": ["game:vergil", "game:vergilcoatless", "game:corrupted"], "labels": ["Vergil", "No coat", "Corrupted Vergil"], "need": { "section": "coop", "key": "players", "min": 3 } },
+        { "type": "choice", "section": "vergil_skins", "key": "p4", "label": "Player 4", "default": "game:vergil", "options": ["game:vergil", "game:vergilcoatless", "game:corrupted"], "labels": ["Vergil", "No coat", "Corrupted Vergil"], "need": { "section": "coop", "key": "players", "min": 4 } }
+      ] },
+      { "title": "Button names", "help": "What the game calls the buttons for each player.", "fields": [
+        { "type": "choice", "section": "buttons", "key": "p1", "label": "Player 1", "default": "both", "options": ["both", "xbox", "playstation"], "labels": ["Both", "Xbox", "PlayStation"] },
+        { "type": "choice", "section": "buttons", "key": "p2", "label": "Player 2", "default": "both", "options": ["both", "xbox", "playstation"], "labels": ["Both", "Xbox", "PlayStation"] },
+        { "type": "choice", "section": "buttons", "key": "p3", "label": "Player 3", "default": "both", "options": ["both", "xbox", "playstation"], "labels": ["Both", "Xbox", "PlayStation"], "need": { "section": "coop", "key": "players", "min": 3 } },
+        { "type": "choice", "section": "buttons", "key": "p4", "label": "Player 4", "default": "both", "options": ["both", "xbox", "playstation"], "labels": ["Both", "Xbox", "PlayStation"], "need": { "section": "coop", "key": "players", "min": 4 } }
+      ] },
       { "title": "Reviving", "fields": [
-        { "type": "choice", "section": "revive", "key": "seconds", "label": "Seconds to hold B to revive", "default": "3", "options": ["1", "2", "3", "5"] },
+        { "type": "choice", "section": "revive", "key": "seconds", "label": "Seconds to hold B (circle) to revive", "default": "3", "options": ["1", "2", "3", "5"] },
         { "type": "choice", "section": "revive", "key": "health", "label": "Health after a revive (%)", "default": "40", "options": ["20", "40", "60", "100"] }
       ] },
       { "title": "Enemy and boss health", "help": "Extra health for every player after the first. The game's difficulty counts too, and those numbers are in dmc3coop.ini.", "fields": [

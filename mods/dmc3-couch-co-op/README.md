@@ -18,12 +18,16 @@ Two to four players in the normal missions, on one shared camera or in split scr
 ## Play
 
 - **Everyone gets a controller.** Player 1 is the first one Windows sees. If one drops out, a message says whose it is, and it works again as soon as it's back. Only player 1 can pause.
-- **Pick a look or the number of players:** hold BACK (View), choose with the d-pad, A to use, B to close. A new look shows up from the next room.
-- **Split screen:** player 1 holds BACK (View) and switches between shared camera and split screen. It changes right away. Two players get half the screen each, three or four get a quarter each. Your right stick turns your own camera, and pressing it in puts the camera behind you.
-- **Someone's down:** stand next to them and hold B until the ring is full. The mission only ends when everyone is down.
+- **The menu:** hold BACK (View, or the create button on a PS5 controller). Everyone has their own, and several can be open at once. Move with the d-pad or left stick, A (cross) to use, B (circle) to close.
+  - **You:** Dante or Vergil, a look for that character, your colour, the button names you see, and "Go to a friend". A new character or look shows up from the next room.
+  - **Everyone** (player 1 only): how many play, and shared camera or split screen.
+- **Split screen:** player 1 switches it on or off in the menu, and it changes right away. Two players get half the screen each, three or four get a quarter each. Your right stick turns your own camera, and pressing it in puts the camera behind you.
+- **Someone's down:** stand next to them and hold B (circle) until the ring is full. The mission only ends when everyone is down.
 - **Off screen for a few seconds:** with the shared camera, you're brought back to the others. In split screen you can go your own way, and you're only brought back if you fall out of the level.
-- **Lost each other in split screen?** Hold BACK and pick "Go to a friend".
+- **Lost each other in split screen?** Pick "Go to a friend" in the menu.
 - **Names, colours, camera, reviving and health:** `dmc3coop.ini` in the game folder.
+
+Items, orbs, moves, guns, new weapons and Devil Trigger are for the whole team: what one player buys, finds or uses counts for everyone who is standing. Only player 1's style points are saved.
 
 With more players, enemies and bosses get more health. Normal difficulty:
 
@@ -41,7 +45,7 @@ The mod doesn't go online. Crimson's own check for updates is turned off, becaus
 
 ## Community looks
 
-Make a folder in `skins` next to `dmc3.exe` for each one and put its `pl0xx.pac` in it, for example `skins\Raiden\pl000.pac`. It then shows up in the picker. The game's own files aren't changed.
+Make a folder in `skins` next to `dmc3.exe` for each one and put its `pl0xx.pac` in it, for example `skins\Raiden\pl000.pac`. It then shows up in Dante's looks. Vergil only has the game's own three. The game's own files aren't changed.
 
 These are downloaded from Nexus Mods with your own account. Their authors don't allow re-uploading, so they aren't included here. **None of them has been tested with this mod yet.**
 
@@ -52,9 +56,9 @@ These are downloaded from Nexus Mods with your own account. Their authors don't 
 
 ## Tested so far
 
-With simulated controllers in the real game: 2, 3 and 4 players, room changes, reviving, everyone down, a mission's end and the next one's start, and the fights with Cerberus, Agni & Rudra, Vergil (mission 7), Beowulf and Lady. In split screen: 2, 3 and 4 players, switching it on and off, reviving, falling out of the level, players far apart, cutscenes, the pause menu, twelve rooms in missions 1 to 19, and parts of the fights with Cerberus and Arkham. Doppelganger's fight starts properly, but hits on him weren't tested.
+With simulated controllers in the real game: 2, 3 and 4 players, room changes, reviving, everyone down, a mission's end and the next one's start, and the fights with Cerberus, Agni & Rudra, Vergil (mission 7), Beowulf and Lady. In split screen: 2, 3 and 4 players, switching it on and off, reviving, falling out of the level, players far apart, cutscenes, the pause menu, rooms in missions 1 to 19, and parts of the fights with Cerberus and Arkham. Doppelganger's fight starts properly, but hits on him weren't tested.
 
-Version 1.1.0 was also played briefly with two real PS5 controllers through DS4Windows, which is where the problems fixed in 1.1.1 turned up. The fixes themselves have only been tested with simulated controllers.
+Versions 1.1.0 and 1.1.1 were also played briefly with two real PS5 controllers through DS4Windows, which is where the problems fixed in 1.1.1 and 1.2.0 turned up. What's new in 1.2.0 has only been tested with simulated controllers: the menu with 2 and 4 players, both cameras, switching between Dante and Vergil, the ghost image in 11 rooms of 6 missions, and items and upgrades with 2 and 4 players, over room changes, mission changes and loading a save.
 
 Not tested yet: a longer game with real controllers, the community looks above, the other bosses, walking through every kind of door, and playing the whole game from start to finish.
 
@@ -62,7 +66,7 @@ What changed in each version is in [the changelog](https://github.com/mixutin/mi
 
 ## Uninstall
 
-Press Remove in the app. If you did it by hand, delete the files you copied in steps 2 and 3. You can also delete the older game's whole folder. No original game file is changed. Saves are kept by Steam and shared with your normal game.
+Press Remove in the app. A copy of your settings and progress stays in the app's folder. If you did it by hand, delete the files you copied in steps 2 and 3. You can also delete the older game's whole folder. No original game file is changed. Saves are kept by Steam and shared with your normal game.
 
 ## Credits
 
@@ -72,7 +76,7 @@ This is a changed version of DMC3 Crimson, not the original. Please don't report
 - **DDMK**, which Crimson builds on: serpentiem
 - **DMCHDFix**, also part of Crimson: Lyall
 
-Extra players, their controls and the shared camera are Crimson's work. This mod adds split screen, the tags and bars, reviving, bringing players back, the look picker and `skins` folder, and the enemy and boss health.
+Extra players, their controls and the shared camera are Crimson's work. This mod adds split screen, the tags and bars, reviving, bringing players back, shared items, the menu, the `skins` folder, and the enemy and boss health.
 
 ## Build
 

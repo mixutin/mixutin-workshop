@@ -11,10 +11,11 @@ void FilterPad(DWORD player, XINPUT_STATE* state);            // downed players 
 void LostPad(DWORD player);                                   // no controller there right now: let go of everything it held
 float PlayerDamage(PlayerActorData& actor, int player, float damage);
 float EnemyDamage(byte8* hitPointsAddr, float damage);
-uint8 Costume(uint8 player, uint8 fallback);                  // costume slot this player picked
+uint8 Costume(uint8 player, uint8 character, uint8 fallback); // costume slot this player picked for Dante or Vergil, asked when they are created
 byte8* SkinFile(uint8 player, uint32 index);                  // part of a community skin, 0 = use the game's own
 bool IsDown(uint8 player);
 bool Enabled();
+std::string Letters();                                        // every letter in the names, so the font can load them
 bool Playing();                                               // in a fight or walking around, not in a scene or menu
 struct Body { float x, y, z, yaw, tx, ty, tz; bool lock; };
 bool Where(int player, Body& b);                              // where a player stands, which way they face and what they are locked on to

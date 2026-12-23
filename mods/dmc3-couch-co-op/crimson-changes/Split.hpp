@@ -14,4 +14,6 @@ void Tick(int players, float dt, bool allowed);                         // once 
 bool Project(int view, float x, float y, float z, float& sx, float& sy); // world to a spot in a view, false when it isn't in sight
 float Yaw(int player);                                                  // test mode: where that camera is, in degrees
 void Force(int n);                                                      // test mode: this many views
+void Fx(int mode);                                                      // test mode: 1 = ghosting the way 1.1.1 drew it, 2 = per view, 0 = normal
+int Ghosts();                                                           // test mode: how often the game asked for ghosting since the last call
 }
