@@ -1,6 +1,6 @@
 # Multiverse Studio
 
-Multiverse Studio is an AI accelerated indie group of friends who make games, mods and open source apps. Here are our game mods, the Windows app that installs them, and the site at [0x11a.org](https://0x11a.org). It was called Mixutin Workshop until December 2026, and some file and folder names still say so.
+Multiverse Studio is an AI accelerated indie studio making games, mods and open source apps. Here are our game mods, the Windows app that installs them, and the site at [0x11a.org](https://0x11a.org). It was called Mixutin Workshop until December 2026, and some file and folder names still say so.
 
 Want to help? [Open an issue](https://github.com/mixutin/mixutin-workshop/issues), send a pull request, or post on [the forum](https://0x11a.org/forum).
 

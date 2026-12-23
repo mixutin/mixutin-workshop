@@ -49,7 +49,7 @@ export function layout(heading: string, description: string, body: Html, image =
 <nav aria-label="Main">${NAV.map((n) => html`<a href="/${n.toLowerCase()}"${n.toLowerCase() === name && new Html(' aria-current="page"')}>${n}</a>`)}<a href="${REPO}">GitHub</a></nav>
 </header>
 <main id="main">${body}</main>
-<footer class="foot"><p>Made by <a href="/about">${NAME}</a>, an indie group of friends. The code of this site, the app and our mods is <a href="${REPO}">on GitHub</a>.</p>
+<footer class="foot"><p>Made by <a href="/about">${NAME}</a>, an indie studio. The code of this site, the app and our mods is <a href="${REPO}">on GitHub</a>.</p>
 <p>These are unofficial fan projects. They aren't made or endorsed by the games' owners, and you need your own copy of each game.</p>
 <p>Something broken or unclear? <a href="/forum/new?kind=bug">Report a bug</a> or <a href="/forum/new?kind=help">ask for help</a>. No login needed.</p>
 <p><a href="/about">About us</a>, <a href="/privacy">privacy policy</a> and <a href="/terms">terms of service</a></p>
@@ -71,18 +71,18 @@ const modCards = (mods: Mod[]): Html => html`${mods.length ? mods.map((m) => htm
 const projectCards = (projects: Project[]): Html => html`<div class="work">${projects.map((p) => html`<article data-tilt${p.image && new Html(' class="wide"')}>${p.image && html`<img src="${p.image.src}" alt="${p.image.alt}" width="${p.image.width}" height="${p.image.height}" loading="lazy">`}<p class="game">${p.kind}</p><h3>${p.name}</h3><p>${p.text}</p><p class="made">${p.made}</p><p class="links"><a href="${p.link}">${p.linkText}</a>${p.code && html`<a href="${p.code}">Source code</a>`}</p></article>`)}</div>`;
 
 export function homePage(mods: Mod[], news?: Edition): Html {
-  return layout(`${NAME}: game mods, games and apps`, "An AI accelerated indie group of friends making games, mods and open source apps.", html`
+  return layout(`${NAME}: game mods, games and apps`, "An AI accelerated indie studio making games, mods and open source apps.", html`
 <section class="hero">
 <div class="hero-text">
 <h1>${"We build all kinds of stuff.".split(" ").map((w, i) => html`<span class="word w${i}">${w}</span> `)}</h1>
-<p>${NAME} is an AI accelerated indie group of friends. We make games, mod them, bring dead ones back, and build open source apps.</p>
+<p>${NAME} is an AI accelerated indie studio, built with friends. We make games, mod them, bring dead ones back, and build open source apps.</p>
 <p class="actions"><a class="button" href="/mods">See the mods</a><a class="button quiet" href="/projects">See our projects</a></p></div>
 </section>
 <section id="skills" class="wrap"><div class="row"><h2>What we work with</h2><a href="/skills">See all skills</a></div>${skillsRow()}</section>
 <section id="mods" class="wrap"><div class="row"><h2>Newest mod</h2><a href="/mods">See all mods</a></div>${modCards(mods.slice(0, 1))}</section>
 <section id="work" class="wrap"><div class="row"><h2>Biggest project</h2><a href="/projects">See all projects</a></div>${projectCards(PROJECTS.slice(0, 1))}</section>
 <section class="wrap"><div class="row"><h2>From the blog</h2><a href="/blog">See all posts</a></div>${postCards(POSTS.slice(0, 2))}</section>
-<section class="wrap"><div class="row"><h2>Who we are</h2><a href="/about">More about us</a></div><p>A few friends who build things together. Most of what we make is free, with the code on GitHub, so you can see how it works or help out.</p></section>
+<section class="wrap"><div class="row"><h2>Who we are</h2><a href="/about">More about us</a></div><p>A small studio run by Michael, with friends helping out. Most of what we make is free, with the code on GitHub, so you can see how it works or help out.</p></section>
 ${news && html`<section class="wrap"><div class="row"><h2>AI news, <time datetime="${news.day}">${day(news.day)}</time></h2><a href="/news">See all AI news</a></div>${newsRow(news)}</section>`}`, undefined, "home");
 }
 export const modsPage = (mods: Mod[]): Html => layout("Mods", "Every game mod we've made, free and open source.", html`
@@ -95,7 +95,7 @@ export const projectsPage = (): Html => layout("Projects", "Revived games, websi
 export const ds4Page = (): Html => layout("DS4Windows 3.9.9 download mirror", "An unchanged copy of DS4Windows 3.9.9, for using PlayStation and Switch controllers on a PC, with its source code.", ds4Body(), undefined, "projects");
 export const skillsPage = (): Html => layout("Skills", "What we build with: Unity, Roblox Studio, full stack web, Cloudflare, desktop apps, cyber security and more.", skillsBody(), undefined, "skills");
 export const blogPage = (): Html => layout("Blog", "How the things we make work, and what went wrong on the way.", blogBody(), undefined, "blog");
-export const aboutPage = (): Html => layout(`About ${NAME}`, "An AI accelerated indie group of friends who make games, mods and open source apps.", aboutBody());
+export const aboutPage = (): Html => layout(`About ${NAME}`, "An AI accelerated indie studio making games, mods and open source apps.", aboutBody());
 export const legalPage = (path: string): Html => layout(`${LEGAL[path].title}`, LEGAL[path].summary, legalBody(LEGAL[path]));
 export const discordPage = (app?: string): Html => layout("Horizon for Discord: AI news every morning", "A free Discord bot that posts the biggest AI stories of the day in your server, every morning.", discordBody(app), "/bot.png", "news");
 export const newsPage = (list: Edition[], bot: boolean): Html => layout("AI news", "The biggest AI stories of the day, new every morning, with links to the real articles.", newsBody(list, bot), undefined, "news");

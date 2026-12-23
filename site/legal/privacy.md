@@ -1,4 +1,4 @@
-This covers 0x11a.org, the Multiverse Studio app (called Mixutin Workshop before), Pulsar, our game mods and the Horizon Discord bot. Multiverse Studio is an indie group of friends, not a registered company. I'm Mixutin, who started it. I run these things as a hobby, and I'm the one responsible for your data. I keep as little as I can. There are no accounts, no ads and no tracking, and I don't sell data or share it for advertising.
+This covers 0x11a.org, the Multiverse Studio app (called Mixutin Workshop before), Pulsar, our game mods and the Horizon Discord bot. Multiverse Studio is a hobby indie studio, not a registered company. I'm Mixutin, who started it. I run these things as a hobby, and I'm the one responsible for your data. I keep as little as I can. There are no accounts, no ads and no tracking, and I don't sell data or share it for advertising.
 
 ## The website
 
