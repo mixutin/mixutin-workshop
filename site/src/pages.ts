@@ -130,7 +130,7 @@ ${p.shots.length > 1 && html`<section class="wrap shots">${p.shots.slice(1).map(
 <section class="wrap split"><div><h2>Good to know</h2><ul>${p.limits.map((l) => html`<li>${l}</li>`)}</ul>
 <h3>Something not working?</h3><p><a href="/forum/new?kind=bug&amp;about=${a.id}">Report a bug</a>, <a href="/forum/new?kind=help&amp;about=${a.id}">ask for help</a>, or see <a href="/forum?about=${a.id}">what others have posted</a>.</p></div>
 <div><h2>Versions</h2>${versions.map((v) => html`<h3>${v.version}</h3><p class="facts">${date(v.released)}</p><p>${v.notes}</p>`)}
-<p><a href="${p.source}">Read the source code</a></p></div></section>`, p.shots[0]?.src ?? cover(m), "mods");
+<p><a href="${REPO}/blob/main/mods/${a.id}/CHANGELOG.md">Full changelog</a></p><p><a href="${p.source}">Read the source code</a></p></div></section>`, p.shots[0]?.src ?? cover(m), "mods");
 }
 
 export function appPage(app: Release | null): Html {
@@ -152,7 +152,7 @@ ${app && html`<p class="facts">Version ${app.version}, ${size(app.size)}, for Wi
 </dl></section>
 <section class="wrap split"><div><h2>First start</h2><p>Windows may say it doesn't know the app, because it isn't signed with a paid certificate. Choose “More info”, then “Run anyway”. If you'd rather check first, the source is on <a href="${REPO}">GitHub</a>.</p><p>Give the app a folder of its own instead of leaving it in Downloads. To get rid of it, remove your mods in the app first, then delete the file and the folder %LOCALAPPDATA%\\MixutinWorkshop. Copies of your settings and progress are in that folder too, so move the ones you want to keep first.</p></div>
 <div><h2>Privacy</h2><p>No account and no tracking. The app contacts 0x11a.org to get the mod list and downloads. If a mod needs files from another mod, it gets those from that mod's page on GitHub when you press Download. The site counts downloads per file, not who made them. Cloudflare hosts the site, so it handles your IP address to deliver the files. The <a href="/privacy">privacy policy</a> has the rest.</p>
-${app && html`<h3>File check (SHA-256)</h3><p class="hash">${app.sha256}</p>`}</div></section>`, "/shots/app.webp", "app");
+${app && html`<h3>New in version ${app.version}</h3><p>${app.notes}</p><p><a href="${REPO}/blob/main/app/CHANGELOG.md">Full changelog</a></p><h3>File check (SHA-256)</h3><p class="hash">${app.sha256}</p>`}</div></section>`, "/shots/app.webp", "app");
 }
 
 export function pulsarPage(app: Release | null): Html {
