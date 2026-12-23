@@ -2,10 +2,11 @@ import { marked } from "marked";
 import { Html, html } from "./html";
 import blackHole from "../posts/black-hole.md";
 import fourPlayers from "../posts/four-players.md";
+import learningUnreal from "../posts/learning-unreal.md";
 import splitScreenShake from "../posts/split-screen-shake.md";
 
 /** The posts, newest first. A new one is a file in posts/ and a line here; the name is its address. */
-const FILES: Record<string, string> = { "split-screen-shake": splitScreenShake, "four-players": fourPlayers, "black-hole": blackHole };
+const FILES: Record<string, string> = { "learning-unreal": learningUnreal, "split-screen-shake": splitScreenShake, "four-players": fourPlayers, "black-hole": blackHole };
 
 export interface Post { id: string; title: string; date: string; summary: string; image: string; alt: string; body: string }
 function read(id: string, file: string): Post {
