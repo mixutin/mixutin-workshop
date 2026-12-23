@@ -1,0 +1,107 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Easier Barotrauma 1.0.0 by Mixutin, strength: light. Made by build.py for game 1.15.41.0. -->
+<Override>
+  <StartItems>
+    <ItemSet identifier="easy" order="2">
+      <Item identifier="safeandsoundsecurity101" amount="1" MultiPlayerOnly="true" />
+      <Item identifier="weldingtool" amount="5" />
+      <Item identifier="weldingfueltank" amount="5" />
+      <Item identifier="wrench" amount="1" />
+      <Item identifier="crowbar" amount="1" />
+      <Item identifier="screwdriver" amount="2" />
+      <Item identifier="fuelrod" amount="12" />
+      <Item identifier="thoriumfuelrod" amount="2" />
+      <Item identifier="antibleeding1" amount="24" />
+      <Item identifier="antidama1" amount="24" />
+      <Item identifier="antibloodloss1" amount="24" />
+      <Item identifier="calyxanide" amount="5" />
+      <Item identifier="antipsychosis" amount="3" />
+      <Item identifier="antinarc" amount="2" />
+      <Item identifier="antirad" amount="2" />
+      <Item identifier="antiparalysis" amount="2" />
+      <Item identifier="plasmacutter" amount="3" />
+      <Item identifier="harpoongun" amount="3" />
+      <Item identifier="stunbaton" amount="1" />
+      <Item identifier="divingknife" amount="1" />
+      <Item identifier="revolver" amount="3" />
+      <Item identifier="sulphuricacid" amount="2" />
+      <Item identifier="stabilozine" amount="12" />
+      <Item identifier="ethanol" amount="3" />
+      <Item identifier="opium" amount="3" />
+      <Item identifier="antibiotics" amount="3" />
+      <Item identifier="handheldsonar" amount="1" />
+      <Item identifier="underwaterscooter" amount="1" />
+      <Item identifier="flashlight" amount="1" />
+      <Item identifier="coilgunammobox" amount="3" />
+      <Item identifier="revolverround" amount="36" />
+      <Item identifier="oxygentank" amount="6" />
+    </ItemSet>
+    <ItemSet identifier="normal" order="1">
+      <Item identifier="safeandsoundsecurity101" amount="1" MultiPlayerOnly="true" />
+      <Item identifier="weldingtool" amount="3" />
+      <Item identifier="weldingfueltank" amount="2" />
+      <Item identifier="wrench" amount="1" />
+      <Item identifier="crowbar" amount="1" />
+      <Item identifier="screwdriver" amount="1" />
+      <Item identifier="fuelrod" amount="9" />
+      <Item identifier="antibleeding1" amount="12" />
+      <Item identifier="antidama1" amount="12" />
+      <Item identifier="antibloodloss1" amount="12" />
+      <Item identifier="calyxanide" amount="2" />
+      <Item identifier="antipsychosis" amount="2" />
+      <Item identifier="antinarc" amount="2" />
+      <Item identifier="antirad" amount="2" />
+      <Item identifier="antiparalysis" amount="2" />
+      <Item identifier="plasmacutter" amount="2" />
+      <Item identifier="harpoongun" amount="2" />
+      <Item identifier="stunbaton" amount="1" />
+      <Item identifier="divingknife" amount="1" />
+      <Item identifier="revolver" amount="2" />
+      <Item identifier="sulphuricacid" amount="2" />
+      <Item identifier="stabilozine" amount="8" />
+      <Item identifier="ethanol" amount="3" />
+      <Item identifier="opium" amount="3" />
+      <Item identifier="antibiotics" amount="3" />
+      <Item identifier="handheldsonar" amount="1" />
+      <Item identifier="flashlight" amount="1" />
+      <Item identifier="oxygentank" amount="6" />
+      <Item identifier="revolverround" amount="18" />
+      <Item identifier="coilgunammobox" amount="2" />
+    </ItemSet>
+    <ItemSet identifier="hard" order="0">
+      <Item identifier="safeandsoundsecurity101" amount="1" MultiPlayerOnly="true" />
+      <Item identifier="fuelrod" amount="9" />
+      <Item identifier="wrench" amount="1" />
+      <Item identifier="crowbar" amount="1" />
+      <Item identifier="screwdriver" amount="1" />
+      <Item identifier="weldingtool" amount="3" />
+      <Item identifier="weldingfueltank" amount="2" />
+      <Item identifier="uranium" amount="2" />
+      <Item identifier="lead" amount="3" />
+      <Item identifier="steel" amount="3" />
+      <Item identifier="divingknife" amount="1" />
+      <Item identifier="antibleeding1" amount="12" />
+      <Item identifier="antidama1" amount="12" />
+      <Item identifier="antibloodloss1" amount="12" />
+      <Item identifier="calyxanide" amount="2" />
+      <Item identifier="antipsychosis" amount="2" />
+      <Item identifier="antinarc" amount="2" />
+      <Item identifier="antirad" amount="2" />
+      <Item identifier="antiparalysis" amount="2" />
+      <Item identifier="plasmacutter" amount="2" />
+      <Item identifier="harpoongun" amount="2" />
+      <Item identifier="stunbaton" amount="1" />
+      <Item identifier="revolver" amount="2" />
+      <Item identifier="sulphuricacid" amount="2" />
+      <Item identifier="stabilozine" amount="8" />
+      <Item identifier="ethanol" amount="3" />
+      <Item identifier="opium" amount="3" />
+      <Item identifier="antibiotics" amount="3" />
+      <Item identifier="handheldsonar" amount="1" />
+      <Item identifier="flashlight" amount="1" />
+      <Item identifier="oxygentank" amount="6" />
+      <Item identifier="revolverround" amount="18" />
+      <Item identifier="coilgunammobox" amount="2" />
+    </ItemSet>
+  </StartItems>
+</Override>

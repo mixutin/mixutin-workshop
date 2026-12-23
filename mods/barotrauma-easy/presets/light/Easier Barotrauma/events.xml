@@ -1,0 +1,736 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Easier Barotrauma 1.0.0 by Mixutin, strength: light. Made by build.py for game 1.15.41.0. -->
+<Randomevents>
+  <EventPrefabs>
+    <ScriptedEvent identifier="mixutineasy_crewevent" commonness="100" triggereventcooldown="false">
+      <Label name="again" />
+      <TagAction criteria="crew" tag="crew" ignoreincapacitatedcharacters="false" continueifnotargetsfound="true" />
+      <StatusEffectAction targettag="crew">
+        <StatusEffect target="Character" disabledeltatime="true">
+          <Affliction identifier="mixutineasy_crew" amount="100" />
+        </StatusEffect>
+      </StatusEffectAction>
+      <CountTargetsAction targettag="crew" minamount="1" maxamount="1">
+        <Success>
+          <StatusEffectAction targettag="crew">
+            <StatusEffect target="Character" disabledeltatime="true">
+              <ReduceAffliction identifier="mixutineasy_pay" amount="1000" />
+            </StatusEffect>
+            <StatusEffect target="Character" disabledeltatime="true" multiplyafflictionsbymaxvitality="true">
+              <Affliction identifier="mixutineasy_pay" amount="100" />
+            </StatusEffect>
+          </StatusEffectAction>
+        </Success>
+      </CountTargetsAction>
+      <CountTargetsAction targettag="crew" minamount="2" maxamount="2">
+        <Success>
+          <StatusEffectAction targettag="crew">
+            <StatusEffect target="Character" disabledeltatime="true">
+              <ReduceAffliction identifier="mixutineasy_pay" amount="1000" />
+            </StatusEffect>
+            <StatusEffect target="Character" disabledeltatime="true" multiplyafflictionsbymaxvitality="true">
+              <Affliction identifier="mixutineasy_pay" amount="50" />
+            </StatusEffect>
+          </StatusEffectAction>
+        </Success>
+      </CountTargetsAction>
+      <CountTargetsAction targettag="crew" minamount="3" maxamount="3">
+        <Success>
+          <StatusEffectAction targettag="crew">
+            <StatusEffect target="Character" disabledeltatime="true">
+              <ReduceAffliction identifier="mixutineasy_pay" amount="1000" />
+            </StatusEffect>
+            <StatusEffect target="Character" disabledeltatime="true" multiplyafflictionsbymaxvitality="true">
+              <Affliction identifier="mixutineasy_pay" amount="33.33" />
+            </StatusEffect>
+          </StatusEffectAction>
+        </Success>
+      </CountTargetsAction>
+      <CountTargetsAction targettag="crew" minamount="4" maxamount="4">
+        <Success>
+          <StatusEffectAction targettag="crew">
+            <StatusEffect target="Character" disabledeltatime="true">
+              <ReduceAffliction identifier="mixutineasy_pay" amount="1000" />
+            </StatusEffect>
+            <StatusEffect target="Character" disabledeltatime="true" multiplyafflictionsbymaxvitality="true">
+              <Affliction identifier="mixutineasy_pay" amount="25" />
+            </StatusEffect>
+          </StatusEffectAction>
+        </Success>
+      </CountTargetsAction>
+      <CountTargetsAction targettag="crew" minamount="5" maxamount="5">
+        <Success>
+          <StatusEffectAction targettag="crew">
+            <StatusEffect target="Character" disabledeltatime="true">
+              <ReduceAffliction identifier="mixutineasy_pay" amount="1000" />
+            </StatusEffect>
+            <StatusEffect target="Character" disabledeltatime="true" multiplyafflictionsbymaxvitality="true">
+              <Affliction identifier="mixutineasy_pay" amount="20" />
+            </StatusEffect>
+          </StatusEffectAction>
+        </Success>
+      </CountTargetsAction>
+      <CountTargetsAction targettag="crew" minamount="6" maxamount="6">
+        <Success>
+          <StatusEffectAction targettag="crew">
+            <StatusEffect target="Character" disabledeltatime="true">
+              <ReduceAffliction identifier="mixutineasy_pay" amount="1000" />
+            </StatusEffect>
+            <StatusEffect target="Character" disabledeltatime="true" multiplyafflictionsbymaxvitality="true">
+              <Affliction identifier="mixutineasy_pay" amount="16.67" />
+            </StatusEffect>
+          </StatusEffectAction>
+        </Success>
+      </CountTargetsAction>
+      <CountTargetsAction targettag="crew" minamount="7" maxamount="7">
+        <Success>
+          <StatusEffectAction targettag="crew">
+            <StatusEffect target="Character" disabledeltatime="true">
+              <ReduceAffliction identifier="mixutineasy_pay" amount="1000" />
+            </StatusEffect>
+            <StatusEffect target="Character" disabledeltatime="true" multiplyafflictionsbymaxvitality="true">
+              <Affliction identifier="mixutineasy_pay" amount="14.29" />
+            </StatusEffect>
+          </StatusEffectAction>
+        </Success>
+      </CountTargetsAction>
+      <CountTargetsAction targettag="crew" minamount="8" maxamount="8">
+        <Success>
+          <StatusEffectAction targettag="crew">
+            <StatusEffect target="Character" disabledeltatime="true">
+              <ReduceAffliction identifier="mixutineasy_pay" amount="1000" />
+            </StatusEffect>
+            <StatusEffect target="Character" disabledeltatime="true" multiplyafflictionsbymaxvitality="true">
+              <Affliction identifier="mixutineasy_pay" amount="12.5" />
+            </StatusEffect>
+          </StatusEffectAction>
+        </Success>
+      </CountTargetsAction>
+      <CountTargetsAction targettag="crew" minamount="9" maxamount="9">
+        <Success>
+          <StatusEffectAction targettag="crew">
+            <StatusEffect target="Character" disabledeltatime="true">
+              <ReduceAffliction identifier="mixutineasy_pay" amount="1000" />
+            </StatusEffect>
+            <StatusEffect target="Character" disabledeltatime="true" multiplyafflictionsbymaxvitality="true">
+              <Affliction identifier="mixutineasy_pay" amount="11.11" />
+            </StatusEffect>
+          </StatusEffectAction>
+        </Success>
+      </CountTargetsAction>
+      <CountTargetsAction targettag="crew" minamount="10" maxamount="10">
+        <Success>
+          <StatusEffectAction targettag="crew">
+            <StatusEffect target="Character" disabledeltatime="true">
+              <ReduceAffliction identifier="mixutineasy_pay" amount="1000" />
+            </StatusEffect>
+            <StatusEffect target="Character" disabledeltatime="true" multiplyafflictionsbymaxvitality="true">
+              <Affliction identifier="mixutineasy_pay" amount="10" />
+            </StatusEffect>
+          </StatusEffectAction>
+        </Success>
+      </CountTargetsAction>
+      <CountTargetsAction targettag="crew" minamount="11" maxamount="11">
+        <Success>
+          <StatusEffectAction targettag="crew">
+            <StatusEffect target="Character" disabledeltatime="true">
+              <ReduceAffliction identifier="mixutineasy_pay" amount="1000" />
+            </StatusEffect>
+            <StatusEffect target="Character" disabledeltatime="true" multiplyafflictionsbymaxvitality="true">
+              <Affliction identifier="mixutineasy_pay" amount="9.091" />
+            </StatusEffect>
+          </StatusEffectAction>
+        </Success>
+      </CountTargetsAction>
+      <CountTargetsAction targettag="crew" minamount="12" maxamount="12">
+        <Success>
+          <StatusEffectAction targettag="crew">
+            <StatusEffect target="Character" disabledeltatime="true">
+              <ReduceAffliction identifier="mixutineasy_pay" amount="1000" />
+            </StatusEffect>
+            <StatusEffect target="Character" disabledeltatime="true" multiplyafflictionsbymaxvitality="true">
+              <Affliction identifier="mixutineasy_pay" amount="8.333" />
+            </StatusEffect>
+          </StatusEffectAction>
+        </Success>
+      </CountTargetsAction>
+      <CountTargetsAction targettag="crew" minamount="13" maxamount="13">
+        <Success>
+          <StatusEffectAction targettag="crew">
+            <StatusEffect target="Character" disabledeltatime="true">
+              <ReduceAffliction identifier="mixutineasy_pay" amount="1000" />
+            </StatusEffect>
+            <StatusEffect target="Character" disabledeltatime="true" multiplyafflictionsbymaxvitality="true">
+              <Affliction identifier="mixutineasy_pay" amount="7.692" />
+            </StatusEffect>
+          </StatusEffectAction>
+        </Success>
+      </CountTargetsAction>
+      <CountTargetsAction targettag="crew" minamount="14" maxamount="14">
+        <Success>
+          <StatusEffectAction targettag="crew">
+            <StatusEffect target="Character" disabledeltatime="true">
+              <ReduceAffliction identifier="mixutineasy_pay" amount="1000" />
+            </StatusEffect>
+            <StatusEffect target="Character" disabledeltatime="true" multiplyafflictionsbymaxvitality="true">
+              <Affliction identifier="mixutineasy_pay" amount="7.143" />
+            </StatusEffect>
+          </StatusEffectAction>
+        </Success>
+      </CountTargetsAction>
+      <CountTargetsAction targettag="crew" minamount="15" maxamount="15">
+        <Success>
+          <StatusEffectAction targettag="crew">
+            <StatusEffect target="Character" disabledeltatime="true">
+              <ReduceAffliction identifier="mixutineasy_pay" amount="1000" />
+            </StatusEffect>
+            <StatusEffect target="Character" disabledeltatime="true" multiplyafflictionsbymaxvitality="true">
+              <Affliction identifier="mixutineasy_pay" amount="6.667" />
+            </StatusEffect>
+          </StatusEffectAction>
+        </Success>
+      </CountTargetsAction>
+      <CountTargetsAction targettag="crew" minamount="16">
+        <Success>
+          <StatusEffectAction targettag="crew">
+            <StatusEffect target="Character" disabledeltatime="true">
+              <ReduceAffliction identifier="mixutineasy_pay" amount="1000" />
+            </StatusEffect>
+            <StatusEffect target="Character" disabledeltatime="true" multiplyafflictionsbymaxvitality="true">
+              <Affliction identifier="mixutineasy_pay" amount="6.25" />
+            </StatusEffect>
+          </StatusEffectAction>
+        </Success>
+      </CountTargetsAction>
+      <WaitAction time="2" />
+      <GoTo name="again" />
+    </ScriptedEvent>
+    <ScriptedEvent identifier="mixutineasy_moneyevent" commonness="100" triggereventcooldown="false">
+      <CheckDataAction identifier="mixutineasy_startmoney_given" condition="eq true">
+        <Success />
+        <Failure>
+          <SetDataAction identifier="mixutineasy_startmoney_given" value="true" operation="Set" />
+          <MoneyAction amount="4000" />
+        </Failure>
+      </CheckDataAction>
+    </ScriptedEvent>
+    <ScriptedEvent identifier="mixutineasy_creatureevent" commonness="100" triggereventcooldown="false">
+      <Label name="again" />
+      <TagAction criteria="speciesname:charybdis" tag="charybdis" team="None" ignoreincapacitatedcharacters="false" continueifnotargetsfound="true" />
+      <StatusEffectAction targettag="charybdis">
+        <StatusEffect target="Character" disabledeltatime="true" multiplyafflictionsbymaxvitality="true">
+          <Conditional mixutineasy_looted="lte 0" />
+          <Affliction identifier="mixutineasy_looted" amount="1" />
+          <SpawnItem identifier="diversremains" spawnposition="ThisInventory" count="1" probability="0.35" />
+          <SpawnItem identifier="titanite" spawnposition="ThisInventory" count="1" probability="0.35" />
+          <SpawnItem identifier="scrap" spawnposition="ThisInventory" count="1" probability="0.35" />
+        </StatusEffect>
+      </StatusEffectAction>
+      <TagAction criteria="speciesname:crawler" tag="crawler" team="None" ignoreincapacitatedcharacters="false" continueifnotargetsfound="true" />
+      <StatusEffectAction targettag="crawler">
+        <StatusEffect target="Character" disabledeltatime="true" multiplyafflictionsbymaxvitality="true">
+          <Conditional mixutineasy_looted="lte 0" />
+          <Affliction identifier="mixutineasy_looted" amount="1" />
+          <SpawnItem identifier="crawlermask" spawnposition="ThisInventory" count="1" probability="0.008607" />
+          <SpawnItem identifier="alienblood" spawnposition="ThisInventory" count="1" probability="0.35" />
+          <SpawnItem identifier="crawlertorso" spawnposition="ThisInventory" count="1" probability="0.05738" />
+        </StatusEffect>
+      </StatusEffectAction>
+      <TagAction criteria="speciesname:crawlerhusk" tag="crawlerhusk" team="None" ignoreincapacitatedcharacters="false" continueifnotargetsfound="true" />
+      <StatusEffectAction targettag="crawlerhusk">
+        <StatusEffect target="Character" disabledeltatime="true" multiplyafflictionsbymaxvitality="true">
+          <Conditional mixutineasy_looted="lte 0" />
+          <Affliction identifier="mixutineasy_looted" amount="1" />
+          <SpawnItem identifier="alienblood" spawnposition="ThisInventory" count="1" probability="0.09545" />
+          <SpawnItem identifier="huskeggsbasic" spawnposition="ThisInventory" count="1" probability="0.09545" />
+          <SpawnItem identifier="huskstinger" spawnposition="ThisInventory" count="1" probability="0.04773" />
+        </StatusEffect>
+      </StatusEffectAction>
+      <TagAction criteria="speciesname:crawlerbroodmother" tag="crawlerbroodmother" team="None" ignoreincapacitatedcharacters="false" continueifnotargetsfound="true" />
+      <StatusEffectAction targettag="crawlerbroodmother">
+        <StatusEffect target="Character" disabledeltatime="true" multiplyafflictionsbymaxvitality="true">
+          <Conditional mixutineasy_looted="lte 0" />
+          <Affliction identifier="mixutineasy_looted" amount="1" />
+          <SpawnItem identifier="alienblood" spawnposition="ThisInventory" count="1" probability="0.35" />
+          <SpawnItem identifier="smallcrawleregg" spawnposition="ThisInventory" count="1" probability="0.35" />
+          <SpawnItem identifier="swimbladder" spawnposition="ThisInventory" count="1" probability="0.35" />
+        </StatusEffect>
+      </StatusEffectAction>
+      <TagAction criteria="speciesname:endworm" tag="endworm" team="None" ignoreincapacitatedcharacters="false" continueifnotargetsfound="true" />
+      <StatusEffectAction targettag="endworm">
+        <StatusEffect target="Character" disabledeltatime="true" multiplyafflictionsbymaxvitality="true">
+          <Conditional mixutineasy_looted="lte 0" />
+          <Affliction identifier="mixutineasy_looted" amount="1" />
+          <SpawnItem identifier="endwormshell" spawnposition="ThisInventory" count="1" probability="0.35" />
+          <SpawnItem identifier="scrap" spawnposition="ThisInventory" count="1" probability="0.08333" />
+          <SpawnItem identifier="endwormparasites" spawnposition="ThisInventory" count="1" probability="0.08333" />
+        </StatusEffect>
+      </StatusEffectAction>
+      <TagAction criteria="speciesname:fractalguardian" tag="fractalguardian" team="None" ignoreincapacitatedcharacters="false" continueifnotargetsfound="true" />
+      <StatusEffectAction targettag="fractalguardian">
+        <StatusEffect target="Character" disabledeltatime="true" multiplyafflictionsbymaxvitality="true">
+          <Conditional mixutineasy_looted="lte 0" />
+          <Affliction identifier="mixutineasy_looted" amount="1" />
+          <SpawnItem identifier="guardianhookcannon" spawnposition="ThisInventory" count="1" probability="0.35" />
+          <SpawnItem identifier="aliencircuitry" spawnposition="ThisInventory" count="1" probability="0.35" />
+          <SpawnItem identifier="alientrinket1" spawnposition="ThisInventory" count="1" probability="0.06562" />
+          <SpawnItem identifier="alientrinket2" spawnposition="ThisInventory" count="1" probability="0.06562" />
+          <SpawnItem identifier="alientrinket3" spawnposition="ThisInventory" count="1" probability="0.06562" />
+        </StatusEffect>
+      </StatusEffectAction>
+      <TagAction criteria="speciesname:fractalguardian2" tag="fractalguardian2" team="None" ignoreincapacitatedcharacters="false" continueifnotargetsfound="true" />
+      <StatusEffectAction targettag="fractalguardian2">
+        <StatusEffect target="Character" disabledeltatime="true" multiplyafflictionsbymaxvitality="true">
+          <Conditional mixutineasy_looted="lte 0" />
+          <Affliction identifier="mixutineasy_looted" amount="1" />
+          <SpawnItem identifier="guardiansteamcannon" spawnposition="ThisInventory" count="1" probability="0.35" />
+          <SpawnItem identifier="aliencircuitry" spawnposition="ThisInventory" count="1" probability="0.35" />
+          <SpawnItem identifier="alientrinket1" spawnposition="ThisInventory" count="1" probability="0.06562" />
+          <SpawnItem identifier="alientrinket2" spawnposition="ThisInventory" count="1" probability="0.06562" />
+          <SpawnItem identifier="alientrinket3" spawnposition="ThisInventory" count="1" probability="0.06562" />
+        </StatusEffect>
+      </StatusEffectAction>
+      <TagAction criteria="speciesname:guardianrepairbot" tag="guardianrepairbot" team="None" ignoreincapacitatedcharacters="false" continueifnotargetsfound="true" />
+      <StatusEffectAction targettag="guardianrepairbot">
+        <StatusEffect target="Character" disabledeltatime="true" multiplyafflictionsbymaxvitality="true">
+          <Conditional mixutineasy_looted="lte 0" />
+          <Affliction identifier="mixutineasy_looted" amount="1" />
+          <SpawnItem identifier="guardianrepairtool" spawnposition="ThisInventory" count="1" probability="0.35" />
+        </StatusEffect>
+      </StatusEffectAction>
+      <TagAction criteria="speciesname:fractalguardian3" tag="fractalguardian3" team="None" ignoreincapacitatedcharacters="false" continueifnotargetsfound="true" />
+      <StatusEffectAction targettag="fractalguardian3">
+        <StatusEffect target="Character" disabledeltatime="true" multiplyafflictionsbymaxvitality="true">
+          <Conditional mixutineasy_looted="lte 0" />
+          <Affliction identifier="mixutineasy_looted" amount="1" />
+          <SpawnItem identifier="guardianbeamweapon" spawnposition="ThisInventory" count="1" probability="0.2188" />
+          <SpawnItem identifier="aliencircuitry" spawnposition="ThisInventory" count="1" probability="0.35" />
+          <SpawnItem identifier="guardiansteamcannon" spawnposition="ThisInventory" count="1" probability="0.1312" />
+          <SpawnItem identifier="alientrinket1" spawnposition="ThisInventory" count="1" probability="0.06562" />
+          <SpawnItem identifier="alientrinket2" spawnposition="ThisInventory" count="1" probability="0.06562" />
+          <SpawnItem identifier="alientrinket3" spawnposition="ThisInventory" count="1" probability="0.06562" />
+        </StatusEffect>
+      </StatusEffectAction>
+      <TagAction criteria="speciesname:hammerhead" tag="hammerhead" team="None" ignoreincapacitatedcharacters="false" continueifnotargetsfound="true" />
+      <StatusEffectAction targettag="hammerhead">
+        <StatusEffect target="Character" disabledeltatime="true" multiplyafflictionsbymaxvitality="true">
+          <Conditional mixutineasy_looted="lte 0" />
+          <Affliction identifier="mixutineasy_looted" amount="1" />
+          <SpawnItem identifier="swimbladder" spawnposition="ThisInventory" count="1" probability="0.35" />
+          <SpawnItem identifier="alienblood" spawnposition="ThisInventory" count="1" probability="0.2625" />
+          <SpawnItem identifier="hammerheadribs" spawnposition="ThisInventory" count="1" probability="0.0875" />
+        </StatusEffect>
+      </StatusEffectAction>
+      <TagAction criteria="speciesname:hammerheadgold" tag="hammerheadgold" team="None" ignoreincapacitatedcharacters="false" continueifnotargetsfound="true" />
+      <StatusEffectAction targettag="hammerheadgold">
+        <StatusEffect target="Character" disabledeltatime="true" multiplyafflictionsbymaxvitality="true">
+          <Conditional mixutineasy_looted="lte 0" />
+          <Affliction identifier="mixutineasy_looted" amount="1" />
+          <SpawnItem identifier="swimbladder" spawnposition="ThisInventory" count="1" probability="0.35" />
+          <SpawnItem identifier="alienblood" spawnposition="ThisInventory" count="1" probability="0.2625" />
+          <SpawnItem identifier="hammerheadribs" spawnposition="ThisInventory" count="1" probability="0.0875" />
+        </StatusEffect>
+      </StatusEffectAction>
+      <TagAction criteria="speciesname:hammerheadmatriarch" tag="hammerheadmatriarch" team="None" ignoreincapacitatedcharacters="false" continueifnotargetsfound="true" />
+      <StatusEffectAction targettag="hammerheadmatriarch">
+        <StatusEffect target="Character" disabledeltatime="true" multiplyafflictionsbymaxvitality="true">
+          <Conditional mixutineasy_looted="lte 0" />
+          <Affliction identifier="mixutineasy_looted" amount="1" />
+          <SpawnItem identifier="alienblood" spawnposition="ThisInventory" count="1" probability="0.35" />
+          <SpawnItem identifier="swimbladder" spawnposition="ThisInventory" count="1" probability="0.35" />
+        </StatusEffect>
+      </StatusEffectAction>
+      <TagAction criteria="speciesname:hammerheadspawn" tag="hammerheadspawn" team="None" ignoreincapacitatedcharacters="false" continueifnotargetsfound="true" />
+      <StatusEffectAction targettag="hammerheadspawn">
+        <StatusEffect target="Character" disabledeltatime="true" multiplyafflictionsbymaxvitality="true">
+          <Conditional mixutineasy_looted="lte 0" />
+          <Affliction identifier="mixutineasy_looted" amount="1" />
+          <SpawnItem identifier="hammerheadspawnmeat" spawnposition="ThisInventory" count="1" probability="0.175" />
+        </StatusEffect>
+      </StatusEffectAction>
+      <TagAction criteria="speciesname:husk" tag="husk" team="None" ignoreincapacitatedcharacters="false" continueifnotargetsfound="true" />
+      <StatusEffectAction targettag="husk">
+        <StatusEffect target="Character" disabledeltatime="true" multiplyafflictionsbymaxvitality="true">
+          <Conditional mixutineasy_looted="lte 0" />
+          <Affliction identifier="mixutineasy_looted" amount="1" />
+          <SpawnItem identifier="idcard" spawnposition="ThisInventory" count="1" probability="0.35" />
+          <SpawnItem identifier="huskeggsbasic" spawnposition="ThisInventory" count="1" probability="0.09545" />
+          <SpawnItem identifier="huskstinger" spawnposition="ThisInventory" count="1" probability="0.04773" />
+        </StatusEffect>
+      </StatusEffectAction>
+      <TagAction criteria="speciesname:husk_prowler" tag="husk_prowler" team="None" ignoreincapacitatedcharacters="false" continueifnotargetsfound="true" />
+      <StatusEffectAction targettag="husk_prowler">
+        <StatusEffect target="Character" disabledeltatime="true" multiplyafflictionsbymaxvitality="true">
+          <Conditional mixutineasy_looted="lte 0" />
+          <Affliction identifier="mixutineasy_looted" amount="1" />
+          <SpawnItem identifier="huskeggsbasic" spawnposition="ThisInventory" count="1" probability="0.35" />
+          <SpawnItem identifier="alienblood" spawnposition="ThisInventory" count="1" probability="0.35" />
+          <SpawnItem identifier="idcard" spawnposition="ThisInventory" count="1" probability="0.35" />
+          <SpawnItem identifier="huskstinger" spawnposition="ThisInventory" count="1" probability="0.1167" />
+        </StatusEffect>
+      </StatusEffectAction>
+      <TagAction criteria="speciesname:husk_exosuit" tag="husk_exosuit" team="None" ignoreincapacitatedcharacters="false" continueifnotargetsfound="true" />
+      <StatusEffectAction targettag="husk_exosuit">
+        <StatusEffect target="Character" disabledeltatime="true" multiplyafflictionsbymaxvitality="true">
+          <Conditional mixutineasy_looted="lte 0" />
+          <Affliction identifier="mixutineasy_looted" amount="1" />
+          <SpawnItem identifier="huskeggsbasic" spawnposition="ThisInventory" count="1" probability="0.35" />
+          <SpawnItem identifier="titaniumaluminiumalloy" spawnposition="ThisInventory" count="1" probability="0.35" />
+          <SpawnItem identifier="huskstinger" spawnposition="ThisInventory" count="1" probability="0.35" />
+          <SpawnItem identifier="idcard" spawnposition="ThisInventory" count="1" probability="0.35" />
+        </StatusEffect>
+      </StatusEffectAction>
+      <TagAction criteria="speciesname:husk_chimera" tag="husk_chimera" team="None" ignoreincapacitatedcharacters="false" continueifnotargetsfound="true" />
+      <StatusEffectAction targettag="husk_chimera">
+        <StatusEffect target="Character" disabledeltatime="true" multiplyafflictionsbymaxvitality="true">
+          <Conditional mixutineasy_looted="lte 0" />
+          <Affliction identifier="mixutineasy_looted" amount="1" />
+          <SpawnItem identifier="huskeggsbasic" spawnposition="ThisInventory" count="1" probability="0.35" />
+          <SpawnItem identifier="alienblood" spawnposition="ThisInventory" count="1" probability="0.35" />
+          <SpawnItem identifier="slimebacteria" spawnposition="ThisInventory" count="1" probability="0.35" />
+          <SpawnItem identifier="huskstinger" spawnposition="ThisInventory" count="1" probability="0.35" />
+        </StatusEffect>
+      </StatusEffectAction>
+      <TagAction criteria="speciesname:latcher" tag="latcher" team="None" ignoreincapacitatedcharacters="false" continueifnotargetsfound="true" />
+      <StatusEffectAction targettag="latcher">
+        <StatusEffect target="Character" disabledeltatime="true" multiplyafflictionsbymaxvitality="true">
+          <Conditional mixutineasy_looted="lte 0" />
+          <Affliction identifier="mixutineasy_looted" amount="1" />
+          <SpawnItem identifier="diversremains" spawnposition="ThisInventory" count="1" probability="0.35" />
+          <SpawnItem identifier="ilmenite" spawnposition="ThisInventory" count="1" probability="0.35" />
+          <SpawnItem identifier="ballisticfiber" spawnposition="ThisInventory" count="1" probability="0.35" />
+        </StatusEffect>
+      </StatusEffectAction>
+      <TagAction criteria="speciesname:legacyhusk" tag="legacyhusk" team="None" ignoreincapacitatedcharacters="false" continueifnotargetsfound="true" />
+      <StatusEffectAction targettag="legacyhusk">
+        <StatusEffect target="Character" disabledeltatime="true" multiplyafflictionsbymaxvitality="true">
+          <Conditional mixutineasy_looted="lte 0" />
+          <Affliction identifier="mixutineasy_looted" amount="1" />
+          <SpawnItem identifier="huskeggs" spawnposition="ThisInventory" count="2" probability="0.35" />
+        </StatusEffect>
+      </StatusEffectAction>
+      <TagAction criteria="speciesname:legacycrawler" tag="legacycrawler" team="None" ignoreincapacitatedcharacters="false" continueifnotargetsfound="true" />
+      <StatusEffectAction targettag="legacycrawler">
+        <StatusEffect target="Character" disabledeltatime="true" multiplyafflictionsbymaxvitality="true">
+          <Conditional mixutineasy_looted="lte 0" />
+          <Affliction identifier="mixutineasy_looted" amount="1" />
+          <SpawnItem identifier="swimbladder" spawnposition="ThisInventory" count="1" probability="0.35" />
+        </StatusEffect>
+      </StatusEffectAction>
+      <TagAction criteria="speciesname:legacymantis" tag="legacymantis" team="None" ignoreincapacitatedcharacters="false" continueifnotargetsfound="true" />
+      <StatusEffectAction targettag="legacymantis">
+        <StatusEffect target="Character" disabledeltatime="true" multiplyafflictionsbymaxvitality="true">
+          <Conditional mixutineasy_looted="lte 0" />
+          <Affliction identifier="mixutineasy_looted" amount="1" />
+          <SpawnItem identifier="swimbladder" spawnposition="ThisInventory" count="1" probability="0.35" />
+        </StatusEffect>
+      </StatusEffectAction>
+      <TagAction criteria="speciesname:mudraptor" tag="mudraptor" team="None" ignoreincapacitatedcharacters="false" continueifnotargetsfound="true" />
+      <StatusEffectAction targettag="mudraptor">
+        <StatusEffect target="Character" disabledeltatime="true" multiplyafflictionsbymaxvitality="true">
+          <Conditional mixutineasy_looted="lte 0" />
+          <Affliction identifier="mixutineasy_looted" amount="1" />
+          <SpawnItem identifier="hydroxyapatite" spawnposition="ThisInventory" count="1" probability="0.35" />
+          <SpawnItem identifier="diversremains" spawnposition="ThisInventory" count="1" probability="0.07955" />
+          <SpawnItem identifier="mudraptorexhausttubes" spawnposition="ThisInventory" count="1" probability="0.07955" />
+          <SpawnItem identifier="mudraptorshell" spawnposition="ThisInventory" count="1" probability="0.02386" />
+          <SpawnItem identifier="smallmudraptoregg" spawnposition="ThisInventory" count="1" probability="0.02386" />
+        </StatusEffect>
+      </StatusEffectAction>
+      <TagAction criteria="speciesname:mudraptor_unarmored" tag="mudraptor_unarmored" team="None" ignoreincapacitatedcharacters="false" continueifnotargetsfound="true" />
+      <StatusEffectAction targettag="mudraptor_unarmored">
+        <StatusEffect target="Character" disabledeltatime="true" multiplyafflictionsbymaxvitality="true">
+          <Conditional mixutineasy_looted="lte 0" />
+          <Affliction identifier="mixutineasy_looted" amount="1" />
+          <SpawnItem identifier="hydroxyapatite" spawnposition="ThisInventory" count="1" probability="0.35" />
+          <SpawnItem identifier="mudraptorshell" spawnposition="ThisInventory" count="1" probability="0.03088" />
+          <SpawnItem identifier="smallmudraptoregg" spawnposition="ThisInventory" count="1" probability="0.03088" />
+        </StatusEffect>
+      </StatusEffectAction>
+      <TagAction criteria="speciesname:mantis" tag="mantis" team="None" ignoreincapacitatedcharacters="false" continueifnotargetsfound="true" />
+      <StatusEffectAction targettag="mantis">
+        <StatusEffect target="Character" disabledeltatime="true" multiplyafflictionsbymaxvitality="true">
+          <Conditional mixutineasy_looted="lte 0" />
+          <Affliction identifier="mixutineasy_looted" amount="1" />
+          <SpawnItem identifier="swimbladder" spawnposition="ThisInventory" count="1" probability="0.35" />
+          <SpawnItem identifier="paralyxis" spawnposition="ThisInventory" count="1" probability="0.14" />
+          <SpawnItem identifier="mantisroe" spawnposition="ThisInventory" count="1" probability="0.07" />
+        </StatusEffect>
+      </StatusEffectAction>
+      <TagAction criteria="speciesname:moloch" tag="moloch" team="None" ignoreincapacitatedcharacters="false" continueifnotargetsfound="true" />
+      <StatusEffectAction targettag="moloch">
+        <StatusEffect target="Character" disabledeltatime="true" multiplyafflictionsbymaxvitality="true">
+          <Conditional mixutineasy_looted="lte 0" />
+          <Affliction identifier="mixutineasy_looted" amount="1" />
+          <SpawnItem identifier="molochbone" spawnposition="ThisInventory" count="1" probability="0.35" />
+          <SpawnItem identifier="hydroxyapatite" spawnposition="ThisInventory" count="1" probability="0.35" />
+          <SpawnItem identifier="brockite" spawnposition="ThisInventory" count="1" probability="0.35" />
+          <SpawnItem identifier="shellshield" spawnposition="ThisInventory" count="1" probability="0.0875" />
+          <SpawnItem identifier="molochmilk" spawnposition="ThisInventory" count="1" probability="0.0875" />
+        </StatusEffect>
+      </StatusEffectAction>
+      <TagAction criteria="speciesname:molochblack" tag="molochblack" team="None" ignoreincapacitatedcharacters="false" continueifnotargetsfound="true" />
+      <StatusEffectAction targettag="molochblack">
+        <StatusEffect target="Character" disabledeltatime="true" multiplyafflictionsbymaxvitality="true">
+          <Conditional mixutineasy_looted="lte 0" />
+          <Affliction identifier="mixutineasy_looted" amount="1" />
+          <SpawnItem identifier="molochbone" spawnposition="ThisInventory" count="1" probability="0.35" />
+          <SpawnItem identifier="hydroxyapatite" spawnposition="ThisInventory" count="1" probability="0.35" />
+          <SpawnItem identifier="brockite" spawnposition="ThisInventory" count="1" probability="0.35" />
+          <SpawnItem identifier="shellshield" spawnposition="ThisInventory" count="1" probability="0.0875" />
+          <SpawnItem identifier="molochmilk" spawnposition="ThisInventory" count="1" probability="0.0875" />
+        </StatusEffect>
+      </StatusEffectAction>
+      <TagAction criteria="speciesname:molochbaby" tag="molochbaby" team="None" ignoreincapacitatedcharacters="false" continueifnotargetsfound="true" />
+      <StatusEffectAction targettag="molochbaby">
+        <StatusEffect target="Character" disabledeltatime="true" multiplyafflictionsbymaxvitality="true">
+          <Conditional mixutineasy_looted="lte 0" />
+          <Affliction identifier="mixutineasy_looted" amount="1" />
+          <SpawnItem identifier="alienblood" spawnposition="ThisInventory" count="1" probability="0.35" />
+          <SpawnItem identifier="swimbladder" spawnposition="ThisInventory" count="1" probability="0.35" />
+        </StatusEffect>
+      </StatusEffectAction>
+      <TagAction criteria="speciesname:tigerthresher" tag="tigerthresher" team="None" ignoreincapacitatedcharacters="false" continueifnotargetsfound="true" />
+      <StatusEffectAction targettag="tigerthresher">
+        <StatusEffect target="Character" disabledeltatime="true" multiplyafflictionsbymaxvitality="true">
+          <Conditional mixutineasy_looted="lte 0" />
+          <Affliction identifier="mixutineasy_looted" amount="1" />
+          <SpawnItem identifier="alienblood" spawnposition="ThisInventory" count="1" probability="0.35" />
+          <SpawnItem identifier="diversremains" spawnposition="ThisInventory" count="1" probability="0.07" />
+          <SpawnItem identifier="tigerthresherbreastfillet" spawnposition="ThisInventory" count="1" probability="0.07" />
+        </StatusEffect>
+      </StatusEffectAction>
+      <TagAction criteria="speciesname:bonethresher" tag="bonethresher" team="None" ignoreincapacitatedcharacters="false" continueifnotargetsfound="true" />
+      <StatusEffectAction targettag="bonethresher">
+        <StatusEffect target="Character" disabledeltatime="true" multiplyafflictionsbymaxvitality="true">
+          <Conditional mixutineasy_looted="lte 0" />
+          <Affliction identifier="mixutineasy_looted" amount="1" />
+          <SpawnItem identifier="alienblood" spawnposition="ThisInventory" count="1" probability="0.35" />
+          <SpawnItem identifier="diversremains" spawnposition="ThisInventory" count="1" probability="0.07" />
+          <SpawnItem identifier="scrap" spawnposition="ThisInventory" count="1" probability="0.07" />
+        </StatusEffect>
+      </StatusEffectAction>
+      <TagAction criteria="speciesname:leucocyte" tag="leucocyte" team="None" ignoreincapacitatedcharacters="false" continueifnotargetsfound="true" />
+      <StatusEffectAction targettag="leucocyte">
+        <StatusEffect target="Character" disabledeltatime="true" multiplyafflictionsbymaxvitality="true">
+          <Conditional mixutineasy_looted="lte 0" />
+          <Affliction identifier="mixutineasy_looted" amount="1" />
+          <SpawnItem identifier="paralyxis" spawnposition="ThisInventory" count="1" probability="0.07" />
+        </StatusEffect>
+      </StatusEffectAction>
+      <TagAction criteria="speciesname:watcher" tag="watcher" team="None" ignoreincapacitatedcharacters="false" continueifnotargetsfound="true" />
+      <StatusEffectAction targettag="watcher">
+        <StatusEffect target="Character" disabledeltatime="true" multiplyafflictionsbymaxvitality="true">
+          <Conditional mixutineasy_looted="lte 0" />
+          <Affliction identifier="mixutineasy_looted" amount="1" />
+          <SpawnItem identifier="sulphuricacid" spawnposition="ThisInventory" count="1" probability="0.35" />
+          <SpawnItem identifier="watchershell" spawnposition="ThisInventory" count="1" probability="0.175" />
+        </StatusEffect>
+      </StatusEffectAction>
+      <TagAction criteria="speciesname:spineling" tag="spineling" team="None" ignoreincapacitatedcharacters="false" continueifnotargetsfound="true" />
+      <StatusEffectAction targettag="spineling">
+        <StatusEffect target="Character" disabledeltatime="true" multiplyafflictionsbymaxvitality="true">
+          <Conditional mixutineasy_looted="lte 0" />
+          <Affliction identifier="mixutineasy_looted" amount="1" />
+          <SpawnItem identifier="alienblood" spawnposition="ThisInventory" count="1" probability="0.35" />
+          <SpawnItem identifier="spinelingspikeloot" spawnposition="ThisInventory" count="1" probability="0.35" />
+        </StatusEffect>
+      </StatusEffectAction>
+      <TagAction criteria="speciesname:spineling_giant" tag="spineling_giant" team="None" ignoreincapacitatedcharacters="false" continueifnotargetsfound="true" />
+      <StatusEffectAction targettag="spineling_giant">
+        <StatusEffect target="Character" disabledeltatime="true" multiplyafflictionsbymaxvitality="true">
+          <Conditional mixutineasy_looted="lte 0" />
+          <Affliction identifier="mixutineasy_looted" amount="1" />
+          <SpawnItem identifier="alienblood" spawnposition="ThisInventory" count="1" probability="0.35" />
+          <SpawnItem identifier="swimbladder" spawnposition="ThisInventory" count="1" probability="0.35" />
+          <SpawnItem identifier="carbon" spawnposition="ThisInventory" count="1" probability="0.175" />
+          <SpawnItem identifier="zinc" spawnposition="ThisInventory" count="1" probability="0.175" />
+        </StatusEffect>
+      </StatusEffectAction>
+      <TagAction criteria="speciesname:spineling_morbusine" tag="spineling_morbusine" team="None" ignoreincapacitatedcharacters="false" continueifnotargetsfound="true" />
+      <StatusEffectAction targettag="spineling_morbusine">
+        <StatusEffect target="Character" disabledeltatime="true" multiplyafflictionsbymaxvitality="true">
+          <Conditional mixutineasy_looted="lte 0" />
+          <Affliction identifier="mixutineasy_looted" amount="1" />
+          <SpawnItem identifier="alienblood" spawnposition="ThisInventory" count="1" probability="0.35" />
+          <SpawnItem identifier="swimbladder" spawnposition="ThisInventory" count="1" probability="0.35" />
+          <SpawnItem identifier="morbusine" spawnposition="ThisInventory" count="1" probability="0.0525" />
+        </StatusEffect>
+      </StatusEffectAction>
+      <TagAction criteria="speciesname:crawler_large" tag="crawler_large" team="None" ignoreincapacitatedcharacters="false" continueifnotargetsfound="true" />
+      <StatusEffectAction targettag="crawler_large">
+        <StatusEffect target="Character" disabledeltatime="true" multiplyafflictionsbymaxvitality="true">
+          <Conditional mixutineasy_looted="lte 0" />
+          <Affliction identifier="mixutineasy_looted" amount="1" />
+          <SpawnItem identifier="crawlermask" spawnposition="ThisInventory" count="1" probability="0.008607" />
+          <SpawnItem identifier="alienblood" spawnposition="ThisInventory" count="1" probability="0.35" />
+          <SpawnItem identifier="crawlertorso" spawnposition="ThisInventory" count="1" probability="0.05738" />
+        </StatusEffect>
+      </StatusEffectAction>
+      <TagAction criteria="speciesname:moloch_m" tag="moloch_m" team="None" ignoreincapacitatedcharacters="false" continueifnotargetsfound="true" />
+      <StatusEffectAction targettag="moloch_m">
+        <StatusEffect target="Character" disabledeltatime="true" multiplyafflictionsbymaxvitality="true">
+          <Conditional mixutineasy_looted="lte 0" />
+          <Affliction identifier="mixutineasy_looted" amount="1" />
+          <SpawnItem identifier="molochbone" spawnposition="ThisInventory" count="1" probability="0.35" />
+          <SpawnItem identifier="hydroxyapatite" spawnposition="ThisInventory" count="1" probability="0.35" />
+          <SpawnItem identifier="brockite" spawnposition="ThisInventory" count="1" probability="0.35" />
+          <SpawnItem identifier="shellshield" spawnposition="ThisInventory" count="1" probability="0.0875" />
+          <SpawnItem identifier="molochmilk" spawnposition="ThisInventory" count="1" probability="0.0875" />
+        </StatusEffect>
+      </StatusEffectAction>
+      <TagAction criteria="speciesname:molochblack_m" tag="molochblack_m" team="None" ignoreincapacitatedcharacters="false" continueifnotargetsfound="true" />
+      <StatusEffectAction targettag="molochblack_m">
+        <StatusEffect target="Character" disabledeltatime="true" multiplyafflictionsbymaxvitality="true">
+          <Conditional mixutineasy_looted="lte 0" />
+          <Affliction identifier="mixutineasy_looted" amount="1" />
+          <SpawnItem identifier="molochbone" spawnposition="ThisInventory" count="1" probability="0.35" />
+          <SpawnItem identifier="hydroxyapatite" spawnposition="ThisInventory" count="1" probability="0.35" />
+          <SpawnItem identifier="brockite" spawnposition="ThisInventory" count="1" probability="0.35" />
+          <SpawnItem identifier="shellshield" spawnposition="ThisInventory" count="1" probability="0.0875" />
+          <SpawnItem identifier="molochmilk" spawnposition="ThisInventory" count="1" probability="0.0875" />
+        </StatusEffect>
+      </StatusEffectAction>
+      <TagAction criteria="speciesname:hammerhead_m" tag="hammerhead_m" team="None" ignoreincapacitatedcharacters="false" continueifnotargetsfound="true" />
+      <StatusEffectAction targettag="hammerhead_m">
+        <StatusEffect target="Character" disabledeltatime="true" multiplyafflictionsbymaxvitality="true">
+          <Conditional mixutineasy_looted="lte 0" />
+          <Affliction identifier="mixutineasy_looted" amount="1" />
+          <SpawnItem identifier="swimbladder" spawnposition="ThisInventory" count="1" probability="0.35" />
+          <SpawnItem identifier="alienblood" spawnposition="ThisInventory" count="1" probability="0.2625" />
+          <SpawnItem identifier="hammerheadribs" spawnposition="ThisInventory" count="1" probability="0.0875" />
+        </StatusEffect>
+      </StatusEffectAction>
+      <TagAction criteria="speciesname:hammerhead_mnamed" tag="hammerhead_mnamed" team="None" ignoreincapacitatedcharacters="false" continueifnotargetsfound="true" />
+      <StatusEffectAction targettag="hammerhead_mnamed">
+        <StatusEffect target="Character" disabledeltatime="true" multiplyafflictionsbymaxvitality="true">
+          <Conditional mixutineasy_looted="lte 0" />
+          <Affliction identifier="mixutineasy_looted" amount="1" />
+          <SpawnItem identifier="swimbladder" spawnposition="ThisInventory" count="1" probability="0.35" />
+          <SpawnItem identifier="alienblood" spawnposition="ThisInventory" count="1" probability="0.2625" />
+          <SpawnItem identifier="hammerheadribs" spawnposition="ThisInventory" count="1" probability="0.0875" />
+        </StatusEffect>
+      </StatusEffectAction>
+      <TagAction criteria="speciesname:hammerheadgold_m" tag="hammerheadgold_m" team="None" ignoreincapacitatedcharacters="false" continueifnotargetsfound="true" />
+      <StatusEffectAction targettag="hammerheadgold_m">
+        <StatusEffect target="Character" disabledeltatime="true" multiplyafflictionsbymaxvitality="true">
+          <Conditional mixutineasy_looted="lte 0" />
+          <Affliction identifier="mixutineasy_looted" amount="1" />
+          <SpawnItem identifier="swimbladder" spawnposition="ThisInventory" count="1" probability="0.35" />
+          <SpawnItem identifier="alienblood" spawnposition="ThisInventory" count="1" probability="0.2625" />
+          <SpawnItem identifier="hammerheadribs" spawnposition="ThisInventory" count="1" probability="0.0875" />
+        </StatusEffect>
+      </StatusEffectAction>
+      <TagAction criteria="speciesname:crawler_hatchling" tag="crawler_hatchling" team="None" ignoreincapacitatedcharacters="false" continueifnotargetsfound="true" />
+      <StatusEffectAction targettag="crawler_hatchling">
+        <StatusEffect target="Character" disabledeltatime="true" multiplyafflictionsbymaxvitality="true">
+          <Conditional mixutineasy_looted="lte 0" />
+          <Affliction identifier="mixutineasy_looted" amount="1" />
+          <SpawnItem identifier="alienblood" spawnposition="ThisInventory" count="1" probability="0.35" />
+          <SpawnItem identifier="crawlertorso" spawnposition="ThisInventory" count="1" probability="0.05833" />
+        </StatusEffect>
+      </StatusEffectAction>
+      <TagAction criteria="speciesname:mudraptor_hatchling" tag="mudraptor_hatchling" team="None" ignoreincapacitatedcharacters="false" continueifnotargetsfound="true" />
+      <StatusEffectAction targettag="mudraptor_hatchling">
+        <StatusEffect target="Character" disabledeltatime="true" multiplyafflictionsbymaxvitality="true">
+          <Conditional mixutineasy_looted="lte 0" />
+          <Affliction identifier="mixutineasy_looted" amount="1" />
+          <SpawnItem identifier="hydroxyapatite" spawnposition="ThisInventory" count="1" probability="0.35" />
+          <SpawnItem identifier="mudraptorshell" spawnposition="ThisInventory" count="1" probability="0.175" />
+          <SpawnItem identifier="smallmudraptoregg" spawnposition="ThisInventory" count="1" probability="0.175" />
+        </StatusEffect>
+      </StatusEffectAction>
+      <TagAction criteria="speciesname:mudraptor_passive" tag="mudraptor_passive" team="None" ignoreincapacitatedcharacters="false" continueifnotargetsfound="true" />
+      <StatusEffectAction targettag="mudraptor_passive">
+        <StatusEffect target="Character" disabledeltatime="true" multiplyafflictionsbymaxvitality="true">
+          <Conditional mixutineasy_looted="lte 0" />
+          <Affliction identifier="mixutineasy_looted" amount="1" />
+          <SpawnItem identifier="hydroxyapatite" spawnposition="ThisInventory" count="1" probability="0.35" />
+          <SpawnItem identifier="diversremains" spawnposition="ThisInventory" count="1" probability="0.07955" />
+          <SpawnItem identifier="mudraptorexhausttubes" spawnposition="ThisInventory" count="1" probability="0.07955" />
+          <SpawnItem identifier="mudraptorshell" spawnposition="ThisInventory" count="1" probability="0.02386" />
+          <SpawnItem identifier="smallmudraptoregg" spawnposition="ThisInventory" count="1" probability="0.02386" />
+        </StatusEffect>
+      </StatusEffectAction>
+      <TagAction criteria="speciesname:mudraptor_veteran" tag="mudraptor_veteran" team="None" ignoreincapacitatedcharacters="false" continueifnotargetsfound="true" />
+      <StatusEffectAction targettag="mudraptor_veteran">
+        <StatusEffect target="Character" disabledeltatime="true" multiplyafflictionsbymaxvitality="true">
+          <Conditional mixutineasy_looted="lte 0" />
+          <Affliction identifier="mixutineasy_looted" amount="1" />
+          <SpawnItem identifier="hydroxyapatite" spawnposition="ThisInventory" count="1" probability="0.35" />
+          <SpawnItem identifier="diversremains" spawnposition="ThisInventory" count="1" probability="0.07955" />
+          <SpawnItem identifier="mudraptorexhausttubes" spawnposition="ThisInventory" count="1" probability="0.07955" />
+          <SpawnItem identifier="mudraptorshell" spawnposition="ThisInventory" count="1" probability="0.02386" />
+          <SpawnItem identifier="smallmudraptoregg" spawnposition="ThisInventory" count="1" probability="0.02386" />
+        </StatusEffect>
+      </StatusEffectAction>
+      <TagAction criteria="speciesname:tigerthresher_hatchling" tag="tigerthresher_hatchling" team="None" ignoreincapacitatedcharacters="false" continueifnotargetsfound="true" />
+      <StatusEffectAction targettag="tigerthresher_hatchling">
+        <StatusEffect target="Character" disabledeltatime="true" multiplyafflictionsbymaxvitality="true">
+          <Conditional mixutineasy_looted="lte 0" />
+          <Affliction identifier="mixutineasy_looted" amount="1" />
+          <SpawnItem identifier="alienblood" spawnposition="ThisInventory" count="1" probability="0.35" />
+          <SpawnItem identifier="diversremains" spawnposition="ThisInventory" count="1" probability="0.175" />
+          <SpawnItem identifier="tigerthresherbreastfillet" spawnposition="ThisInventory" count="1" probability="0.175" />
+        </StatusEffect>
+      </StatusEffectAction>
+      <TagAction criteria="speciesname:doomworm" tag="doomworm" team="None" ignoreincapacitatedcharacters="false" continueifnotargetsfound="true" />
+      <StatusEffectAction targettag="doomworm">
+        <StatusEffect target="Character" disabledeltatime="true" multiplyafflictionsbymaxvitality="true">
+          <Conditional mixutineasy_looted="lte 0" />
+          <Affliction identifier="mixutineasy_looted" amount="1" />
+          <SpawnItem identifier="endwormshell" spawnposition="ThisInventory" count="1" probability="0.35" />
+          <SpawnItem identifier="scrap" spawnposition="ThisInventory" count="1" probability="0.08333" />
+          <SpawnItem identifier="endwormparasites" spawnposition="ThisInventory" count="1" probability="0.08333" />
+        </StatusEffect>
+      </StatusEffectAction>
+      <TagAction criteria="speciesname:cyborgworm" tag="cyborgworm" team="None" ignoreincapacitatedcharacters="false" continueifnotargetsfound="true" />
+      <StatusEffectAction targettag="cyborgworm">
+        <StatusEffect target="Character" disabledeltatime="true" multiplyafflictionsbymaxvitality="true">
+          <Conditional mixutineasy_looted="lte 0" />
+          <Affliction identifier="mixutineasy_looted" amount="1" />
+          <SpawnItem identifier="endwormshell" spawnposition="ThisInventory" count="1" probability="0.35" />
+          <SpawnItem identifier="alienpowercell" spawnposition="ThisInventory" count="1" probability="0.35" />
+          <SpawnItem identifier="physicorium" spawnposition="ThisInventory" count="1" probability="0.35" />
+          <SpawnItem identifier="fulgurium" spawnposition="ThisInventory" count="1" probability="0.35" />
+        </StatusEffect>
+      </StatusEffectAction>
+      <TagAction criteria="speciesname:crawlerbroodmother_m" tag="crawlerbroodmother_m" team="None" ignoreincapacitatedcharacters="false" continueifnotargetsfound="true" />
+      <StatusEffectAction targettag="crawlerbroodmother_m">
+        <StatusEffect target="Character" disabledeltatime="true" multiplyafflictionsbymaxvitality="true">
+          <Conditional mixutineasy_looted="lte 0" />
+          <Affliction identifier="mixutineasy_looted" amount="1" />
+          <SpawnItem identifier="alienblood" spawnposition="ThisInventory" count="1" probability="0.35" />
+          <SpawnItem identifier="smallcrawleregg" spawnposition="ThisInventory" count="1" probability="0.35" />
+          <SpawnItem identifier="swimbladder" spawnposition="ThisInventory" count="1" probability="0.35" />
+        </StatusEffect>
+      </StatusEffectAction>
+      <WaitAction time="2" />
+      <GoTo name="again" />
+    </ScriptedEvent>
+  </EventPrefabs>
+  <EventSet identifier="mixutineasy_mission" selectalways="true" additive="true" commonness="0.0001" chooserandom="false" allowatstart="true" ignorecooldown="true" ignoreintensity="true" triggereventcooldown="false" delaywhencrewaway="false" leveltype="LocationConnection" campaign="false">
+    <ScriptedEvent identifier="mixutineasy_crewevent" />
+    <ScriptedEvent identifier="mixutineasy_creatureevent" />
+  </EventSet>
+  <EventSet identifier="mixutineasy_travel" selectalways="true" additive="true" commonness="0.0001" chooserandom="false" allowatstart="true" ignorecooldown="true" ignoreintensity="true" triggereventcooldown="false" delaywhencrewaway="false" leveltype="LocationConnection" campaign="true">
+    <ScriptedEvent identifier="mixutineasy_crewevent" />
+    <ScriptedEvent identifier="mixutineasy_creatureevent" />
+    <ScriptedEvent identifier="mixutineasy_moneyevent" />
+  </EventSet>
+  <EventSet identifier="mixutineasy_outpost" selectalways="true" additive="true" commonness="0.0001" chooserandom="false" allowatstart="true" ignorecooldown="true" ignoreintensity="true" triggereventcooldown="false" delaywhencrewaway="false" leveltype="Outpost" campaign="true">
+    <ScriptedEvent identifier="mixutineasy_crewevent" />
+    <ScriptedEvent identifier="mixutineasy_creatureevent" />
+    <ScriptedEvent identifier="mixutineasy_moneyevent" />
+  </EventSet>
+  <EventSet identifier="mixutineasy_firsttravel" selectalways="true" additive="true" commonness="0.0001" chooserandom="false" allowatstart="true" ignorecooldown="true" ignoreintensity="true" triggereventcooldown="false" delaywhencrewaway="false" leveltype="LocationConnection" campaign="true" forceatdiscoverednr="0" campaigntutorialonly="true">
+    <ScriptedEvent identifier="mixutineasy_crewevent" />
+    <ScriptedEvent identifier="mixutineasy_creatureevent" />
+    <ScriptedEvent identifier="mixutineasy_moneyevent" />
+  </EventSet>
+  <EventSet identifier="mixutineasy_secondoutpost" selectalways="true" additive="true" commonness="0.0001" chooserandom="false" allowatstart="true" ignorecooldown="true" ignoreintensity="true" triggereventcooldown="false" delaywhencrewaway="false" leveltype="Outpost" campaign="true" forceatvisitednr="1" campaigntutorialonly="true">
+    <ScriptedEvent identifier="mixutineasy_crewevent" />
+    <ScriptedEvent identifier="mixutineasy_creatureevent" />
+    <ScriptedEvent identifier="mixutineasy_moneyevent" />
+  </EventSet>
+</Randomevents>

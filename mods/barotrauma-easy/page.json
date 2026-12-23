@@ -1,0 +1,41 @@
+{
+  "headline": "What's different",
+  "intro": "Barotrauma is hard on small crews. This mod gives you more health, money, supplies and loot on any difficulty, alone or with friends.",
+  "source": "https://github.com/mixutin/mixutin-workshop/tree/main/mods/barotrauma-easy",
+  "shots": [],
+  "features": [
+    {
+      "title": "Tougher crew",
+      "text": "50% more health, wounds that slowly heal, better medicine and twice as long before you run out of breath."
+    },
+    {
+      "title": "More money",
+      "text": "Missions pay 50% more, shops are 20% cheaper and pay 30% more, and every campaign gets 8,000 extra once."
+    },
+    {
+      "title": "A fuller sub",
+      "text": "New campaigns start with about twice the supplies."
+    },
+    {
+      "title": "Better loot",
+      "text": "Creatures and containers in wrecks, ruins and other wild places hold around 60% more, with a better chance for rare things."
+    },
+    {
+      "title": "Easy with friends",
+      "text": "Only the host installs it. Friends get asked to download it when they join."
+    },
+    {
+      "title": "No game files changed",
+      "text": "It's a normal Barotrauma mod. Turn it off in the game's Mods menu whenever you like."
+    }
+  ],
+  "limits": [
+    "After installing, turn it on in the game under Mods.",
+    "You get the normal strength. A lighter and a stronger one are in the readme.",
+    "Made for game version 1.15.41.0. A big game update may need a new version of the mod.",
+    "Starting supplies only change in new campaigns.",
+    "Oxygen tanks last as long as before.",
+    "Tested in short single-player and server rounds, not yet in a long campaign."
+  ],
+  "notes": "First version. More health, healing, money, supplies and loot."
+}

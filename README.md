@@ -8,7 +8,7 @@ My game mods, the Windows app that installs them, and the site at [0x11a.org](ht
 
 | Folder | What it is |
 |---|---|
-| [`mods/`](mods) | The mods: [4 Players](mods/lsw-4-players) for LEGO Star Wars: The Complete Saga, and [Couch Co-op](mods/dmc3-couch-co-op) and [Baby Mode](mods/dmc-baby-mode) for Devil May Cry HD Collection |
+| [`mods/`](mods) | The mods: [4 Players](mods/lsw-4-players) for LEGO Star Wars: The Complete Saga, and [Couch Co-op](mods/dmc3-couch-co-op) and [Baby Mode](mods/dmc-baby-mode) for Devil May Cry HD Collection, and [Easier Barotrauma](mods/barotrauma-easy) |
 | [`app/`](app) | The mod manager. C# and WPF, one exe, nothing else to install on Windows 10 and 11 |
 | [`site/`](site) | The website and download server. A Cloudflare Worker with D1 and R2 |
 | [`tools/`](tools) | `publish.mjs`, which puts a mod, the app or [Pulsar](https://github.com/mixutin/pulsar) on the site, and `mirror.mjs`, which copies the programs in `site/src/mirror-files.ts` from their official pages |

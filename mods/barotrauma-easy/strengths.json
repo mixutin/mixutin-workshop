@@ -1,0 +1,20 @@
+{
+  "light": {
+    "label": "A little easier",
+    "health": 0.25, "medicine": 0.25, "heal_per_second": 0.05, "debuffs_fade": 0.15, "breath": 0.5,
+    "mission_money": 0.25, "sell": 0.15, "shop_discount": 0.10, "shipyard_discount": 0.10,
+    "start_money": 4000, "supplies": 1.5, "loot": 0.35, "creature_loot": 0.35, "rare_boost": 1.5
+  },
+  "normal": {
+    "label": "Clearly easier",
+    "health": 0.5, "medicine": 0.5, "heal_per_second": 0.1, "debuffs_fade": 0.25, "breath": 1.0,
+    "mission_money": 0.5, "sell": 0.3, "shop_discount": 0.20, "shipyard_discount": 0.20,
+    "start_money": 8000, "supplies": 2, "loot": 0.6, "creature_loot": 0.6, "rare_boost": 2
+  },
+  "big": {
+    "label": "Very easy",
+    "health": 1.0, "medicine": 1.0, "heal_per_second": 0.25, "debuffs_fade": 0.4, "breath": 2.0,
+    "mission_money": 1.0, "sell": 0.35, "shop_discount": 0.30, "shipyard_discount": 0.30,
+    "start_money": 16000, "supplies": 3, "loot": 1.2, "creature_loot": 1.2, "rare_boost": 3
+  }
+}

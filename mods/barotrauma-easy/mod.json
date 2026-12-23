@@ -1,0 +1,17 @@
+{
+  "format": 1,
+  "id": "barotrauma-easy",
+  "name": "Easier Barotrauma",
+  "version": "1.0.0",
+  "author": "Mixutin",
+  "summary": "More health, money, supplies and loot, on every difficulty.",
+  "game": { "name": "Barotrauma", "steamAppId": 602960, "exe": "Barotrauma.exe" },
+  "files": [
+    { "path": "LocalMods/Easier Barotrauma/filelist.xml", "marker": "Easier Barotrauma" },
+    { "path": "LocalMods/Easier Barotrauma/crew.xml", "marker": "mixutineasy_crew" },
+    { "path": "LocalMods/Easier Barotrauma/events.xml", "marker": "mixutineasy_crewevent" },
+    { "path": "LocalMods/Easier Barotrauma/loot.xml", "marker": "mixutineasy_loot" },
+    { "path": "LocalMods/Easier Barotrauma/startitems.xml", "marker": "Easier Barotrauma" }
+  ],
+  "leftovers": []
+}
