@@ -6,9 +6,13 @@ Two to four players in the normal missions, on one shared camera or in split scr
 
 ## Set it up
 
-1. Get the older version through your own Steam account. Press Win+R, enter `steam://open/console`, and in the console that opens in Steam enter `download_depot 631510 631511 7469687047717691926`. It's about 13 GB, and Steam says where it put it when it's done (`steamapps\content\app_631510\depot_631511`).
+**With the app:** the [Mixutin Workshop app](https://0x11a.org/app), version 1.1.0 or newer, takes you through all of this: it helps you get the older version, gets Crimson's files, copies your saves, installs the mod and asks how you want to play.
+
+**By hand:**
+
+1. Get the older version through your own Steam account. Press Win+R, enter `steam://open/console`, and in the console that opens in Steam enter `download_depot 631510 631511 7469687047717691926`. It's about 12 GB, and Steam says where it put it when it's done (`steamapps\content\app_631510\depot_631511`).
 2. Download `Crimson-0.5a-pack.rar` from [Crimson's own release page](https://github.com/berthrage/DMC3-Crimson/releases/tag/V0.5a). From it, copy these into the older game's folder: the `Crimson` folder, `SDL2.dll`, `SDL2_mixer.dll`, `libmpg123-0.dll`, and the `.pac` files in `data\dmc3\GData.afs` whose names start with `new` or `demo_`. Leave the rest, including its patcher.
-3. Copy this mod's `xinput9_1_0.dll`, `Crimson.dll`, `dmc3coop.ini` and `play.cmd` into the same folder.
+3. Copy this mod's `xinput9_1_0.dll`, `Crimson.dll`, `dmc3coop.ini` and `play.cmd` into the same folder. They're in the `files` folder of the zip.
 4. Back up your saves, have Steam running, and start the game with `play.cmd`. Pick Devil May Cry 3.
 
 ## Play
@@ -58,7 +62,7 @@ What changed in each version is in [the changelog](https://github.com/mixutin/mi
 
 ## Uninstall
 
-Delete the older game's folder, or just the files you copied in steps 2 and 3. No original game file is changed. Saves are kept by Steam and shared with your normal game.
+Press Remove in the app. If you did it by hand, delete the files you copied in steps 2 and 3. You can also delete the older game's whole folder. No original game file is changed. Saves are kept by Steam and shared with your normal game.
 
 ## Credits
 

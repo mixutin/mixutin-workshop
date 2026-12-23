@@ -20,6 +20,9 @@ My game mods, the Windows app that installs them, and the site at [0x11a.org](ht
 - If something fails halfway, everything goes back to how it was. If the PC loses power, the next start cleans up.
 - A file that something else changed later is left alone, and the app says so.
 - It never changes a game that is running.
+- A mod for an older copy of a game goes into that copy, never into your normal game.
+- Steam downloads the older copy itself. The app gives you the command to paste and checks the result. It never sees your Steam sign-in and never controls Steam.
+- Files from someone else's mod come from its own GitHub page, or from you. The app checks them and only takes out the ones the mod needs.
 
 ## Build
 
@@ -42,9 +45,26 @@ npm run dev
 
 Load the test news with `npx wrangler d1 execute DB --local --file test/news.sql`. With the site running on port 8787, `npm test` checks it. Set `MIXUTIN_SERVER=http://127.0.0.1:8787` and `MIXUTIN_DATA=<an empty folder>` to run the app against it.
 
+To try mods that need steps first without the real game, run `node app\test\stand-in.mjs <an empty folder>`. It makes a small Steam folder with stand-in games, serves the mods in `mods/*/build` on port 8790 and stays on. `app\test\guided.ps1 -Root <that folder> -Server http://127.0.0.1:8790` then goes through Baby Mode and Couch Co-op in the real window, and `app\test\ui.ps1` does the same for 4 Players. They use Windows' accessibility tools, not your mouse, and never open Steam.
+
 ## Add a mod
 
 Make a folder in `mods/` with a `mod.json` (what the app needs), a `page.json` (what the site shows) and the files. The card gets the game's own art from Steam, unless `page.json` names a `cover` in `site/public/shots`. Then run `node tools\publish.mjs <id>`. A published version can't be changed, so raise the version number for every release.
+
+In `settings`, a group with `"setup": true` is asked right after installing. The rest is on the mod's page. A field can have `labels` for its `options`, and `need` hides it until another setting is high enough, such as player 4's name.
+
+A mod that needs something first uses `"format": 2` in `mod.json`. App 1.0 doesn't see those mods, 1.1 and newer do. [Couch Co-op](mods/dmc3-couch-co-op/mod.json) uses all of it:
+
+| Field | What the app does |
+|---|---|
+| `game.copy` | Asks for an older copy of the game through Steam's console: its `depot` and `manifest`, how many `files` and bytes, and the hashes in `check` that prove it's complete and the right one |
+| `pack` | Gets an archive from another mod's GitHub release, or takes the one you downloaded. `url`, `size` and `sha256` must match. `take` lists the files to use, and `files`, `room` and `contents` say what comes out |
+| `made` | Files the mod writes while you play. They're put aside while it's off, and deleted when it's removed |
+| `saves` | Offers to copy the game's saves first |
+| `controllers` | Shows the connected controllers in player order, and DS4Windows for PlayStation ones |
+| `guide` | Short tips after the setup and on the mod's page. Works in format 1 too |
+
+That's the whole list. A manifest can't contain commands or scripts, and a wrong one is refused by both `publish.mjs` and the app.
 
 Blog posts are Markdown files in `site/posts`, listed in `site/src/blog.ts`. Projects are in `site/src/projects.ts` and skills in `site/src/skills.ts`. After a change there, run `npx wrangler deploy` in `site`.
 

@@ -1,33 +1,71 @@
 {
-  "format": 1,
+  "format": 2,
   "id": "dmc3-couch-co-op",
   "name": "Couch Co-op",
   "version": "1.1.1",
   "author": "Mixutin",
   "summary": "Two to four players in Devil May Cry 3, on a shared camera or split screen, each with their own look.",
-  "game": { "name": "Devil May Cry HD Collection", "steamAppId": 631510, "exe": "dmc3.exe" },
+  "game": { "name": "Devil May Cry HD Collection", "steamAppId": 631510, "exe": "dmc3.exe", "copy": {
+    "name": "Devil May Cry 3, 2018 version", "depot": 631511, "manifest": "7469687047717691926", "files": 267, "size": 12125332761,
+    "check": [
+      { "path": "dmc3.exe", "size": 6356432, "sha256": "4ae4bb5c83c19a649fc60edc5ca40e7f3ceee6337e4e4275025bfa9caa40c0a0" },
+      { "path": "steam_api64.dll", "size": 249120, "sha256": "2197363bfcf05fbdee84afd7dec6d58721587cb3dbf57c0f02b38e82c5cb5d41" },
+      { "path": "fmod64.dll", "size": 1703424, "sha256": "2ccab4fbecf8bb1a988b16ea279b2318db0afa6dc2ba00491da585e72ee9b3e9" },
+      { "path": "fmodstudio64.dll", "size": 1853952, "sha256": "3f3e57b5fdab84854b7dc6c6da85e97cf1674a8c35f6b0dd3fec509c552686c0" },
+      { "path": "data/dmc3/dmc3-0.nbz", "size": 960358951, "sha256": "2c2302cef5251d9a2499be728d81427e9689d0b9c3ceaeef10d9786260fd13df" }
+    ]
+  } },
+  "pack": {
+    "name": "DMC3 Crimson V0.5a", "by": "Berthrage and the C-Team",
+    "url": "https://github.com/berthrage/DMC3-Crimson/releases/download/V0.5a/Crimson-0.5a-pack.rar", "size": 400161825, "sha256": "11208c56a33d08d936fa00efc23253f3ad211bca400df18bbaa2e8ea874470bd",
+    "take": ["Crimson/", "SDL2.dll", "SDL2_mixer.dll", "libmpg123-0.dll", "data/dmc3/GData.afs/new*.pac", "data/dmc3/GData.afs/demo_*.pac"],
+    "files": 813, "room": 365473905, "contents": "40a4958ec0c04d07cb4924b6068ab30062cda6385e8760f9f20d57de55cac8c8"
+  },
+  "made": ["Crimson/configs/CrimsonConfig.json", "Crimson/configs/CrimsonConfigGameplay.json", "Crimson/configs/CrimsonExp.json", "data/dmc3/GData.afs/*.pac"],
+  "saves": true,
+  "controllers": true,
+  "guide": [
+    { "title": "Start", "text": "Have Steam open, press Play here and choose Devil May Cry 3. Everyone uses their own controller." },
+    { "title": "While you play", "text": "Hold BACK (View) to change your look. Player 1 can also change the number of players there, and switch between shared camera and split screen." },
+    { "title": "Someone's down", "text": "Stand next to them and hold B until the ring is full. The mission only ends when everyone is down." },
+    { "title": "Your saves", "text": "They are the same as in your normal game, so you can go on where you were." }
+  ],
   "files": [
     { "path": "xinput9_1_0.dll", "marker": "dmc3coop" },
     { "path": "Crimson.dll", "marker": "dmc3coop" },
     { "path": "play.cmd", "marker": "dmc3.exe" },
     { "path": "dmc3coop.ini", "keep": true, "marker": "[coop]" }
   ],
-  "leftovers": ["dmc3coop.log"],
+  "leftovers": ["dmc3coop.log", "logs/Crimson.txt"],
   "settings": {
     "file": "dmc3coop.ini",
     "groups": [
-      { "title": "Players", "help": "Player 1 can also change this in the game: hold BACK (View).", "fields": [
+      { "title": "Players", "setup": true, "help": "Player 1 can also change this in the game: hold BACK (View).", "fields": [
         { "type": "choice", "section": "coop", "key": "players", "label": "How many", "default": "2", "options": ["2", "3", "4"] }
       ] },
-      { "title": "Names over heads", "fields": [
-        { "type": "text", "section": "names", "key": "p1", "label": "Player 1", "default": "P1", "max": 16, "color": "#4C8DFF" },
-        { "type": "text", "section": "names", "key": "p2", "label": "Player 2", "default": "P2", "max": 16, "color": "#3CC65A" },
-        { "type": "text", "section": "names", "key": "p3", "label": "Player 3", "default": "P3", "max": 16, "color": "#FF5A45" },
-        { "type": "text", "section": "names", "key": "p4", "label": "Player 4", "default": "P4", "max": 16, "color": "#FFCF3A" }
+      { "title": "Names", "setup": true, "help": "They float over your heads in the game.", "fields": [
+        { "type": "text", "section": "names", "key": "p1", "label": "Player 1", "default": "P1", "max": 16, "color": "colors.p1" },
+        { "type": "text", "section": "names", "key": "p2", "label": "Player 2", "default": "P2", "max": 16, "color": "colors.p2" },
+        { "type": "text", "section": "names", "key": "p3", "label": "Player 3", "default": "P3", "max": 16, "color": "colors.p3", "need": { "section": "coop", "key": "players", "min": 3 } },
+        { "type": "text", "section": "names", "key": "p4", "label": "Player 4", "default": "P4", "max": 16, "color": "colors.p4", "need": { "section": "coop", "key": "players", "min": 4 } }
       ] },
-      { "title": "Camera and reviving", "help": "Player 1 can also turn split screen on and off in the game: hold BACK (View).", "fields": [
-        { "type": "choice", "section": "camera", "key": "split_screen", "label": "Split screen (0 = shared camera, 1 = split screen)", "default": "0", "options": ["0", "1"] },
-        { "type": "choice", "section": "camera", "key": "bring_back", "label": "Seconds off screen before you're brought back (0 = never, shared camera only)", "default": "4", "options": ["0", "2", "4", "6", "10"] },
+      { "title": "Colours", "setup": true, "help": "For your name, health bar and marker.", "fields": [
+        { "type": "color", "section": "colors", "key": "p1", "label": "Player 1", "default": "#4C8DFF", "options": ["#4C8DFF", "#3CC65A", "#FF5A45", "#FFCF3A", "#B06CFF", "#FF7AC8", "#35D6D0", "#F2F2F2"], "labels": ["Blue", "Green", "Red", "Yellow", "Purple", "Pink", "Turquoise", "White"] },
+        { "type": "color", "section": "colors", "key": "p2", "label": "Player 2", "default": "#3CC65A", "options": ["#4C8DFF", "#3CC65A", "#FF5A45", "#FFCF3A", "#B06CFF", "#FF7AC8", "#35D6D0", "#F2F2F2"], "labels": ["Blue", "Green", "Red", "Yellow", "Purple", "Pink", "Turquoise", "White"] },
+        { "type": "color", "section": "colors", "key": "p3", "label": "Player 3", "default": "#FF5A45", "options": ["#4C8DFF", "#3CC65A", "#FF5A45", "#FFCF3A", "#B06CFF", "#FF7AC8", "#35D6D0", "#F2F2F2"], "labels": ["Blue", "Green", "Red", "Yellow", "Purple", "Pink", "Turquoise", "White"], "need": { "section": "coop", "key": "players", "min": 3 } },
+        { "type": "color", "section": "colors", "key": "p4", "label": "Player 4", "default": "#FFCF3A", "options": ["#4C8DFF", "#3CC65A", "#FF5A45", "#FFCF3A", "#B06CFF", "#FF7AC8", "#35D6D0", "#F2F2F2"], "labels": ["Blue", "Green", "Red", "Yellow", "Purple", "Pink", "Turquoise", "White"], "need": { "section": "coop", "key": "players", "min": 4 } }
+      ] },
+      { "title": "Looks", "setup": true, "help": "You can also change yours in the game: hold BACK (View). Looks you add to the skins folder show up there.", "fields": [
+        { "type": "choice", "section": "skins", "key": "p1", "label": "Player 1", "default": "game:dmc3", "options": ["game:dmc3", "game:dmc1", "game:coatless", "game:sparda", "game:torn", "game:dmc1coatless"], "labels": ["Dante", "DMC1 Dante", "No coat", "Sparda", "Torn coat", "DMC1, no coat"] },
+        { "type": "choice", "section": "skins", "key": "p2", "label": "Player 2", "default": "game:dmc1", "options": ["game:dmc3", "game:dmc1", "game:coatless", "game:sparda", "game:torn", "game:dmc1coatless"], "labels": ["Dante", "DMC1 Dante", "No coat", "Sparda", "Torn coat", "DMC1, no coat"] },
+        { "type": "choice", "section": "skins", "key": "p3", "label": "Player 3", "default": "game:coatless", "options": ["game:dmc3", "game:dmc1", "game:coatless", "game:sparda", "game:torn", "game:dmc1coatless"], "labels": ["Dante", "DMC1 Dante", "No coat", "Sparda", "Torn coat", "DMC1, no coat"], "need": { "section": "coop", "key": "players", "min": 3 } },
+        { "type": "choice", "section": "skins", "key": "p4", "label": "Player 4", "default": "game:sparda", "options": ["game:dmc3", "game:dmc1", "game:coatless", "game:sparda", "game:torn", "game:dmc1coatless"], "labels": ["Dante", "DMC1 Dante", "No coat", "Sparda", "Torn coat", "DMC1, no coat"], "need": { "section": "coop", "key": "players", "min": 4 } }
+      ] },
+      { "title": "Camera", "setup": true, "help": "Split screen gives everyone their own camera, but needs a faster PC. Player 1 can switch it in the game: hold BACK (View).", "fields": [
+        { "type": "choice", "section": "camera", "key": "split_screen", "label": "How you see the game", "default": "0", "options": ["0", "1"], "labels": ["Shared camera", "Split screen"] },
+        { "type": "choice", "section": "camera", "key": "bring_back", "label": "With the shared camera, bring a player back after this many seconds off screen", "default": "4", "options": ["0", "2", "4", "6", "10"], "labels": ["Never", "2", "4", "6", "10"] }
+      ] },
+      { "title": "Reviving", "fields": [
         { "type": "choice", "section": "revive", "key": "seconds", "label": "Seconds to hold B to revive", "default": "3", "options": ["1", "2", "3", "5"] },
         { "type": "choice", "section": "revive", "key": "health", "label": "Health after a revive (%)", "default": "40", "options": ["20", "40", "60", "100"] }
       ] },

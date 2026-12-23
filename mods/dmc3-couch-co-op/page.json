@@ -1,5 +1,4 @@
 {
-  "manual": true,
   "headline": "What's different",
   "intro": "Devil May Cry 3 is a one-player game. This mod puts two to four of you in the normal missions together, on a shared camera or split screen, built on the DMC3 Crimson mod.",
   "source": "https://github.com/mixutin/mixutin-workshop/tree/main/mods/dmc3-couch-co-op",
@@ -56,8 +55,7 @@
     }
   ],
   "limits": [
-    "The Workshop app can't install this one yet. You copy the files yourself.",
-    "Needs the 2018 version of the game, which you download through your own Steam account (about 13 GB), and files from DMC3 Crimson's own download. The readme has the steps.",
+    "Needs the 2018 version of the game, which you download through your own Steam account (about 12 GB), and files from DMC3 Crimson's own download (400 MB). The app takes you through it step by step, and checks every file.",
     "Devil May Cry 3 only, not 1 or 2.",
     "Mostly tested with simulated controllers, and with six of the bosses. 1.1.0 got a short try with two real PS5 controllers, 1.1.1 hasn't yet. If something acts up with yours, please open an issue on GitHub.",
     "Community looks haven't been tested yet, only the game's own outfits and one file loaded from the skins folder.",

@@ -2,7 +2,7 @@
   "format": 1,
   "id": "dmc-baby-mode",
   "name": "Baby Mode",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "author": "Mixutin",
   "summary": "Press one button and get full combos, on any difficulty, in all three games.",
   "game": {
@@ -24,12 +24,27 @@
   "leftovers": [
     "babymode.log"
   ],
+  "guide": [
+    {
+      "title": "One button",
+      "text": "Tap, mash or hold your melee attack: Y on an Xbox controller, Triangle on a PlayStation one, or whatever you set in the game. Your character does the whole combo. You still move, jump and dodge yourself."
+    },
+    {
+      "title": "On and off while you play",
+      "text": "Press {baby.key} on the keyboard, or both sticks in on a controller. The game shows BABY MODE ON or OFF. Off is the normal game."
+    },
+    {
+      "title": "In which games",
+      "text": "It works in Devil May Cry 1, 2 and 3. Under Games you choose which ones start with it on. In the others you can still switch it on while you play."
+    }
+  ],
   "settings": {
     "file": "babymode.ini",
     "groups": [
       {
         "title": "Baby mode",
-        "help": "You can also switch it in the game with F8, or by pressing both sticks in.",
+        "setup": true,
+        "help": "You can also switch it on and off while you play.",
         "fields": [
           {
             "type": "toggle",
@@ -56,6 +71,7 @@
       },
       {
         "title": "On and off",
+        "setup": true,
         "fields": [
           {
             "type": "key",
@@ -75,6 +91,8 @@
       },
       {
         "title": "Games",
+        "setup": true,
+        "help": "Which ones start with it on.",
         "fields": [
           {
             "type": "toggle",

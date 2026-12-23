@@ -12,9 +12,13 @@ The AI news is made from public news feeds. Nothing about visitors goes to the A
 
 ## The app and the mods
 
-The app contacts only 0x11a.org, to get the list of mods, pictures and downloads. It sends its version number with that. The site sees which mod or picture the app asks for, but I don't record who asked. The app doesn't send your name, your files or a list of your games. My mods don't send anything anywhere.
+The app contacts 0x11a.org, to get the list of mods, pictures and downloads. It sends its version number with that. The site sees which mod or picture the app asks for, but I don't record who asked. The app doesn't send your name, your files or a list of your games. My mods don't send anything anywhere.
 
-Your settings, game folders and installed mods are kept on your PC, in `%LOCALAPPDATA%\MixutinWorkshop`. The app also adds a Windows registry entry, so that the install buttons on the site can open it. **Deleting it:** remove your mods in the app, then delete the app and that folder. The registry entry only holds the app's location, and you can delete it too: `HKEY_CURRENT_USER\Software\Classes\mixutinworkshop`.
+Some mods need files from someone else's mod. When you press Download on that step, the app gets them from that mod's page on **GitHub**, which then sees your IP address and the app's name and version. See [GitHub's privacy statement](https://docs.github.com/site-policy/privacy-policies/github-privacy-statement). If you download the file yourself, the app doesn't contact GitHub.
+
+To find a game, the app reads Steam's list of installed games on your PC. For an older copy of a game it also reads what Steam's console wrote about that download. It never sees your Steam sign-in, and none of this leaves your PC.
+
+Your settings, game folders and installed mods are kept on your PC, in `%LOCALAPPDATA%\MixutinWorkshop`. So are copies of your saves, if you ask the app to make them. The app also adds a Windows registry entry, so that the install buttons on the site can open it. **Deleting it:** remove your mods in the app, then delete the app and that folder. If you made copies of your saves, move the ones you want to keep first. The registry entry only holds the app's location, and you can delete it too: `HKEY_CURRENT_USER\Software\Classes\mixutinworkshop`.
 
 ## Pulsar
 

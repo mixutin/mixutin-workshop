@@ -41,10 +41,11 @@ if (id === "app") {
 } else {
   const dir = join(root, "mods", id), manifest = json(join(dir, "mod.json")), page = json(join(dir, "page.json"));
   if (manifest.id !== id) throw new Error(`mod.json says the id is ${manifest.id}`);
+  if (manifest.format === 1 && (manifest.game.copy || manifest.pack || manifest.made || manifest.saves)) throw new Error("copy, pack, made and saves need format 2 in mod.json");
   const file = (p) => { for (const d of ["build", "."]) try { return readFileSync(join(dir, d, p)); } catch { /* try the next place */ } throw new Error(`${p} is missing. Build the mod first.`); };
   ({ version } = manifest); notes = page.notes; name = `mods/${id}/${id}-${version}.zip`;
   const text = (p) => ({ name: `${p.replace(/\.md$/, "")}.txt`, data: readFileSync(join(dir, p)) });
-  bytes = page.manual ? zip([...manifest.files.map((f) => ({ name: f.path, data: file(f.path) })), text("README.md"), text("LICENSE")]) : zip([{ name: "mod.json", data: Buffer.from(JSON.stringify(manifest)) }, ...manifest.files.map((f) => ({ name: `files/${f.path}`, data: file(f.path) }))]);
+  bytes = page.manual ? zip([...manifest.files.map((f) => ({ name: f.path, data: file(f.path) })), text("README.md"), text("LICENSE")]) : zip([{ name: "mod.json", data: Buffer.from(JSON.stringify(manifest)) }, ...manifest.files.map((f) => ({ name: `files/${f.path}`, data: file(f.path) })), ...(manifest.format > 1 ? [text("README.md"), text("LICENSE")] : [])]);
   sql = `INSERT INTO mods (id, manifest, page) VALUES (${quote(id)}, ${quote(JSON.stringify(manifest))}, ${quote(JSON.stringify(page))}) ON CONFLICT (id) DO UPDATE SET manifest = excluded.manifest, page = excluded.page;\n`;
 }
 if (!/^\d{1,3}\.\d{1,3}\.\d{1,3}$/.test(version)) throw new Error("The version must look like 1.2.3");

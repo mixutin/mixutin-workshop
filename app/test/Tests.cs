@@ -11,7 +11,7 @@ using System.Threading.Tasks;
 using System.Web.Script.Serialization;
 using MixutinWorkshop;
 
-static class Tests {
+static partial class Tests {
   static string root; static int n, bad; static readonly JavaScriptSerializer json = new JavaScriptSerializer(); static readonly Dictionary<string, byte[]> web = new Dictionary<string, byte[]>(); static string server;
   const string Ini0 = "[players]\r\ncount=4\r\n\r\n[names]\r\np1=P1\r\np2=P2\r\n";
   static void Ok(bool c, string what) { if (!c) throw new Exception(what); }
@@ -37,8 +37,8 @@ static class Tests {
 
   static int Main() {
     root = Path.Combine(Path.GetTempPath(), "mixutin-tests-" + Guid.NewGuid().ToString("N")); Directory.CreateDirectory(root); var http = new HttpListener(); server = "http://127.0.0.1:" + new Random().Next(20000, 60000); http.Prefixes.Add(server + "/"); http.Start();
-    new Thread(() => { while (http.IsListening) try { var c = http.GetContext(); byte[] b; if (web.TryGetValue(c.Request.Url.AbsolutePath, out b) && b == null) { c.Response.ContentLength64 = 1000; c.Response.OutputStream.Write(new byte[10], 0, 10); c.Response.OutputStream.Flush(); continue; } if (b != null) c.Response.OutputStream.Write(b, 0, b.Length); else c.Response.StatusCode = 404; c.Response.Close(); } catch (Exception) { } }) { IsBackground = true }.Start();
-    try { All(); } finally { http.Stop(); Directory.Delete(root, true); }
+    new Thread(() => { while (http.IsListening) try { var c = http.GetContext(); byte[] b; Func<HttpListenerContext, bool> own; if (special.TryGetValue(c.Request.Url.AbsolutePath, out own) && own(c)) continue; if (web.TryGetValue(c.Request.Url.AbsolutePath, out b) && b == null) { c.Response.ContentLength64 = 1000; c.Response.OutputStream.Write(new byte[10], 0, 10); c.Response.OutputStream.Flush(); continue; } if (b != null) c.Response.OutputStream.Write(b, 0, b.Length); else c.Response.StatusCode = 404; c.Response.Close(); } catch (Exception) { } }) { IsBackground = true }.Start();
+    try { All(); Guided(); } finally { http.Stop(); Directory.Delete(root, true); }
     Console.WriteLine(n - bad + " of " + n + " passed"); return bad;
   }
   static void All() {

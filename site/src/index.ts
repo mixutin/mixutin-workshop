@@ -59,7 +59,9 @@ async function catalog(env: Env): Promise<Response> {
   const [app, mods] = await Promise.all([latest(env.DB, "app"), allMods(env.DB)]);
   const pick = (r: { version: string; sha256: string; size: number; notes: string; released: string }) =>
     ({ version: r.version, sha256: r.sha256, size: r.size, notes: r.notes, released: r.released });
-  return json({ format: 1, app: app && pick(app), mods: mods.filter((m) => !m.page.manual).map((m) => ({ ...pick(m.release), downloads: m.downloads, cover: cover(m), manifest: m.manifest })) });
+  // App 1.0 can only install format 1 and drops the whole list when it can't read something in "mods". It never looks at "newer".
+  const list = (ok: (format: unknown) => boolean) => mods.filter((m) => !m.page.manual && ok(m.manifest.format)).map((m) => ({ ...pick(m.release), downloads: m.downloads, cover: cover(m), manifest: m.manifest }));
+  return json({ format: 1, app: app && pick(app), mods: list((f) => f === 1), newer: list((f) => f !== 1) });
 }
 
 export default {

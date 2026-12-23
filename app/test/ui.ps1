@@ -1,15 +1,9 @@
 # Drives the real window against a made-up Steam folder: install, change settings, turn off and on, remove. ui.ps1 -Root <folder> -Server <url>
 param([string]$Root, [string]$Server)
-$ErrorActionPreference = 'Stop'; Add-Type -AssemblyName UIAutomationClient, UIAutomationTypes; Add-Type -Name W -Namespace N -MemberDefinition '[DllImport("user32.dll")] public static extern bool PostMessage(System.IntPtr h, uint m, System.IntPtr w, System.IntPtr l);'
+. "$PSScriptRoot\ui-tools.ps1"
 $env:MIXUTIN_DATA = "$Root\data"; $env:MIXUTIN_STEAM = "$Root\steam"; $env:MIXUTIN_SERVER = $Server; $game = "$Root\steam\steamapps\common\Lego Star Wars Saga"
-$p = Start-Process "$PSScriptRoot\..\build\MixutinWorkshop.exe" -PassThru; $A = [System.Windows.Automation.AutomationElement]; $script:bad = 0
-function Check($ok, $what) { if ($ok) { "ok    $what" } else { "FAIL  $what"; $script:bad++ } }
-function Find-Item($name, $root = $win) { $c = New-Object System.Windows.Automation.PropertyCondition($A::NameProperty, $name); for ($i = 0; $i -lt 40; $i++) { $e = $root.FindFirst('Descendants', $c); if ($e -and $e.Current.IsEnabled) { return $e }; Start-Sleep -Milliseconds 150 }; throw "not on screen: $name" }
-function Find-Box($name) { $c = New-Object System.Windows.Automation.AndCondition((New-Object System.Windows.Automation.PropertyCondition($A::NameProperty, $name)), (New-Object System.Windows.Automation.PropertyCondition($A::ControlTypeProperty, [System.Windows.Automation.ControlType]::Edit))); $win.FindFirst('Descendants', $c) }
-function Press($name, $root = $win) { $e = Find-Item $name $root; $o = $null; if ($e.TryGetCurrentPattern([System.Windows.Automation.InvokePattern]::Pattern, [ref]$o)) { $o.Invoke() } elseif ($e.TryGetCurrentPattern([System.Windows.Automation.TogglePattern]::Pattern, [ref]$o)) { $o.Toggle() } else { $e.GetCurrentPattern([System.Windows.Automation.SelectionItemPattern]::Pattern).Select() } }
-function Wait-For($test) { for ($i = 0; $i -lt 40; $i++) { if (& $test) { return $true }; Start-Sleep -Milliseconds 150 }; $false }
 try {
-  $c = New-Object System.Windows.Automation.PropertyCondition($A::ProcessIdProperty, $p.Id); $win = $null; for ($i = 0; $i -lt 60 -and -not $win; $i++) { Start-Sleep -Milliseconds 200; $win = $A::RootElement.FindFirst('Children', $c) }
+  Start-App
   Check ($null -ne (Find-Item 'Mixutin Workshop logo')) 'The logo is there'; Press 'Browse'; $f = Find-Box 'Search mods'; $f.GetCurrentPattern([System.Windows.Automation.ValuePattern]::Pattern).SetValue('zzz'); $none = Wait-For { -not $win.FindFirst('Descendants', (New-Object System.Windows.Automation.PropertyCondition($A::NameProperty, 'Install 4 Players'))) }; $f.GetCurrentPattern([System.Windows.Automation.ValuePattern]::Pattern).SetValue('lego'); $null = Find-Item 'Install 4 Players'; Check $none 'Search finds the right mods'
   Press 'Install 4 Players'; Check (Wait-For { (Test-Path "$game\dinput8.dll") -and (Test-Path "$game\lsw4p.ini") }) 'Install puts both files in the game'
   Press 'How many: 3'; Check (Wait-For { (Get-Content "$game\lsw4p.ini" -Raw) -match '(?m)^count=3' }) 'Picking 3 players is saved'
@@ -23,7 +17,7 @@ try {
   Press 'My mods'; $null = Find-Item '4 Players'; Press 'Settings'; Press 'Minimize this app when a game starts'; Press 'Live black hole'; Press 'Live black hole'; Press 'Home'; $null = Find-Item 'Play LEGO Star Wars: The Complete Saga'; $see = Find-Item 'See 4 Players'; $see.SetFocus(); Press 'See 4 Players'; $null = Find-Item 'Remove 4 Players'; Start-Sleep -Milliseconds 500; $f = $A::FocusedElement.Current; if ($f.ProcessId -ne $p.Id) { 'skip  Keyboard on a new page: another window is in front' } else { Check ($f.Name -notmatch '^Remove|^4 Players$') "A new page doesn't put the keyboard on a risky button ($($f.Name))" }; Check $true 'Every page opens'
   $null = $p.CloseMainWindow(); Check ($p.WaitForExit(4000)) 'The window closes'; Check ((Get-Content "$Root\data\state.json" -Raw) -match '"minimize":true') 'Settings are remembered'
   # Without internet: the last list shows at once, and says so.
-  $env:MIXUTIN_SERVER = 'http://10.255.255.1'; $t = Get-Date; $p = Start-Process "$PSScriptRoot\..\build\MixutinWorkshop.exe" -PassThru; $c = New-Object System.Windows.Automation.PropertyCondition($A::ProcessIdProperty, $p.Id); $win = $null; for ($i = 0; $i -lt 60 -and -not $win; $i++) { Start-Sleep -Milliseconds 200; $win = $A::RootElement.FindFirst('Children', $c) }
+  $env:MIXUTIN_SERVER = 'http://10.255.255.1'; $t = Get-Date; Start-App
   $null = Find-Item 'See 4 Players'; Check (((Get-Date) - $t).TotalSeconds -lt 6) "Usable at once on a dead network ($([int]((Get-Date) - $t).TotalSeconds) s)"; for ($i = 0; $i -lt 3; $i++) { try { $null = Find-Item 'Try again'; break } catch {} }; Check ($i -lt 3) 'Then offers to try again'
-} finally { if (-not $p.HasExited) { $null = $p.CloseMainWindow(); if (-not $p.WaitForExit(4000)) { Stop-Process -Id $p.Id } } }
+} finally { Stop-App }
 exit $script:bad

@@ -100,7 +100,7 @@ export function modPage(m: Mod, versions: Release[]): Html {
 <section class="wrap mod-head">
 <div><p class="game">${a.game.name}</p><h1>${a.name}</h1><p class="lead">${p.intro}</p>
 <p class="actions">${p.manual ? html`<a class="button" href="/download/${a.id}/${r.version}">Download zip</a><a class="button quiet" href="${p.source}#readme">How to install</a>` : html`<a class="button" href="mixutinworkshop://install/${a.id}">Install with the app</a><a class="button quiet" href="/download/${a.id}/${r.version}">Download zip</a>`}</p>
-<p class="facts">Version ${r.version}, ${size(r.size)}, ${times(m.downloads)}. ${p.manual ? "You install this one by hand." : html`The install button needs the <a href="/app">Mixutin Workshop app</a>.`}</p></div>
+<p class="facts">Version ${r.version}, ${size(r.size)}, ${times(m.downloads)}. ${p.manual ? "You install this one by hand." : html`The install button needs the <a href="/app">Mixutin Workshop app</a>${a.format === 1 ? "" : ", version 1.1.0 or newer"}.`}</p></div>
 ${p.shots[0] ? html`<img src="${p.shots[0].src}" alt="${p.shots[0].alt}" width="1024" height="768">` : html`<img src="${cover(m)}" alt="" width="616" height="353">`}
 </section>
 <section class="wrap"><h2>${p.headline}</h2><dl class="features">${p.features.map((f) => html`<div><dt>${f.title}</dt><dd>${f.text}</dd></div>`)}</dl></section>
@@ -122,12 +122,13 @@ ${app && html`<p class="facts">Version ${app.version}, ${size(app.size)}, for Wi
 <div><dt>A library of mods</dt><dd>Browse and search everything I've made, and see what you have, what's on and what has an update.</dd></div>
 <div><dt>Finds your games</dt><dd>It looks through your Steam libraries. If a game is somewhere else, you point it to the folder.</dd></div>
 <div><dt>Keeps your game safe</dt><dd>If a mod replaces a file, the original is kept and put back when you turn the mod off.</dd></div>
-<div><dt>Settings without text files</dt><dd>Change player names, player count and keys in the app.</dd></div>
+<div><dt>Settings without text files</dt><dd>After installing, the app asks what matters, such as names, colours and keys. You can change it all later.</dd></div>
+<div><dt>Takes you through the hard ones</dt><dd>Some mods need an older copy of the game or files from another mod. The app shows each step and checks that it worked.</dd></div>
 <div><dt>A live black hole</dt><dd>Your graphics card draws it, and it rests while you play. You can turn it and the animations off in the settings.</dd></div>
 <div><dt>Checks every download</dt><dd>A file that doesn't match what I published is thrown away.</dd></div>
 </dl></section>
 <section class="wrap split"><div><h2>First start</h2><p>Windows may say it doesn't know the app, because it isn't signed with a paid certificate. Choose “More info”, then “Run anyway”. If you'd rather check first, the source is on <a href="${REPO}">GitHub</a>.</p><p>Give the app a folder of its own instead of leaving it in Downloads. To get rid of it, remove your mods in the app first, then delete the file and the folder %LOCALAPPDATA%\\MixutinWorkshop.</p></div>
-<div><h2>Privacy</h2><p>No account and no tracking. The app only contacts 0x11a.org, to get the mod list and downloads. The site counts downloads per file, not who made them. Cloudflare hosts the site, so it handles your IP address to deliver the files. The <a href="/privacy">privacy policy</a> has the rest.</p>
+<div><h2>Privacy</h2><p>No account and no tracking. The app contacts 0x11a.org to get the mod list and downloads. If a mod needs files from another mod, it gets those from that mod's page on GitHub when you press Download. The site counts downloads per file, not who made them. Cloudflare hosts the site, so it handles your IP address to deliver the files. The <a href="/privacy">privacy policy</a> has the rest.</p>
 ${app && html`<h3>File check (SHA-256)</h3><p class="hash">${app.sha256}</p>`}</div></section>`, "/shots/app.webp", "app");
 }
 

@@ -20,6 +20,11 @@ test("the catalog matches the file it points to, and downloads are counted", asy
   assert.equal((await (await get(`/api/catalog?${Date.now()}`)).json()).mods.find((x) => x.manifest.id === "lsw-4-players").downloads, m.downloads + 1);
   const h = await get(`/download/${m.manifest.id}`, { method: "HEAD" }); assert.equal(h.status, 200); assert.equal(Number(h.headers.get("content-length")), m.size);
 });
+test("mods that need steps first are kept away from app 1.0, and their page says so", async () => {
+  const c = await (await get("/api/catalog")).json(), co = c.newer.find((x) => x.manifest.id === "dmc3-couch-co-op");
+  assert.ok(c.mods.length && c.mods.every((x) => x.manifest.format === 1)); assert.ok(c.newer.every((x) => x.manifest.format > 1)); assert.ok(co.manifest.game.copy && co.manifest.pack);
+  const page = await (await get("/mods/dmc3-couch-co-op")).text(); assert.match(page, /mixutinworkshop:/); assert.match(page, /version 1\.1\.0 or newer/); assert.doesNotMatch(await (await get("/mods/dmc-baby-mode")).text(), /1\.1\.0 or newer/);
+});
 test("mirrored programs are exactly the official files", async () => {
   const { MIRROR } = await import("../src/mirror-files.ts"), t = await (await get("/ds4windows")).text();
   for (const f of MIRROR) { const r = await get(`/ds4windows/${f.name}`), b = Buffer.from(await r.arrayBuffer()); assert.equal(r.status, 200, f.name); assert.equal(b.length, f.size); assert.equal(createHash("sha256").update(b).digest("hex"), f.sha256); assert.ok(t.includes(`/ds4windows/${f.name}`)); }
