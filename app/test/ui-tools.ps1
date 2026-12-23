@@ -1,5 +1,5 @@
 # What ui.ps1 and guided.ps1 share: starting the app and finding and pressing things in its window. Nothing here uses the mouse or the clipboard.
-$ErrorActionPreference = 'Stop'; Add-Type -AssemblyName UIAutomationClient, UIAutomationTypes; $A = [System.Windows.Automation.AutomationElement]; $script:bad = 0
+$ErrorActionPreference = 'Stop'; Add-Type -AssemblyName UIAutomationClient, UIAutomationTypes; $A = [System.Windows.Automation.AutomationElement]; $script:bad = 0; $brand = (Get-Item "$PSScriptRoot\..\build\MixutinWorkshop.exe").VersionInfo.ProductName
 function Check($ok, $what) { if ($ok) { "ok    $what" } else { "FAIL  $what"; $script:bad++ } }
 function Find-Item($name, $root = $win) { $c = New-Object System.Windows.Automation.PropertyCondition($A::NameProperty, $name); for ($i = 0; $i -lt 40; $i++) { $e = $root.FindFirst('Descendants', $c); if ($e -and $e.Current.IsEnabled) { return $e }; Start-Sleep -Milliseconds 150 }; throw "not on screen: $name" }
 function Find-Box($name) { $c = New-Object System.Windows.Automation.AndCondition((New-Object System.Windows.Automation.PropertyCondition($A::NameProperty, $name)), (New-Object System.Windows.Automation.PropertyCondition($A::ControlTypeProperty, [System.Windows.Automation.ControlType]::Edit))); $win.FindFirst('Descendants', $c) }

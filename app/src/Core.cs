@@ -148,9 +148,11 @@ namespace MixutinWorkshop {
     static readonly HttpClient http = new HttpClient(new HttpClientHandler { AllowAutoRedirect = false }) { Timeout = TimeSpan.FromSeconds(60) };
     public const string AppVersion = AppInfo.Version;
 
+    /// <summary>The site's address, only written here.</summary>
+    public const string Site = "0x11a.org";
     public Manager(string data = null, string server = null) {
       Data = data ?? Environment.GetEnvironmentVariable("MIXUTIN_DATA") ?? Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "MixutinWorkshop");
-      Server = (server ?? Environment.GetEnvironmentVariable("MIXUTIN_SERVER") ?? "https://0x11a.org").TrimEnd('/'); Directory.CreateDirectory(Data);
+      Server = (server ?? Environment.GetEnvironmentVariable("MIXUTIN_SERVER") ?? "https://" + Site).TrimEnd('/'); Directory.CreateDirectory(Data);
       if (!http.DefaultRequestHeaders.Contains("User-Agent")) http.DefaultRequestHeaders.Add("User-Agent", "MixutinWorkshop/" + AppVersion);
       string f = StateFile; if (!File.Exists(f) && !File.Exists(f + ".bak")) return;
       foreach (string x in new[] { f, f + ".bak" }) try { if (!File.Exists(x)) continue; var s = json.Deserialize<State>(File.ReadAllText(x)); if (s == null || s.installs == null || s.installs.Any(i => i == null || i.manifest == null || i.files == null || i.gameDir == null)) continue; if (s.gameFolders == null) s.gameFolders = new Dictionary<string, string>(); if (s.options == null) s.options = new Options(); if (s.done == null) s.done = new List<string>(); State = s; return; } catch (Exception e) when (e is ArgumentException || e is InvalidOperationException || e is IOException) { }
@@ -178,7 +180,7 @@ namespace MixutinWorkshop {
       string text; Checked = DateTime.UtcNow;
       try { using (var stop = new System.Threading.CancellationTokenSource(10000)) using (var r = await http.GetAsync(Server + "/api/catalog", stop.Token)) { r.EnsureSuccessStatusCode(); text = await r.Content.ReadAsStringAsync(); } }
       catch (Exception e) when (e is HttpRequestException || e is OperationCanceledException) { Offline = true; if (Catalog != null || LoadSaved()) return; throw new Problem("Can't reach the mod site. Check your internet connection and try again.", e); }
-      var c = Parse(text); if (c == null) throw new Problem("The mod site sent something this app can't read. Get the newest app from 0x11a.org.");
+      var c = Parse(text); if (c == null) throw new Problem("The mod site sent something this app can't read. Get the newest app from " + Site + ".");
       Catalog = c; Offline = false; Write(Path.Combine(Data, "catalog.json"), Encoding.UTF8.GetBytes(text));
     }
     /// <summary>Shows the list from last time, so the app opens without waiting for the internet.</summary>
@@ -425,7 +427,7 @@ namespace MixutinWorkshop {
     public async Task UpdateApp(string exe, IProgress<double> progress) {
       var a = Catalog.app; if (!Rules.Ver.IsMatch(a.version)) throw new Problem("The mod site sent something this app can't read. Try again later."); string fresh = Path.Combine(Data, "update", "MixutinWorkshop-" + a.version + ".exe"), old = exe + ".old"; await Download("/download/app/" + a.version, a, fresh, progress);
       try { File.Delete(old); File.Move(exe, old); try { File.Copy(fresh, exe); } catch { File.Delete(exe); File.Move(old, exe); throw; } File.Delete(fresh); }
-      catch (Exception e) when (e is IOException || e is UnauthorizedAccessException) { throw new Problem("The app couldn't replace itself in this folder. Download the new version from 0x11a.org instead.", e); }
+      catch (Exception e) when (e is IOException || e is UnauthorizedAccessException) { throw new Problem("The app couldn't replace itself in this folder. Download the new version from " + Site + " instead.", e); }
     }
   }
 }

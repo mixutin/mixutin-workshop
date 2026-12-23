@@ -1,11 +1,11 @@
 # Builds build\MixutinWorkshop.exe, and the tests with -Test. Needs Visual Studio or its Build Tools; the app itself needs nothing extra on Windows 10 and 11.
-# The app is called Multiverse Studio. The file, the data folder, the link and the lock keep their first name, because older installs depend on them.
+# $name is the only place with the app's name. The file, the data folder, the link and the lock keep their first name, because older installs depend on them.
 param([switch]$Test)
-$ErrorActionPreference = 'Stop'; $here = $PSScriptRoot; $out = "$here\build"; New-Item -ItemType Directory -Force $out | Out-Null
+$name = 'Multiverse Studio'; $ErrorActionPreference = 'Stop'; $here = $PSScriptRoot; $out = "$here\build"; New-Item -ItemType Directory -Force $out | Out-Null
 $vs = & "${env:ProgramFiles(x86)}\Microsoft Visual Studio\Installer\vswhere.exe" -latest -products * -find 'MSBuild\**\Bin\Roslyn\csc.exe' | Select-Object -First 1
 if (-not $vs) { throw 'Visual Studio with the C# compiler was not found.' }
 $v = (Get-Content "$here\release.json" -Raw | ConvertFrom-Json).version; if ($v -notmatch '^\d+\.\d+\.\d+$') { throw 'release.json needs a version like 1.2.3' }
-"[assembly: System.Reflection.AssemblyTitle(`"Multiverse Studio`")][assembly: System.Reflection.AssemblyProduct(`"Multiverse Studio`")][assembly: System.Reflection.AssemblyCompany(`"Multiverse Studio`")][assembly: System.Reflection.AssemblyVersion(`"$v.0`")]`n[assembly: System.Runtime.Versioning.TargetFramework(`".NETFramework,Version=v4.8`", FrameworkDisplayName = `".NET Framework 4.8`")] // without this .NET falls back to TLS 1.0 and old screen reader support`nnamespace MixutinWorkshop { public static class AppInfo { public const string Version = `"$v`"; } }" | Set-Content "$out\AppInfo.cs" -Encoding utf8
+"[assembly: System.Reflection.AssemblyTitle(`"$name`")][assembly: System.Reflection.AssemblyProduct(`"$name`")][assembly: System.Reflection.AssemblyCompany(`"$name`")][assembly: System.Reflection.AssemblyVersion(`"$v.0`")]`n[assembly: System.Runtime.Versioning.TargetFramework(`".NETFramework,Version=v4.8`", FrameworkDisplayName = `".NET Framework 4.8`")] // without this .NET falls back to TLS 1.0 and old screen reader support`nnamespace MixutinWorkshop { public static class AppInfo { public const string Name = `"$name`", Version = `"$v`"; } }" | Set-Content "$out\AppInfo.cs" -Encoding utf8
 $fw = "$env:windir\Microsoft.NET\Framework64\v4.0.30319"; $refs = 'mscorlib','System','System.Core','System.Net.Http','System.IO.Compression','System.IO.Compression.FileSystem','System.Web.Extensions','System.Xaml','System.Xml','System.Runtime' | ForEach-Object { "/r:$fw\$_.dll" }
 $wpf = 'PresentationFramework','PresentationCore','WindowsBase' | ForEach-Object { "/r:$fw\WPF\$_.dll" }
 $fonts = 'Regular','SemiBold','ExtraBold' | ForEach-Object { "/res:$here\ui\fonts\Rubik-$_.ttf,$_.ttf" }

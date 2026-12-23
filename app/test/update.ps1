@@ -14,18 +14,18 @@ try {
     Open-Window $exe 'mixutinworkshop://install/lsw-4-players'; Check (Wait-Window 'Mixutin Workshop') "$name`: the old app opens"
     $d = $null; Check (Wait-For { $script:d = $win.FindFirst('Descendants', (New-Object System.Windows.Automation.PropertyCondition($A::ClassNameProperty, 'Window'))); $script:d }) "$name`: a link asks to install"; Press 'Install' $script:d; Check (Wait-For { Test-Path "$game\lsw4p.ini" }) "$name`: a mod is installed"
     $ini = Get-ChildItem $game -Filter *.ini | Select-Object -First 1; Add-Content $ini.FullName '; mine'; $files = (Get-ChildItem $game -Recurse -File | Get-FileHash).Hash -join ','
-    Press "Update app to $($want -replace '\.0$')"; Check (Wait-Window 'Multiverse Studio') "$name`: updates itself and opens with the new name"
-    Check ((Get-Item $exe).VersionInfo.FileVersion -eq $want -and (Get-Item $exe).VersionInfo.ProductName -eq 'Multiverse Studio') "$name`: the same file is the new version"
+    Press "Update app to $($want -replace '\.0$')"; Check (Wait-Window $brand) "$name`: updates itself and opens with the new name"
+    Check ((Get-Item $exe).VersionInfo.FileVersion -eq $want -and (Get-Item $exe).VersionInfo.ProductName -eq $brand) "$name`: the same file is the new version"
     Check (((Get-ChildItem $game -Recurse -File | Get-FileHash).Hash -join ',') -eq $files) "$name`: the mod and its settings are as they were"
     Check (Wait-For { -not (Test-Path "$exe.old") }) "$name`: the old file is cleaned up"
-    Check ((Get-Item "$key\shell\open\command").GetValue('') -eq "`"$exe`" `"%1`"" -and (Get-Item $key).GetValue('') -eq 'URL:Multiverse Studio') "$name`: the link opens this file"
+    Check ((Get-Item "$key\shell\open\command").GetValue('') -eq "`"$exe`" `"%1`"" -and (Get-Item $key).GetValue('') -eq "URL:$brand") "$name`: the link opens this file"
     # The old app next to it, with the same folder: it hands over to the open one.
     $side = "$dir\second"; New-Item -ItemType Directory -Force $side | Out-Null; foreach ($o in 'MixutinWorkshop.exe', 'MultiverseStudio.exe') { Copy-Item $Old "$side\$o"; $q = Start-Process "$side\$o" -PassThru; Check ($q.WaitForExit(8000) -and @(Get-Mine).Count -eq 1) "$name`: an old $o doesn't run next to it" }
     Close-Mine
     # And the other way round: the new app hands a link over to an open old one.
     Open-Window "$side\MixutinWorkshop.exe"; $null = Wait-Window 'Mixutin Workshop'; $q = Start-Process $exe 'mixutinworkshop://install/lsw-4-players' -PassThru; Check ($q.WaitForExit(8000) -and @(Get-Mine).Count -eq 1) "$name`: the new one doesn't run next to an open old one"
     Check (Wait-For { $win.FindFirst('Descendants', (New-Object System.Windows.Automation.PropertyCondition($A::NameProperty, '4 Players, mod page'))) }) "$name`: and its link still arrives"; Close-Mine
-    Open-Window $exe; $null = Wait-Window 'Multiverse Studio'; Press 'See 4 Players'; Press 'Remove 4 Players'; $d = $null; if (Wait-For { $script:d = $win.FindFirst('Descendants', (New-Object System.Windows.Automation.PropertyCondition($A::ClassNameProperty, 'Window'))); $script:d }) { Press 'Remove' $script:d }; Check (Wait-For { @(Get-ChildItem $game -Recurse -File).Count -eq 1 }) "$name`: removing it leaves only the game"; Close-Mine
+    Open-Window $exe; $null = Wait-Window $brand; Press 'See 4 Players'; Press 'Remove 4 Players'; $d = $null; if (Wait-For { $script:d = $win.FindFirst('Descendants', (New-Object System.Windows.Automation.PropertyCondition($A::ClassNameProperty, 'Window'))); $script:d }) { Press 'Remove' $script:d }; Check (Wait-For { @(Get-ChildItem $game -Recurse -File).Count -eq 1 }) "$name`: removing it leaves only the game"; Close-Mine
   }
 } finally { Close-Mine; Remove-Item $key -Recurse -ErrorAction SilentlyContinue }
 exit $script:bad
