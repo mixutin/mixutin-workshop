@@ -3,6 +3,7 @@ import { NAME } from "./brand";
 import { Html, html } from "./html";
 import { type Member, member } from "./members";
 import blackHole from "../posts/black-hole.md";
+import firstUnrealGame from "../posts/first-unreal-game-vr.md";
 import fourPlayers from "../posts/four-players.md";
 import launcher from "../posts/launcher-1-1.md";
 import learningUnreal from "../posts/learning-unreal.md";
@@ -10,7 +11,7 @@ import splitScreenShake from "../posts/split-screen-shake.md";
 import tryingLore from "../posts/trying-lore.md";
 
 /** The posts, newest first. A new one is a file in posts/ and a line here; the name is its address, and author is an id from members.ts. */
-const FILES: Record<string, string> = { "trying-lore": tryingLore, "launcher-1-1": launcher, "learning-unreal": learningUnreal, "split-screen-shake": splitScreenShake, "four-players": fourPlayers, "black-hole": blackHole };
+const FILES: Record<string, string> = { "first-unreal-game-vr": firstUnrealGame, "trying-lore": tryingLore, "launcher-1-1": launcher, "learning-unreal": learningUnreal, "split-screen-shake": splitScreenShake, "four-players": fourPlayers, "black-hole": blackHole };
 
 export interface Post { id: string; author: Member; title: string; date: string; summary: string; image: string; alt: string; body: string }
 function read(id: string, file: string): Post {
